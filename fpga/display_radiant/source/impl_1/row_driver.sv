@@ -16,6 +16,7 @@ module row_driver (
     output logic       OE
 );
     logic [7:0] cnt;
+	logic shifting, dwelling;
 
     // Count 0..128 on negedge clk_shift (~clk_shift) so data settles before posedge CLK
     counter #(
@@ -28,8 +29,8 @@ module row_driver (
         .count (cnt)
     );
 
-    wire shifting = (cnt < 8'd64); // still shifting info bits into the row of 64 pixels
-    wire dwelling = (cnt >= 8'd65); // hold OE (turn LEDs on for that row for as long as this)
+    assign shifting = (cnt < 8'd64); // still shifting info bits into the row of 64 pixels
+    assign dwelling = (cnt >= 8'd65); // hold OE (turn LEDs on for that row for as long as this)
 
     assign col_addr     = cnt[5:0];
     assign row_done     = (cnt == 8'd128);

@@ -1,5 +1,5 @@
 // Verilog netlist produced by program LSE :  version Radiant Software (64-bit) 2026.1.0.37.0
-// Netlist written on Sat Nov 28 11:30:00 2026
+// Netlist written on Sat Nov 28 15:07:37 2026
 // Source file index table: 
 // Object locations will have the form @<file_index>(<first_ line>[<left_column>],<last_line>[<right_column>])
 // file 0 "c:/users/jesli/documents/github/wizard/fpga/display_radiant/source/impl_1/clk_div.sv"
@@ -134,9 +134,9 @@ module display_top (input nrst_in, output R1, output G1, output B1,
     defparam i1_4_lut_adj_5.INIT = "0xccce";
     OB CLK_pad (.I(CLK_c), .O(CLK));
     (* LSE_LINE_FILE_ID=31, LSE_LCOL=16, LSE_RCOL=6, LSE_LLINE=64, LSE_RLINE=69 *) fake_SPRAM u_fake_SPRAM (n828, 
-            {col_addr}, n5, n1157, row_addr_c_0, n1225, n1230, row_addr_c, 
-            n37[4], n6, n7, row_addr_c_1, n37[5], row_addr_c_2, 
-            n4, row_addr_c_3);
+            n1225, {col_addr}, row_addr_c_0, n7, row_addr_c_3, row_addr_c_1, 
+            n37[4], n6, n5, row_addr_c, n1230, row_addr_c_2, n1157, 
+            n37[5], n4);
     OB E_pad (.I(row_addr_c), .O(E));
     OB LAT_pad (.I(LAT_c), .O(LAT));
     (* lut_function="(A (B+!(C+(D)))+!A (B))" *) LUT4 i369_4_lut (.A(\cnt[7] ), 
@@ -155,10 +155,10 @@ module display_top (input nrst_in, output R1, output G1, output B1,
     OB R1_pad (.I(R1_c), .O(R1));
     IB nrst_in_pad (.I(nrst_in), .O(nrst_in_c));
     (* LSE_LINE_FILE_ID=31, LSE_LCOL=19, LSE_RCOL=6, LSE_LLINE=72, LSE_RLINE=86 *) matrix_driver u_matrix_driver (n54, 
-            row_addr_c_2, row_addr_c_0, R2_c, CLK_c, row_addr_c, {col_addr}, 
-            n1230, n1157, \cnt[7] , n37[5], R1_c, n429, \cnt[6] , 
-            n1317, dwelling, LAT_c, n4, clk_shift, n422, n441, 
-            n51, row_addr_c_1, row_addr_c_3, n230);
+            row_addr_c_0, row_addr_c_3, R2_c, row_addr_c, n1317, n1157, 
+            n37[5], n1230, R1_c, \cnt[7] , n51, n429, LAT_c, \cnt[6] , 
+            dwelling, {col_addr}, n4, row_addr_c_1, clk_shift, CLK_c, 
+            n422, n441, row_addr_c_2, n230);
     (* syn_instantiated=1 *) HSOSC_CORE u_hfosc (.CLKHFPU(VCC_net), .CLKHFEN(VCC_net), 
             .TRIM9(GND_net), .TRIM8(GND_net), .TRIM7(GND_net), .TRIM6(GND_net), 
             .TRIM5(GND_net), .TRIM4(GND_net), .TRIM3(GND_net), .TRIM2(GND_net), 
@@ -168,15 +168,15 @@ module display_top (input nrst_in, output R1, output G1, output B1,
     (* lut_function="(A (B (C)))" *) LUT4 i1128_3_lut (.A(col_addr[1]), .B(col_addr[2]), 
             .C(col_addr[0]), .Z(n1311));
     defparam i1128_3_lut.INIT = "0x8080";
-    (* LSE_LINE_FILE_ID=31, LSE_LCOL=4, LSE_RCOL=3, LSE_LLINE=47, LSE_RLINE=51 *) \pwr_rst(WIDTH=26)  u__pwr_rst (n1317, 
-            n436, n461, int_osc, n51, n422);
+    (* LSE_LINE_FILE_ID=31, LSE_LCOL=4, LSE_RCOL=3, LSE_LLINE=47, LSE_RLINE=51 *) \pwr_rst(WIDTH=26)  u__pwr_rst (n51, 
+            n436, n461, n1317, n422, int_osc);
     (* lut_function="(A+!(B (C)))" *) LUT4 i393_2_lut_3_lut (.A(n422), .B(n1317), 
             .C(nrst_sync), .Z(n461));
     defparam i393_2_lut_3_lut.INIT = "0xbfbf";
     (* LSE_LINE_FILE_ID=31, LSE_LCOL=23, LSE_RCOL=6, LSE_LLINE=37, LSE_RLINE=41 *) \sync(WIDTH=1)  u_sync (nrst_sync, 
-            int_osc, n436, nrst_in_c);
+            n436, nrst_in_c, int_osc);
     (* LSE_LINE_FILE_ID=31, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=57, LSE_RLINE=61 *) clk_div u_clk_div (clk_shift, 
-            int_osc, n51);
+            n51, int_osc);
     
 endmodule
 
@@ -184,20 +184,20 @@ endmodule
 // Verilog Description of module fake_SPRAM
 //
 
-module fake_SPRAM (output n828, input [5:0]col_addr, output n5, output n1157, 
-            input row_addr_c_0, output n1225, output n1230, input row_addr_c, 
-            output n32, output n6, output n7, input row_addr_c_1, output n31, 
-            input row_addr_c_2, input n4, input row_addr_c_3);
+module fake_SPRAM (output n828, output n1225, input [5:0]col_addr, input row_addr_c_0, 
+            output n7, input row_addr_c_3, input row_addr_c_1, output n32, 
+            output n6, output n5, input row_addr_c, output n1230, input row_addr_c_2, 
+            output n1157, output n31, input n4);
     
     
-    wire GND_net, VCC_net, n1724, n8, n977;
+    wire GND_net, VCC_net, n8;
     wire [5:0]n37;
     
-    wire n1227, n1730, n979, n1727, n981, n10_2, n770, n4_c, 
-        n1171, n8_adj_54, n6_c;
+    wire n981, n1227, n979, n1727, n1730, n977, n826, n1724, 
+        n6_c, n10_2, n770, n4_c, n1171, n8_adj_54, n1721;
     wire [0:0]n10;
     
-    wire n826, n4_adj_55, n1721;
+    wire n4_adj_55;
     
     (* lut_function="(!(A ((C)+!B)+!A !(B+!(C))))" *) LUT4 LessThan_34_i8_3_lut (.A(n828), 
             .B(col_addr[3]), .C(row_addr_c_0), .Z(n8));
@@ -283,22 +283,23 @@ endmodule
 // Verilog Description of module matrix_driver
 //
 
-module matrix_driver (input n54, output row_addr_c_2, output row_addr_c_0, 
-            output R2_c, output CLK_c, output row_addr_c, output [5:0]col_addr, 
-            input n1230, input n1157, output \cnt[7] , input n31, output R1_c, 
-            output n429, output \cnt[6] , input n1317, output dwelling, 
-            output LAT_c, output n4, input clk_shift, input n422, input n441, 
-            input n51, output row_addr_c_1, output row_addr_c_3, output n230);
+module matrix_driver (input n54, output row_addr_c_0, output row_addr_c_3, 
+            output R2_c, output row_addr_c, input n1317, input n1157, 
+            input n31, input n1230, output R1_c, output \cnt[7] , input n51, 
+            output n429, output LAT_c, output \cnt[6] , output dwelling, 
+            output [5:0]col_addr, output n4, output row_addr_c_1, input clk_shift, 
+            output CLK_c, input n422, input n441, output row_addr_c_2, 
+            output n230);
     
     (* is_clock=1 *) wire n2;
     
-    (* LSE_LINE_FILE_ID=34, LSE_LCOL=16, LSE_RCOL=6, LSE_LLINE=34, LSE_RLINE=47 *) row_driver u_row_driver (n54, 
-            row_addr_c_0, R2_c, n1230, {col_addr}, row_addr_c, CLK_c, 
-            \cnt[7] , n1157, n31, R1_c, n429, n1317, \cnt[6] , 
-            n2, dwelling, LAT_c, n4, clk_shift, n422);
-    (* LSE_LINE_FILE_ID=34, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=25, LSE_RLINE=30 *) \counter(WIDTH=5,MAX_COUNT=32)  u_row_cnt (row_addr_c_0, 
-            n441, n51, n2, row_addr_c, row_addr_c_1, row_addr_c_2, 
-            row_addr_c_3, n230);
+    (* LSE_LINE_FILE_ID=34, LSE_LCOL=16, LSE_RCOL=6, LSE_LLINE=34, LSE_RLINE=47 *) row_driver u_row_driver (row_addr_c_0, 
+            n54, R2_c, row_addr_c, n1317, n31, n1157, n1230, \cnt[7] , 
+            n2, R1_c, LAT_c, n429, \cnt[6] , dwelling, {col_addr}, 
+            n4, clk_shift, CLK_c, n422);
+    (* LSE_LINE_FILE_ID=34, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=25, LSE_RLINE=30 *) \counter(WIDTH=5,MAX_COUNT=32)  u_row_cnt (n441, 
+            row_addr_c, row_addr_c_0, row_addr_c_3, n51, n2, row_addr_c_1, 
+            row_addr_c_2, n230);
     
 endmodule
 
@@ -306,11 +307,11 @@ endmodule
 // Verilog Description of module row_driver
 //
 
-module row_driver (input n54, input row_addr_c_0, output R2_c, input n1230, 
-            output [5:0]col_addr, input row_addr_c, output CLK_c, output \cnt[7] , 
-            input n1157, input n31, output R1_c, output n429, input n1317, 
-            output \cnt[6] , output n2, output dwelling, output LAT_c, 
-            output n4, input clk_shift, input n422);
+module row_driver (input row_addr_c_0, input n54, output R2_c, input row_addr_c, 
+            input n1317, input n31, input n1157, input n1230, output \cnt[7] , 
+            output n2, output R1_c, output LAT_c, output n429, output \cnt[6] , 
+            output dwelling, output [5:0]col_addr, output n4, input clk_shift, 
+            output CLK_c, input n422);
     
     (* is_clock=1 *) wire n2;
     
@@ -341,8 +342,8 @@ module row_driver (input n54, input row_addr_c_0, output R2_c, input n1230,
             .B(\cnt[6] ), .C(\cnt[7] ), .Z(CLK_c));
     defparam i670_2_lut_3_lut.INIT = "0x0202";
     INV i4_1_lut (.A(clk_shift), .Z(n2));
-    (* LSE_LINE_FILE_ID=33, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=24, LSE_RLINE=29 *) \counter(WIDTH=8,MAX_COUNT=129)  u_col_cnt ({col_addr}, 
-            n2, \cnt[7] , \cnt[6] , n1317, n422);
+    (* LSE_LINE_FILE_ID=33, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=25, LSE_RLINE=30 *) \counter(WIDTH=8,MAX_COUNT=129)  u_col_cnt (n1317, 
+            {col_addr}, n2, \cnt[7] , n422, \cnt[6] );
     
 endmodule
 
@@ -350,16 +351,16 @@ endmodule
 // Verilog Description of module \counter(WIDTH=8,MAX_COUNT=129) 
 //
 
-module \counter(WIDTH=8,MAX_COUNT=129)  (output [5:0]col_addr, input n2, 
-            output \cnt[7] , output \cnt[6] , input n1317, input n422);
+module \counter(WIDTH=8,MAX_COUNT=129)  (input n1317, output [5:0]col_addr, 
+            input n2, output \cnt[7] , input n422, output \cnt[6] );
     
     (* is_clock=1 *) wire n2;
     
     wire GND_net, VCC_net;
     wire [7:0]n37;
     
-    wire n173, n1017, n1772, n1011, n1775, n1778, n1015, n1769, 
-        n1013, n1715;
+    wire n173, n1017, n1778, n1772, n1015, n1775, n1013, n1011, 
+        n1769, n1715;
     
     (* syn_use_carry_chain=1 *) FD1P3XZ count_144__i2 (.D(n37[1]), .SP(VCC_net), 
             .CK(n2), .SR(n173), .Q(col_addr[1]));
@@ -433,16 +434,16 @@ endmodule
 // Verilog Description of module \counter(WIDTH=5,MAX_COUNT=32) 
 //
 
-module \counter(WIDTH=5,MAX_COUNT=32)  (output row_addr_c_0, input n441, 
-            input n51, input n2, output row_addr_c, output row_addr_c_1, 
-            output row_addr_c_2, output row_addr_c_3, output n230);
+module \counter(WIDTH=5,MAX_COUNT=32)  (input n441, output row_addr_c, output row_addr_c_0, 
+            output row_addr_c_3, input n51, input n2, output row_addr_c_1, 
+            output row_addr_c_2, output n230);
     
     (* is_clock=1 *) wire n2;
     
-    wire n1213, n1211;
+    wire n1213;
     wire [4:0]n12;
     
-    wire n244, n804;
+    wire n1211, n804, n244;
     
     (* LSE_LINE_FILE_ID=34, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=25, LSE_RLINE=30 *) FD1P3XZ count__i5 (.D(n12[4]), 
             .SP(n441), .CK(n2), .SR(n51), .Q(row_addr_c));
@@ -492,8 +493,8 @@ endmodule
 // Verilog Description of module \pwr_rst(WIDTH=26) 
 //
 
-module \pwr_rst(WIDTH=26)  (output n1317, input n436, input n461, input int_osc, 
-            output n51, output n422);
+module \pwr_rst(WIDTH=26)  (output n51, input n436, input n461, output n1317, 
+            output n422, input int_osc);
     
     (* is_clock=1 *) wire int_osc;
     
@@ -504,8 +505,8 @@ module \pwr_rst(WIDTH=26)  (output n1317, input n436, input n461, input int_osc,
     defparam i1134_4_lut.INIT = "0x8000";
     (* lut_function="(A+!(B))" *) LUT4 i1_2_lut (.A(n422), .B(n1317), .Z(n51));
     defparam i1_2_lut.INIT = "0xbbbb";
-    (* LSE_LINE_FILE_ID=37, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=18, LSE_RLINE=23 *) \counter(WIDTH=26,MAX_COUNT=65536)  u_pwr_cnt (n422, 
-            int_osc, n461, n1178, n20, n436, n19, n21, n1317);
+    (* LSE_LINE_FILE_ID=37, LSE_LCOL=7, LSE_RCOL=6, LSE_LLINE=18, LSE_RLINE=23 *) \counter(WIDTH=26,MAX_COUNT=65536)  u_pwr_cnt (n461, 
+            n436, int_osc, n20, n19, n21, n1178, n1317, n422);
     
 endmodule
 
@@ -513,23 +514,22 @@ endmodule
 // Verilog Description of module \counter(WIDTH=26,MAX_COUNT=65536) 
 //
 
-module \counter(WIDTH=26,MAX_COUNT=65536)  (output n422, input int_osc, 
-            input n461, output n1178, output n20, input n436, output n19, 
-            output n21, input n1317);
+module \counter(WIDTH=26,MAX_COUNT=65536)  (input n461, input n436, input int_osc, 
+            output n20, output n19, output n21, output n1178, input n1317, 
+            output n422);
     
     wire [25:0]cnt;
     (* is_clock=1 *) wire int_osc;
     
-    wire GND_net, VCC_net;
-    wire [25:0]n33;
-    
-    wire n1712;
+    wire GND_net, VCC_net, n1760, n996, n1763, n984, n1712;
     wire [25:0]n137;
     
-    wire n1006, n984, n996, n1766, n1748, n998, n1742, n1751, 
-        n992, n1008, n1002, n1763, n1745, n990, n994, n1739, 
-        n988, n1736, n16, n1004, n1754, n1760, n1757, n17, n1718, 
-        n986, n1000, n1733;
+    wire n1718, n1748, n17, n998;
+    wire [25:0]n33;
+    
+    wire n1000, n986, n1008, n1766, n1739, n1742, n1006, n994, 
+        n1745, n992, n990, n988, n1736, n1733, n1002, n1754, 
+        n1751, n1004, n1757, n16;
     
     FA2 add_6_add_5_1 (.A0(GND_net), .B0(GND_net), .C0(GND_net), .A1(GND_net), 
         .B1(cnt[0]), .C1(VCC_net), .D1(n1712), .CI1(n1712), .CO0(n1712), 
@@ -813,11 +813,11 @@ endmodule
 // Verilog Description of module \sync(WIDTH=1) 
 //
 
-module \sync(WIDTH=1)  (output nrst_sync, input int_osc, output n436, 
-            input nrst_in_c);
+module \sync(WIDTH=1)  (output nrst_sync, output n436, input nrst_in_c, 
+            input int_osc);
     
-    (* is_clock=1 *) wire int_osc;
     wire [0:0]n1;
+    (* is_clock=1 *) wire int_osc;
     
     wire VCC_net, GND_net;
     
@@ -841,15 +841,15 @@ endmodule
 // Verilog Description of module clk_div
 //
 
-module clk_div (output clk_shift, input int_osc, input n51);
+module clk_div (output clk_shift, input n51, input int_osc);
     
     (* is_clock=1 *) wire int_osc;
     wire [2:0]count;
     
-    wire n15, n167;
+    wire n15;
     wire [2:0]n17;
     
-    wire VCC_net;
+    wire n167, VCC_net;
     
     FD1P3XZ count_143__i0 (.D(n17[0]), .SP(VCC_net), .CK(int_osc), .SR(n167), 
             .Q(count[0]));
