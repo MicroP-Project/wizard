@@ -22,7 +22,7 @@
 // Names are prefixed with SPI3_ so they don't clash with the SPI1 defines
 // (OUTPUT_PIN, SCK_PIN, ...) in STM32L432KC_SPI.h.
 
-#define SPI3_CS_PIN   PA8  // GPIO pin used for SPI3 chip select to the FPGA (any free GPIO works)
+#define SPI3_CS_PIN   PA11  // GPIO pin used for SPI3 chip select to the FPGA (any free GPIO works)
 #define SPI3_SCK_PIN  PB3
 #define SPI3_MISO_PIN PB4  // FPGA -> MCU; may be left unconnected if the FPGA is receive-only
 #define SPI3_MOSI_PIN PB5

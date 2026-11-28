@@ -57,6 +57,16 @@ int main(void) {
     int user_input;
 
     fpgaSendRound(required_spell, FPGA_FLAG_NONE);
+    //printf("target spell: %d \n", required_spell);
+    if (required_spell == 1){
+              printf("target spell: right \n");
+            }else if (required_spell == 2){
+              printf("target spell: left \n");
+            }else if (required_spell == 3){
+              printf("target spell: up \n");
+            }else{
+              printf("target spell: down \n");
+            }
     TIM2->CNT = 0;
     time_up = 0;
     
@@ -147,6 +157,16 @@ int main(void) {
           if (user_input == required_spell){
             // take next spell
             required_spell = nextSpellGenerator(); // generating next move 1 to 4
+            if (required_spell == 1){
+              printf("target spell: right \n");
+            }else if (required_spell == 2){
+              printf("target spell: left \n");
+            }else if (required_spell == 3){
+              printf("target spell: up \n");
+            }else{
+              printf("target spell: down \n");
+            }
+            
             fpgaSendRound(required_spell, FPGA_FLAG_RIGHT);
             TIM2->CNT = 0; // restart timer
             time_up = 0;
@@ -172,6 +192,15 @@ int main(void) {
         if (time_up){
             time_up = 0;
             required_spell = nextSpellGenerator(); // generating next move
+            if (required_spell == 1){
+              printf("target spell: right \n");
+            }else if (required_spell == 2){
+              printf("target spell: left \n");
+            }else if (required_spell == 3){
+              printf("target spell: up \n");
+            }else{
+              printf("target spell: down \n");
+            }
             fpgaSendRound(required_spell, FPGA_FLAG_TIMEOUT);
             TIM2->CNT = 0; // restart timer
         }
