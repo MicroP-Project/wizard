@@ -1,0 +1,70 @@
+// Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  11/28/2026
+
+module spram_datapath (
+    input  logic        clk,             // 48 MHz system clock
+    input  logic        nrst,            // Active-low reset
+    // Input signals from controller
+    input  logic        init_we,
+    input  logic [13:0] addr,
+    input  logic [15:0] data_in,
+    input  logic        fully_loaded_en, // Pulses when all 4 sprite slices for the row-pair are ready
+    input  logic [3:0]  pixel_ff_en,     // [0]=tens, [1]=ones, [2]=life, [3]=arrow
+    // Outputs to pixel_assembler
+    output logic [2:0]  score_tens_row,  // 3-bit row slice from SPRAM sprite register
+    output logic [2:0]  score_ones_row,  // 3-bit row slice from SPRAM sprite register
+    output logic [2:0]  life_ones_row,   // 3-bit row slice from SPRAM sprite register
+    output logic [15:0] arrow_row_bits   // Up to 16-bit wide arrow slice from SPRAM
+);
+    logic [15:0] rdata;
+
+    // Staging registers that collect each sprite slice one by one during the row prefetch
+    logic [2:0]  tens_stage;
+    logic [2:0]  ones_stage;
+    logic [2:0]  life_stage;
+    logic [15:0] arrow_stage;
+
+    // Lattice Radiant SP256K primitive (16K x 16-bit SPRAM)
+    SP256K u_spram (
+        .AD       (addr),
+        .DI       (data_in),
+        .MASKWE   (4'b1111),
+        .WE       (init_we),
+        .CS       (1'b1),
+        .CK       (clk),
+        .STDBY    (1'b0),
+        .SLEEP    (1'b0),
+        .PWROFF_N (1'b1),
+        .DO       (rdata)
+    );
+
+    // Stage 1: Capture each 16-bit SPRAM read into its corresponding sprite slice register
+    enable_flop #(.FLOP_SIZE(3)) u_tens_stage_ff (
+        .clk(clk), .nreset(nrst), .enable(pixel_ff_en[0]),
+        .d_in(rdata[2:0]), .d_out(tens_stage)
+    );
+
+    enable_flop #(.FLOP_SIZE(3)) u_ones_stage_ff (
+        .clk(clk), .nreset(nrst), .enable(pixel_ff_en[1]),
+        .d_in(rdata[2:0]), .d_out(ones_stage)
+    );
+
+    enable_flop #(.FLOP_SIZE(3)) u_life_stage_ff (
+        .clk(clk), .nreset(nrst), .enable(pixel_ff_en[2]),
+        .d_in(rdata[2:0]), .d_out(life_stage)
+    );
+
+    enable_flop #(.FLOP_SIZE(16)) u_arrow_stage_ff (
+        .clk(clk), .nreset(nrst), .enable(pixel_ff_en[3]),
+        .d_in(rdata), .d_out(arrow_stage)
+    );
+
+    // Stage 2: Commit all 4 slices together once the full row-pair is loaded
+    enable_flop #(.FLOP_SIZE(25)) u_row_commit_ff (
+        .clk    (clk),
+        .nreset (nrst),
+        .enable (fully_loaded_en),
+        .d_in   ({tens_stage, ones_stage, life_stage, arrow_stage}),
+        .d_out  ({score_tens_row, score_ones_row, life_ones_row, arrow_row_bits})
+    );
+
+endmodule

@@ -17,5 +17,5 @@ Writing output file 'display_radiant_impl_1_syn.udb'.
 POSTSYN finished successfully.
 Total CPU Time: 0 secs 
 Total REAL Time: 0 secs 
-Peak Memory Usage: 42 MB
-Checksum -- postsyn: caebf8d24a720ec03e7aa9242c5d028acc68d9ef
+Peak Memory Usage: 44 MB
+Checksum -- postsyn: a0f47ed59d2c47de2a197cefe0320adbe7dd4ff

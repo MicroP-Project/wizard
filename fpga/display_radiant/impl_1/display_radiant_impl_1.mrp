@@ -8,7 +8,7 @@ Package: SG48
 Performance Grade:  High-Performance_1.2V
 
 Mapper:    version Radiant Software (64-bit) 2026.1.0.37.0
-Mapped on: Sat Nov 28 21:54:39 2026
+Mapped on: Sun Nov 29 00:58:09 2026
 
 Design Information
 ------------------
@@ -22,12 +22,12 @@ Command line:   map -pdc C:/Users/jesli/Documents/GitHub/wizard/fpga/display_rad
 Design Summary
 --------------
 
-   Number of slice registers:  44 out of  5280 (1%)
+   Number of slice registers: 120 out of  5280 (2%)
    Number of I/O registers:      1 out of   117 (1%)
-   Number of LUT4s:           199 out of  5280 (4%)
-      Number of logic LUT4s:             160
-      Number of inserted feedthru LUT4s:   1
-      Number of ripple logic:             19 (38 LUT4s)
+   Number of LUT4s:           424 out of  5280 (8%)
+      Number of logic LUT4s:             335
+      Number of inserted feedthru LUT4s:  41
+      Number of ripple logic:             24 (48 LUT4s)
    Number of IO sites used:   15 out of 39 (38%)
       Number of IO sites used for general PIO: 15
       Number of IO sites used for I3C: 0 out of 2 (0%)
@@ -44,22 +44,22 @@ Design Summary
    Number of RGB PWM:          0 out of 1 (0%)
    Number of RGB Drivers:      0 out of 1 (0%)
    Number of SCL FILTERs:      0 out of 2 (0%)
-   Number of SRAMs:            0 out of 4 (0%)
+   Number of SRAMs:            1 out of 4 (25%)
    Number of WARMBOOTs:        0 out of 1 (0%)
    Number of SPIs:             0 out of 2 (0%)
    Number of EBRs:             0 out of 30 (0%)
    Number of PLLs:             0 out of 1 (0%)
    Number of Clocks:  2
-      Net int_osc: 32 loads, 32 rising, 0 falling (Driver: Pin u_hfosc/CLKHF)
+      Net int_osc: 106 loads, 106 rising, 0 falling (Driver: Pin u_hfosc/CLKHF)
       Net clk_shift: 10 loads, 0 rising, 10 falling (Driver: Pin
      u_clk_div.clk_out/Q)
-   Number of Clock Enables:  3
-      Net VCC_net: 1 loads, 0 SLICEs
-      Net n1017: 5 loads, 5 SLICEs
-      Net n1036: 26 loads, 26 SLICEs
-   Number of LSRs:  4
-      Net n51: 6 loads, 6 SLICEs
-      Net u_clk_div.n413: 3 loads, 3 SLICEs
+   Number of Clock Enables:  6
+      Net VCC_net: 5 loads, 0 SLICEs
+      Net n2260: 25 loads, 25 SLICEs
+      Net n2261: 5 loads, 5 SLICEs
+      Net n4438: 5 loads, 5 SLICEs
+      Net n2280: 26 loads, 26 SLICEs
+      Net init_we: 1 loads, 0 SLICEs
 
                                     Page 1
 
@@ -69,19 +69,23 @@ Design Summary
 
 Design Summary (cont)
 ---------------------
-      Net n1011: 26 loads, 26 SLICEs
-      Net u_matrix_driver.u_row_driver.u_col_cnt.n427: 5 loads, 5 SLICEs
+   Number of LSRs:  5
+      Net n3: 37 loads, 37 SLICEs
+      Net n163: 5 loads, 5 SLICEs
+      Net n907: 5 loads, 5 SLICEs
+      Net n2199: 26 loads, 26 SLICEs
+      Net u_clk_div.n878: 3 loads, 3 SLICEs
    Top 10 highest fanout non-clock nets:
+      Net n3: 66 loads
+      Net n2028: 32 loads
+      Net n5151: 32 loads
+      Net col_addr[1]: 31 loads
       Net col_addr[0]: 29 loads
-      Net n2730: 29 loads
-      Net n976: 29 loads
-      Net col_addr[1]: 28 loads
-      Net row_addr_c_3: 27 loads
-      Net n1011: 26 loads
-      Net n1036: 26 loads
-      Net row_addr_c_1: 25 loads
-      Net row_addr_c_2: 24 loads
-      Net row_addr_c_0: 19 loads
+      Net spram_addr[3]: 29 loads
+      Net spram_addr[2]: 27 loads
+      Net n2199: 26 loads
+      Net n2280: 26 loads
+      Net n2260: 25 loads
 
 
 
@@ -103,18 +107,6 @@ IO (PIO) Attributes
 | IO Name             | Direction | Levelmode |  IO   |  IO   | Special   |
 |                     |           |  IO_TYPE  |  REG  |  DDR  | IO Buffer |
 +---------------------+-----------+-----------+-------+-------+-----------+
-| D                   | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
-| C                   | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
-| B                   | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
-| A                   | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
-| B2                  | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
-| G2                  | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
 | E                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | CLK                 | OUTPUT    |           |       |       |           |
@@ -127,6 +119,14 @@ IO (PIO) Attributes
 +---------------------+-----------+-----------+-------+-------+-----------+
 | G1                  | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
+| B1                  | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
+| R2                  | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
+| G2                  | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
+| B2                  | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
 
                                     Page 2
 
@@ -136,11 +136,15 @@ IO (PIO) Attributes
 
 IO (PIO) Attributes (cont)
 --------------------------
-| B1                  | OUTPUT    |           |       |       |           |
+| A                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
-| R2                  | OUTPUT    |           |       |       |           |
+| B                   | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
+| C                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | OE                  | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
+| D                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 
 Removed logic
@@ -161,10 +165,12 @@ OSC 1:                                 Pin/Node Value
 ASIC Components
 ---------------
 
-Instance Name: u_sync/n1[0]
-         Type: IOLOGIC
 Instance Name: u_hfosc
          Type: HFOSC
+Instance Name: u_sync/n1[0]
+         Type: IOLOGIC
+Instance Name: u_spram_dp/u_spram
+         Type: SRAM
 
 Constraint Summary
 ------------------
@@ -177,14 +183,8 @@ Run Time and Memory Usage
 
    Total CPU Time: 0 secs
    Total REAL Time: 0 secs
-   Peak Memory Usage: 68 MB
-Checksum -- map: 2cdd073d049a766b040676149f93ce33815432d
-
-
-
-
-
-
+   Peak Memory Usage: 71 MB
+Checksum -- map: dc9553be3f47ab937fb7bbbd8b96a6e3fca588a
 
 
 

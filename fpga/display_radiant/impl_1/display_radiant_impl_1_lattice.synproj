@@ -49,6 +49,10 @@
 -sver "../source/impl_1/matrix_driver.sv"
 -sver "../source/impl_1/pwr_rst.sv"
 -sver "../source/impl_1/pixel_assembler.sv"
+-sver "../source/impl_1/spram_datapath.sv"
+-sver "../source/impl_1/enable_flop.sv"
+-sver "../source/impl_1/spram_controller.sv"
+-sver "../source/impl_1/sprite_init_rom.sv"
 -path ".."
 -top display_top
 # Output Configuration

@@ -14,7 +14,6 @@ module display_top (
 	//**************** internal connections declarations ***********************
     logic        int_osc;
     logic        nrst_sync;
-    logic [15:0] por_cnt = 16'd0;
     logic        nrst_int;
     logic        clk_shift;
 
@@ -61,7 +60,7 @@ module display_top (
     );
 
     // 5. Pixel source 
-    // Dummy sprite slices to verify alignment without SPRAM
+    /* // Dummy sprite slices to verify alignment without SPRAM
     logic [2:0]  test_tens_row;
     logic [2:0]  test_ones_row;
     logic [2:0]  test_life_row;
@@ -100,27 +99,81 @@ module display_top (
 
         // Dummy 12x12 arrow on row_addr 18..29 (uses lower 12 bits)
         case (row_addr)
-            5'd18, 5'd29: test_arrow_row = 16'h0060; // ..##..
-            5'd19, 5'd28: test_arrow_row = 16'h00F0; // .####.
-            5'd20, 5'd27: test_arrow_row = 16'h01F8; // ######
-            5'd21, 5'd26: test_arrow_row = 16'h03FC;
-            5'd22, 5'd25: test_arrow_row = 16'h00F0;
+            5'd18: test_arrow_row = 16'h0060; // ..##..
+            5'd19: test_arrow_row = 16'h00F0; // .####.
+            5'd20: test_arrow_row = 16'h01F8; // ######
+            5'd21: test_arrow_row = 16'h03FC;
+            5'd22, 5'd25, 5'd26, 5'd27, 5'd28, 5'd29: test_arrow_row = 16'h00F0;
             5'd23, 5'd24: test_arrow_row = 16'h00F0;
             default:      test_arrow_row = 16'h0000;
         endcase
-    end
+    end */
 
-    // Replace u_arrow_rom with u_pixel_assembler
+    logic        init_we, fully_loaded_en, init_done;
+    logic [3:0]  pixel_ff_en;
+    logic [13:0] spram_addr;
+    logic [15:0] init_data;
+    logic [2:0]  score_tens_row, score_ones_row, life_ones_row;
+    logic [15:0] arrow_row_bits;
+
+    sprite_init_rom u_sprite_init_rom (
+        .addr     (spram_addr[7:0]),
+        .data_out (init_data)
+    );
+
+    // Synchronize row_addr from clk_shift domain into 48 MHz int_osc domain
+    logic [4:0] row_addr_sync;
+    sync #(.WIDTH(5)) u_row_sync (
+        .clk (int_osc),
+        .d   (row_addr),
+        .q   (row_addr_sync)
+    );
+
+    // Temporary test values until game logic module is connected
+    logic [3:0] score_tens = 4'd7;
+    logic [3:0] score_ones = 4'd3;
+    logic [3:0] life_ones  = 4'd5;
+    logic [1:0] arrow_dir  = 2'd2; // Up arrow
+
+    spram_controller u_spram_ctrl (
+        .clk             (int_osc),
+        .nrst            (nrst_int),
+        .row_addr        (row_addr_sync),
+        .score_tens      (score_tens),
+        .score_ones      (score_ones),
+        .life_ones       (life_ones),
+        .arrow_dir       (arrow_dir),
+        .init_we         (init_we),
+        .addr            (spram_addr),
+        .fully_loaded_en (fully_loaded_en),
+        .pixel_ff_en     (pixel_ff_en),
+        .init_done       (init_done)
+    );
+
+    spram_datapath u_spram_dp (
+        .clk             (int_osc),
+        .nrst            (nrst_int),
+        .init_we         (init_we),
+        .addr            (spram_addr),
+        .data_in         (init_data),
+        .fully_loaded_en (fully_loaded_en),
+        .pixel_ff_en     (pixel_ff_en),
+        .score_tens_row  (score_tens_row),
+        .score_ones_row  (score_ones_row),
+        .life_ones_row   (life_ones_row),
+        .arrow_row_bits  (arrow_row_bits)
+    );
+
     pixel_assembler #(
         .LABEL_COLOR (3'b111),
-        .ARROW_COLOR (3'b100)
+        .ARROW_COLOR (3'b010)
     ) u_pixel_assembler (
         .row_addr       (row_addr),
         .col_addr       (col_addr),
-        .score_tens_row (test_tens_row),
-        .score_ones_row (test_ones_row),
-        .life_ones_row  (test_life_row),
-        .arrow_row_bits (test_arrow_row),
+        .score_tens_row (score_tens_row),
+        .score_ones_row (score_ones_row),
+        .life_ones_row  (life_ones_row),
+        .arrow_row_bits (arrow_row_bits),
         .top_rgb        (top_rgb),
         .bot_rgb        (bot_rgb)
     );
@@ -129,7 +182,7 @@ module display_top (
     matrix_driver u_matrix_driver (
         .clk_shift(clk_shift),
         .nrst(nrst_int),
-        .display_en(1'b1),
+        .display_en(init_done),
         .top_rgb(top_rgb),
         .bot_rgb(bot_rgb),
         .row_addr(row_addr),
