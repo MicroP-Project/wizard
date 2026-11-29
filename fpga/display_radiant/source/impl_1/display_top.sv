@@ -61,11 +61,68 @@ module display_top (
     );
 
     // 5. Pixel source 
-    fake_SPRAM u_fake_SPRAM (
-        .row_addr(row_addr),
-        .col_addr(col_addr),
-        .top_rgb(top_rgb),
-        .bot_rgb(bot_rgb)
+    // Dummy sprite slices to verify alignment without SPRAM
+    logic [2:0]  test_tens_row;
+    logic [2:0]  test_ones_row;
+    logic [2:0]  test_life_row;
+    logic [15:0] test_arrow_row;
+
+    always_comb begin
+        // Dummy digit "7" on rows 2..6
+        case (row_addr)
+            5'd2:    test_tens_row = 3'b111;
+            5'd3:    test_tens_row = 3'b001;
+            5'd4:    test_tens_row = 3'b001;
+            5'd5:    test_tens_row = 3'b001;
+            5'd6:    test_tens_row = 3'b001;
+            default: test_tens_row = 3'b000;
+        endcase
+
+        // Dummy digit "3" on rows 2..6
+        case (row_addr)
+            5'd2:    test_ones_row = 3'b111;
+            5'd3:    test_ones_row = 3'b001;
+            5'd4:    test_ones_row = 3'b111;
+            5'd5:    test_ones_row = 3'b001;
+            5'd6:    test_ones_row = 3'b111;
+            default: test_ones_row = 3'b000;
+        endcase
+
+        // Dummy digit "5" on rows 8..12
+        case (row_addr)
+            5'd8:    test_life_row = 3'b111;
+            5'd9:    test_life_row = 3'b100;
+            5'd10:   test_life_row = 3'b111;
+            5'd11:   test_life_row = 3'b001;
+            5'd12:   test_life_row = 3'b111;
+            default: test_life_row = 3'b000;
+        endcase
+
+        // Dummy 12x12 arrow on row_addr 18..29 (uses lower 12 bits)
+        case (row_addr)
+            5'd18, 5'd29: test_arrow_row = 16'h0060; // ..##..
+            5'd19, 5'd28: test_arrow_row = 16'h00F0; // .####.
+            5'd20, 5'd27: test_arrow_row = 16'h01F8; // ######
+            5'd21, 5'd26: test_arrow_row = 16'h03FC;
+            5'd22, 5'd25: test_arrow_row = 16'h00F0;
+            5'd23, 5'd24: test_arrow_row = 16'h00F0;
+            default:      test_arrow_row = 16'h0000;
+        endcase
+    end
+
+    // Replace u_arrow_rom with u_pixel_assembler
+    pixel_assembler #(
+        .LABEL_COLOR (3'b111),
+        .ARROW_COLOR (3'b100)
+    ) u_pixel_assembler (
+        .row_addr       (row_addr),
+        .col_addr       (col_addr),
+        .score_tens_row (test_tens_row),
+        .score_ones_row (test_ones_row),
+        .life_ones_row  (test_life_row),
+        .arrow_row_bits (test_arrow_row),
+        .top_rgb        (top_rgb),
+        .bot_rgb        (bot_rgb)
     );
 
     // 6. 64x64 HUB75 LED matrix driver

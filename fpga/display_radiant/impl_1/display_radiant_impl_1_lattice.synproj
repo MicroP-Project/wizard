@@ -48,6 +48,7 @@
 -sver "../source/impl_1/fake_SPRAM.sv"
 -sver "../source/impl_1/matrix_driver.sv"
 -sver "../source/impl_1/pwr_rst.sv"
+-sver "../source/impl_1/pixel_assembler.sv"
 -path ".."
 -top display_top
 # Output Configuration

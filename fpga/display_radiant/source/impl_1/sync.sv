@@ -15,3 +15,4 @@ module sync #(
         q  <= n1;
     end
 endmodule
+          

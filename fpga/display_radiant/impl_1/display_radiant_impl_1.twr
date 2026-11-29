@@ -1,6 +1,6 @@
 Lattice Timing Report -  Setup  and Hold, Version Radiant Software (64-bit) 2026.1.0.37.0
 
-Sat Nov 28 15:07:52 2026
+Sat Nov 28 21:54:49 2026
 
 Copyright (c) 1991-1994 by NeoCAD Inc. All rights reserved.
 Copyright (c) 1995 AT&T Corp.   All rights reserved.
@@ -52,7 +52,7 @@ create_clock -name {int_osc} -period 20.8333 [get_pins {u_hfosc/CLKHF }]
 
 1.2  Constraint Coverage
 ---------------------------
-Constraint Coverage: 56.1441%
+Constraint Coverage: 36.2022%
 
 
 1.3  Overall Summary
@@ -100,18 +100,18 @@ create_generated_clock,
      Listing 10 Start or End Points     |           Type           
 -------------------------------------------------------------------
 nrst_in                                 |                     input
-CLK                                     |                    output
-E                                       |                    output
-LAT                                     |                    output
-OE                                      |                    output
 D                                       |                    output
 C                                       |                    output
 B                                       |                    output
 A                                       |                    output
-R2                                      |                    output
+E                                       |                    output
+CLK                                     |                    output
+LAT                                     |                    output
+R1                                      |                    output
+G1                                      |                    output
 -------------------------------------------------------------------
                                         |                          
-Number of I/O ports without constraint  |                        11
+Number of I/O ports without constraint  |                        13
                                         |                          
 -------------------------------------------------------------------
 
@@ -160,22 +160,23 @@ Clock Domain Crossing
 -------------------------------------------------------
           Listing 10 End Points          |    Slack    
 -------------------------------------------------------
-{u__pwr_rst/u_pwr_cnt/count__i24/SP   u__pwr_rst/u_pwr_cnt/count__i25/SP}              
-                                         |    4.538 ns 
-{u__pwr_rst/u_pwr_cnt/count__i20/SP   u__pwr_rst/u_pwr_cnt/count__i21/SP}              
-                                         |    4.538 ns 
+{u__pwr_rst/u_pwr_cnt/count__i6/SP   u__pwr_rst/u_pwr_cnt/count__i7/SP}              
+                                         |    4.338 ns 
+{u__pwr_rst/u_pwr_cnt/count__i4/SP   u__pwr_rst/u_pwr_cnt/count__i5/SP}              
+                                         |    4.338 ns 
+{u__pwr_rst/u_pwr_cnt/count__i2/SP   u__pwr_rst/u_pwr_cnt/count__i3/SP}              
+                                         |    4.338 ns 
 u__pwr_rst/u_pwr_cnt/count__i25/D        |    4.748 ns 
+u__pwr_rst/u_pwr_cnt/count__i24/D        |    4.761 ns 
 {u__pwr_rst/u_pwr_cnt/count__i18/SP   u__pwr_rst/u_pwr_cnt/count__i19/SP}              
-                                         |    5.000 ns 
-{u__pwr_rst/u_pwr_cnt/count__i14/SP   u__pwr_rst/u_pwr_cnt/count__i15/SP}              
-                                         |    5.000 ns 
-{u__pwr_rst/u_pwr_cnt/count__i8/SP   u__pwr_rst/u_pwr_cnt/count__i9/SP}              
-                                         |    5.000 ns 
-u__pwr_rst/u_pwr_cnt/count__i24/D        |    5.025 ns 
+                                         |    4.853 ns 
+{u__pwr_rst/u_pwr_cnt/count__i16/SP   u__pwr_rst/u_pwr_cnt/count__i17/SP}              
+                                         |    4.853 ns 
+{u__pwr_rst/u_pwr_cnt/count__i12/SP   u__pwr_rst/u_pwr_cnt/count__i13/SP}              
+                                         |    4.853 ns 
+{u__pwr_rst/u_pwr_cnt/count__i10/SP   u__pwr_rst/u_pwr_cnt/count__i11/SP}              
+                                         |    4.853 ns 
 u__pwr_rst/u_pwr_cnt/count__i23/D        |    5.038 ns 
-u_clk_div/count_143__i2/SR               |    5.395 ns 
-{u_clk_div/count_143__i0/SR   u_clk_div/count_143__i1/SR}              
-                                         |    5.395 ns 
 -------------------------------------------------------
                                          |             
 Setup # of endpoints with negative slack:|           0 
@@ -198,42 +199,43 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 ++++ Path 1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : {u__pwr_rst/u_pwr_cnt/count__i24/SP   u__pwr_rst/u_pwr_cnt/count__i25/SP}  (SLICE_R16C5A)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i14/Q  (SLICE_R17C10A)
+Path End         : {u__pwr_rst/u_pwr_cnt/count__i6/SP   u__pwr_rst/u_pwr_cnt/count__i7/SP}  (SLICE_R17C8B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 4
-Delay Ratio      : 83.0% (route), 17.0% (logic)
+Delay Ratio      : 83.2% (route), 16.8% (logic)
 Clock Skew       : 0.000 ns 
 Setup Constraint : 20.833 ns 
-Path Slack       : 4.538 ns  (Passed)
+Path Slack       : 4.338 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                  5.499  19      
-{u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
+u_sync/int_osc                                               NET DELAY           5.499                  5.499  19      
+{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY     1.388                  6.887  2       
-u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY           2.141                  9.028  2       
-u__pwr_rst/u_pwr_cnt/i7_4_lut/B->u__pwr_rst/u_pwr_cnt/i7_4_lut/Z
-                                          SLICE_R16C4B       A0_TO_F0_DELAY      0.449                  9.477  1       
-u__pwr_rst/u_pwr_cnt/n19                                     NET DELAY           3.661                 13.138  1       
-u__pwr_rst/i1134_4_lut/C->u__pwr_rst/i1134_4_lut/Z
-                                          SLICE_R14C3A       A1_TO_F1_DELAY      0.449                 13.587  29      
-u__pwr_rst/u_pwr_cnt/n1317                                   NET DELAY           3.357                 16.944  29      
-i393_2_lut_3_lut/B->i393_2_lut_3_lut/Z    SLICE_R14C6A       D1_TO_F1_DELAY      0.449                 17.393  13      
-u__pwr_rst/u_pwr_cnt/n461                                    NET DELAY           4.203                 21.596  13      
-{u__pwr_rst/u_pwr_cnt/count__i24/SP   u__pwr_rst/u_pwr_cnt/count__i25/SP}
-                                                             ENDPOINT            0.000                 21.596  1       
+u__pwr_rst/u_pwr_cnt/count__i14/CK->u__pwr_rst/u_pwr_cnt/count__i14/Q
+                                          SLICE_R17C10A      CLK_TO_Q0_DELAY     1.388                  6.887  2       
+u__pwr_rst/u_pwr_cnt/cnt[14]                                 NET DELAY           3.265                 10.152  2       
+u__pwr_rst/u_pwr_cnt/i1_4_lut/B->u__pwr_rst/u_pwr_cnt/i1_4_lut/Z
+                                          SLICE_R15C9D       B0_TO_F0_DELAY      0.449                 10.601  1       
+u__pwr_rst/u_pwr_cnt/n2729                                   NET DELAY           2.763                 13.364  1       
+u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/B->u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/Z
+                                          SLICE_R14C8A       D1_TO_F1_DELAY      0.449                 13.813  29      
+u_matrix_driver/u_row_driver/u_col_cnt/n2730
+                                                             NET DELAY           3.027                 16.840  29      
+i874_2_lut_3_lut/B->i874_2_lut_3_lut/Z    SLICE_R14C8D       C0_TO_F0_DELAY      0.449                 17.289  13      
+u__pwr_rst/u_pwr_cnt/n1036                                   NET DELAY           4.507                 21.796  13      
+{u__pwr_rst/u_pwr_cnt/count__i6/SP   u__pwr_rst/u_pwr_cnt/count__i7/SP}
+                                                             ENDPOINT            0.000                 21.796  1       
 
 
 Destination Clock Path
@@ -241,58 +243,59 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
                                                              CONSTRAINT          0.000                 20.833  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                 26.332  19      
-{u__pwr_rst/u_pwr_cnt/count__i24/CK   u__pwr_rst/u_pwr_cnt/count__i25/CK}
+u_sync/int_osc                                               NET DELAY           5.499                 26.332  19      
+{u__pwr_rst/u_pwr_cnt/count__i6/CK   u__pwr_rst/u_pwr_cnt/count__i7/CK}
                                                              CLOCK PIN           0.000                 26.332  1       
                                                              Uncertainty      -(0.000)                 26.332  
                                                              Setup time       -(0.198)                 26.134  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
 Required Time                                                                                          26.134  
-Arrival Time                                                                                        -(21.595)  
+Arrival Time                                                                                        -(21.795)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                    4.538  
+Path Slack  (Passed)                                                                                    4.338  
 
 
 
 
 ++++ Path 2 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : {u__pwr_rst/u_pwr_cnt/count__i20/SP   u__pwr_rst/u_pwr_cnt/count__i21/SP}  (SLICE_R16C5D)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i14/Q  (SLICE_R17C10A)
+Path End         : {u__pwr_rst/u_pwr_cnt/count__i4/SP   u__pwr_rst/u_pwr_cnt/count__i5/SP}  (SLICE_R17C8C)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 4
-Delay Ratio      : 83.0% (route), 17.0% (logic)
+Delay Ratio      : 83.2% (route), 16.8% (logic)
 Clock Skew       : 0.000 ns 
 Setup Constraint : 20.833 ns 
-Path Slack       : 4.538 ns  (Passed)
+Path Slack       : 4.338 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                  5.499  19      
-{u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
+u_sync/int_osc                                               NET DELAY           5.499                  5.499  19      
+{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY     1.388                  6.887  2       
-u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY           2.141                  9.028  2       
-u__pwr_rst/u_pwr_cnt/i7_4_lut/B->u__pwr_rst/u_pwr_cnt/i7_4_lut/Z
-                                          SLICE_R16C4B       A0_TO_F0_DELAY      0.449                  9.477  1       
-u__pwr_rst/u_pwr_cnt/n19                                     NET DELAY           3.661                 13.138  1       
-u__pwr_rst/i1134_4_lut/C->u__pwr_rst/i1134_4_lut/Z
-                                          SLICE_R14C3A       A1_TO_F1_DELAY      0.449                 13.587  29      
-u__pwr_rst/u_pwr_cnt/n1317                                   NET DELAY           3.357                 16.944  29      
-i393_2_lut_3_lut/B->i393_2_lut_3_lut/Z    SLICE_R14C6A       D1_TO_F1_DELAY      0.449                 17.393  13      
-u__pwr_rst/u_pwr_cnt/n461                                    NET DELAY           4.203                 21.596  13      
-{u__pwr_rst/u_pwr_cnt/count__i20/SP   u__pwr_rst/u_pwr_cnt/count__i21/SP}
-                                                             ENDPOINT            0.000                 21.596  1       
+u__pwr_rst/u_pwr_cnt/count__i14/CK->u__pwr_rst/u_pwr_cnt/count__i14/Q
+                                          SLICE_R17C10A      CLK_TO_Q0_DELAY     1.388                  6.887  2       
+u__pwr_rst/u_pwr_cnt/cnt[14]                                 NET DELAY           3.265                 10.152  2       
+u__pwr_rst/u_pwr_cnt/i1_4_lut/B->u__pwr_rst/u_pwr_cnt/i1_4_lut/Z
+                                          SLICE_R15C9D       B0_TO_F0_DELAY      0.449                 10.601  1       
+u__pwr_rst/u_pwr_cnt/n2729                                   NET DELAY           2.763                 13.364  1       
+u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/B->u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/Z
+                                          SLICE_R14C8A       D1_TO_F1_DELAY      0.449                 13.813  29      
+u_matrix_driver/u_row_driver/u_col_cnt/n2730
+                                                             NET DELAY           3.027                 16.840  29      
+i874_2_lut_3_lut/B->i874_2_lut_3_lut/Z    SLICE_R14C8D       C0_TO_F0_DELAY      0.449                 17.289  13      
+u__pwr_rst/u_pwr_cnt/n1036                                   NET DELAY           4.507                 21.796  13      
+{u__pwr_rst/u_pwr_cnt/count__i4/SP   u__pwr_rst/u_pwr_cnt/count__i5/SP}
+                                                             ENDPOINT            0.000                 21.796  1       
 
 
 Destination Clock Path
@@ -300,24 +303,84 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
                                                              CONSTRAINT          0.000                 20.833  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                 26.332  19      
-{u__pwr_rst/u_pwr_cnt/count__i20/CK   u__pwr_rst/u_pwr_cnt/count__i21/CK}
+u_sync/int_osc                                               NET DELAY           5.499                 26.332  19      
+{u__pwr_rst/u_pwr_cnt/count__i4/CK   u__pwr_rst/u_pwr_cnt/count__i5/CK}
                                                              CLOCK PIN           0.000                 26.332  1       
                                                              Uncertainty      -(0.000)                 26.332  
                                                              Setup time       -(0.198)                 26.134  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
 Required Time                                                                                          26.134  
-Arrival Time                                                                                        -(21.595)  
+Arrival Time                                                                                        -(21.795)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                    4.538  
+Path Slack  (Passed)                                                                                    4.338  
 
 
 
 
 ++++ Path 3 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i25/D  (SLICE_R16C5A)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i14/Q  (SLICE_R17C10A)
+Path End         : {u__pwr_rst/u_pwr_cnt/count__i2/SP   u__pwr_rst/u_pwr_cnt/count__i3/SP}  (SLICE_R17C8A)
+Source Clock     : int_osc (R)
+Destination Clock: int_osc (R)
+Logic Level      : 4
+Delay Ratio      : 83.2% (route), 16.8% (logic)
+Clock Skew       : 0.000 ns 
+Setup Constraint : 20.833 ns 
+Path Slack       : 4.338 ns  (Passed)
+
+
+Source Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
+u_sync/int_osc                                               NET DELAY           5.499                  5.499  19      
+{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
+                                                             CLOCK PIN           0.000                  5.499  1       
+
+
+Data Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u__pwr_rst/u_pwr_cnt/count__i14/CK->u__pwr_rst/u_pwr_cnt/count__i14/Q
+                                          SLICE_R17C10A      CLK_TO_Q0_DELAY     1.388                  6.887  2       
+u__pwr_rst/u_pwr_cnt/cnt[14]                                 NET DELAY           3.265                 10.152  2       
+u__pwr_rst/u_pwr_cnt/i1_4_lut/B->u__pwr_rst/u_pwr_cnt/i1_4_lut/Z
+                                          SLICE_R15C9D       B0_TO_F0_DELAY      0.449                 10.601  1       
+u__pwr_rst/u_pwr_cnt/n2729                                   NET DELAY           2.763                 13.364  1       
+u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/B->u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/Z
+                                          SLICE_R14C8A       D1_TO_F1_DELAY      0.449                 13.813  29      
+u_matrix_driver/u_row_driver/u_col_cnt/n2730
+                                                             NET DELAY           3.027                 16.840  29      
+i874_2_lut_3_lut/B->i874_2_lut_3_lut/Z    SLICE_R14C8D       C0_TO_F0_DELAY      0.449                 17.289  13      
+u__pwr_rst/u_pwr_cnt/n1036                                   NET DELAY           4.507                 21.796  13      
+{u__pwr_rst/u_pwr_cnt/count__i2/SP   u__pwr_rst/u_pwr_cnt/count__i3/SP}
+                                                             ENDPOINT            0.000                 21.796  1       
+
+
+Destination Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+                                                             CONSTRAINT          0.000                 20.833  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
+u_sync/int_osc                                               NET DELAY           5.499                 26.332  19      
+{u__pwr_rst/u_pwr_cnt/count__i2/CK   u__pwr_rst/u_pwr_cnt/count__i3/CK}
+                                                             CLOCK PIN           0.000                 26.332  1       
+                                                             Uncertainty      -(0.000)                 26.332  
+                                                             Setup time       -(0.198)                 26.134  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Required Time                                                                                          26.134  
+Arrival Time                                                                                        -(21.795)  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Path Slack  (Passed)                                                                                    4.338  
+
+
+
+
+++++ Path 4 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R15C8C)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i25/D  (SLICE_R17C11A)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 28
@@ -331,7 +394,7 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY               5.499                  5.499  19      
+u_sync/int_osc                                               NET DELAY               5.499                  5.499  19      
 {u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
                                                              CLOCK PIN               0.000                  5.499  1       
 
@@ -340,88 +403,88 @@ Data Path
 Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY         1.388                  6.887  2       
+                                          SLICE_R15C8C       CLK_TO_Q1_DELAY         1.388                  6.887  2       
 u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY               2.075                  8.962  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_1/B1->u__pwr_rst/u_pwr_cnt/add_6_add_5_1/CO1
-                                          SLICE_R15C3A       B1_TO_COUT1_DELAY       0.357                  9.319  2       
-u__pwr_rst/u_pwr_cnt/n984                                    NET DELAY               0.000                  9.319  2       
+                                          SLICE_R16C8A       B1_TO_COUT1_DELAY       0.357                  9.319  2       
+u__pwr_rst/u_pwr_cnt/n2548                                   NET DELAY               0.000                  9.319  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CO0
-                                          SLICE_R15C3B       CIN0_TO_COUT0_DELAY     0.277                  9.596  2       
-u__pwr_rst/u_pwr_cnt/n1718                                   NET DELAY               0.000                  9.596  2       
+                                          SLICE_R16C8B       CIN0_TO_COUT0_DELAY     0.277                  9.596  2       
+u__pwr_rst/u_pwr_cnt/n3459                                   NET DELAY               0.000                  9.596  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CO1
-                                          SLICE_R15C3B       CIN1_TO_COUT1_DELAY     0.277                  9.873  2       
-u__pwr_rst/u_pwr_cnt/n986                                    NET DELAY               0.000                  9.873  2       
+                                          SLICE_R16C8B       CIN1_TO_COUT1_DELAY     0.277                  9.873  2       
+u__pwr_rst/u_pwr_cnt/n2550                                   NET DELAY               0.000                  9.873  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CO0
-                                          SLICE_R15C3C       CIN0_TO_COUT0_DELAY     0.277                 10.150  2       
-u__pwr_rst/u_pwr_cnt/n1733                                   NET DELAY               0.000                 10.150  2       
+                                          SLICE_R16C8C       CIN0_TO_COUT0_DELAY     0.277                 10.150  2       
+u__pwr_rst/u_pwr_cnt/n3462                                   NET DELAY               0.000                 10.150  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CO1
-                                          SLICE_R15C3C       CIN1_TO_COUT1_DELAY     0.277                 10.427  2       
-u__pwr_rst/u_pwr_cnt/n988                                    NET DELAY               0.000                 10.427  2       
+                                          SLICE_R16C8C       CIN1_TO_COUT1_DELAY     0.277                 10.427  2       
+u__pwr_rst/u_pwr_cnt/n2552                                   NET DELAY               0.000                 10.427  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CO0
-                                          SLICE_R15C3D       CIN0_TO_COUT0_DELAY     0.277                 10.704  2       
-u__pwr_rst/u_pwr_cnt/n1736                                   NET DELAY               0.000                 10.704  2       
+                                          SLICE_R16C8D       CIN0_TO_COUT0_DELAY     0.277                 10.704  2       
+u__pwr_rst/u_pwr_cnt/n3465                                   NET DELAY               0.000                 10.704  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CO1
-                                          SLICE_R15C3D       CIN1_TO_COUT1_DELAY     0.277                 10.981  2       
-u__pwr_rst/u_pwr_cnt/n990                                    NET DELAY               0.555                 11.536  2       
+                                          SLICE_R16C8D       CIN1_TO_COUT1_DELAY     0.277                 10.981  2       
+u__pwr_rst/u_pwr_cnt/n2554                                   NET DELAY               0.555                 11.536  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CO0
-                                          SLICE_R15C4A       CIN0_TO_COUT0_DELAY     0.277                 11.813  2       
-u__pwr_rst/u_pwr_cnt/n1739                                   NET DELAY               0.000                 11.813  2       
+                                          SLICE_R16C9A       CIN0_TO_COUT0_DELAY     0.277                 11.813  2       
+u__pwr_rst/u_pwr_cnt/n3468                                   NET DELAY               0.000                 11.813  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CO1
-                                          SLICE_R15C4A       CIN1_TO_COUT1_DELAY     0.277                 12.090  2       
-u__pwr_rst/u_pwr_cnt/n992                                    NET DELAY               0.000                 12.090  2       
+                                          SLICE_R16C9A       CIN1_TO_COUT1_DELAY     0.277                 12.090  2       
+u__pwr_rst/u_pwr_cnt/n2556                                   NET DELAY               0.000                 12.090  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CO0
-                                          SLICE_R15C4B       CIN0_TO_COUT0_DELAY     0.277                 12.367  2       
-u__pwr_rst/u_pwr_cnt/n1742                                   NET DELAY               0.000                 12.367  2       
+                                          SLICE_R16C9B       CIN0_TO_COUT0_DELAY     0.277                 12.367  2       
+u__pwr_rst/u_pwr_cnt/n3471                                   NET DELAY               0.000                 12.367  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CO1
-                                          SLICE_R15C4B       CIN1_TO_COUT1_DELAY     0.277                 12.644  2       
-u__pwr_rst/u_pwr_cnt/n994                                    NET DELAY               0.000                 12.644  2       
+                                          SLICE_R16C9B       CIN1_TO_COUT1_DELAY     0.277                 12.644  2       
+u__pwr_rst/u_pwr_cnt/n2558                                   NET DELAY               0.000                 12.644  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CO0
-                                          SLICE_R15C4C       CIN0_TO_COUT0_DELAY     0.277                 12.921  2       
-u__pwr_rst/u_pwr_cnt/n1745                                   NET DELAY               0.000                 12.921  2       
+                                          SLICE_R16C9C       CIN0_TO_COUT0_DELAY     0.277                 12.921  2       
+u__pwr_rst/u_pwr_cnt/n3474                                   NET DELAY               0.000                 12.921  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CO1
-                                          SLICE_R15C4C       CIN1_TO_COUT1_DELAY     0.277                 13.198  2       
-u__pwr_rst/u_pwr_cnt/n996                                    NET DELAY               0.000                 13.198  2       
+                                          SLICE_R16C9C       CIN1_TO_COUT1_DELAY     0.277                 13.198  2       
+u__pwr_rst/u_pwr_cnt/n2560                                   NET DELAY               0.000                 13.198  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CO0
-                                          SLICE_R15C4D       CIN0_TO_COUT0_DELAY     0.277                 13.475  2       
-u__pwr_rst/u_pwr_cnt/n1748                                   NET DELAY               0.000                 13.475  2       
+                                          SLICE_R16C9D       CIN0_TO_COUT0_DELAY     0.277                 13.475  2       
+u__pwr_rst/u_pwr_cnt/n3477                                   NET DELAY               0.000                 13.475  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CO1
-                                          SLICE_R15C4D       CIN1_TO_COUT1_DELAY     0.277                 13.752  2       
-u__pwr_rst/u_pwr_cnt/n998                                    NET DELAY               0.555                 14.307  2       
+                                          SLICE_R16C9D       CIN1_TO_COUT1_DELAY     0.277                 13.752  2       
+u__pwr_rst/u_pwr_cnt/n2562                                   NET DELAY               0.555                 14.307  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CO0
-                                          SLICE_R15C5A       CIN0_TO_COUT0_DELAY     0.277                 14.584  2       
-u__pwr_rst/u_pwr_cnt/n1751                                   NET DELAY               0.000                 14.584  2       
+                                          SLICE_R16C10A      CIN0_TO_COUT0_DELAY     0.277                 14.584  2       
+u__pwr_rst/u_pwr_cnt/n3480                                   NET DELAY               0.000                 14.584  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CO1
-                                          SLICE_R15C5A       CIN1_TO_COUT1_DELAY     0.277                 14.861  2       
-u__pwr_rst/u_pwr_cnt/n1000                                   NET DELAY               0.000                 14.861  2       
+                                          SLICE_R16C10A      CIN1_TO_COUT1_DELAY     0.277                 14.861  2       
+u__pwr_rst/u_pwr_cnt/n2564                                   NET DELAY               0.000                 14.861  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CO0
-                                          SLICE_R15C5B       CIN0_TO_COUT0_DELAY     0.277                 15.138  2       
-u__pwr_rst/u_pwr_cnt/n1754                                   NET DELAY               0.000                 15.138  2       
+                                          SLICE_R16C10B      CIN0_TO_COUT0_DELAY     0.277                 15.138  2       
+u__pwr_rst/u_pwr_cnt/n3483                                   NET DELAY               0.000                 15.138  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CO1
-                                          SLICE_R15C5B       CIN1_TO_COUT1_DELAY     0.277                 15.415  2       
-u__pwr_rst/u_pwr_cnt/n1002                                   NET DELAY               0.000                 15.415  2       
+                                          SLICE_R16C10B      CIN1_TO_COUT1_DELAY     0.277                 15.415  2       
+u__pwr_rst/u_pwr_cnt/n2566                                   NET DELAY               0.000                 15.415  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CO0
-                                          SLICE_R15C5C       CIN0_TO_COUT0_DELAY     0.277                 15.692  2       
-u__pwr_rst/u_pwr_cnt/n1757                                   NET DELAY               0.000                 15.692  2       
+                                          SLICE_R16C10C      CIN0_TO_COUT0_DELAY     0.277                 15.692  2       
+u__pwr_rst/u_pwr_cnt/n3486                                   NET DELAY               0.000                 15.692  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CO1
-                                          SLICE_R15C5C       CIN1_TO_COUT1_DELAY     0.277                 15.969  2       
-u__pwr_rst/u_pwr_cnt/n1004                                   NET DELAY               0.000                 15.969  2       
+                                          SLICE_R16C10C      CIN1_TO_COUT1_DELAY     0.277                 15.969  2       
+u__pwr_rst/u_pwr_cnt/n2568                                   NET DELAY               0.000                 15.969  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CO0
-                                          SLICE_R15C5D       CIN0_TO_COUT0_DELAY     0.277                 16.246  2       
-u__pwr_rst/u_pwr_cnt/n1760                                   NET DELAY               0.000                 16.246  2       
+                                          SLICE_R16C10D      CIN0_TO_COUT0_DELAY     0.277                 16.246  2       
+u__pwr_rst/u_pwr_cnt/n3489                                   NET DELAY               0.000                 16.246  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CO1
-                                          SLICE_R15C5D       CIN1_TO_COUT1_DELAY     0.277                 16.523  2       
-u__pwr_rst/u_pwr_cnt/n1006                                   NET DELAY               0.555                 17.078  2       
+                                          SLICE_R16C10D      CIN1_TO_COUT1_DELAY     0.277                 16.523  2       
+u__pwr_rst/u_pwr_cnt/n2570                                   NET DELAY               0.555                 17.078  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_25/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_25/CO0
-                                          SLICE_R15C6A       CIN0_TO_COUT0_DELAY     0.277                 17.355  2       
-u__pwr_rst/u_pwr_cnt/n1763                                   NET DELAY               0.000                 17.355  2       
+                                          SLICE_R16C11A      CIN0_TO_COUT0_DELAY     0.277                 17.355  2       
+u__pwr_rst/u_pwr_cnt/n3492                                   NET DELAY               0.000                 17.355  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_25/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_25/CO1
-                                          SLICE_R15C6A       CIN1_TO_COUT1_DELAY     0.277                 17.632  2       
-u__pwr_rst/u_pwr_cnt/n1008                                   NET DELAY               0.661                 18.293  2       
+                                          SLICE_R16C11A      CIN1_TO_COUT1_DELAY     0.277                 17.632  2       
+u__pwr_rst/u_pwr_cnt/n2572                                   NET DELAY               0.661                 18.293  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_27/D0->u__pwr_rst/u_pwr_cnt/add_6_add_5_27/S0
-                                          SLICE_R15C6B       D0_TO_F0_DELAY          0.449                 18.742  1       
+                                          SLICE_R16C11B      D0_TO_F0_DELAY          0.449                 18.742  1       
 u__pwr_rst/u_pwr_cnt/n137[25]                                NET DELAY               2.168                 20.910  1       
-u__pwr_rst/u_pwr_cnt/i669_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i669_2_lut_3_lut/Z
-                                          SLICE_R16C5A       D1_TO_F1_DELAY          0.476                 21.386  1       
+u__pwr_rst/u_pwr_cnt/i1667_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1667_2_lut_3_lut/Z
+                                          SLICE_R17C11A      D1_TO_F1_DELAY          0.476                 21.386  1       
 u__pwr_rst/u_pwr_cnt/n33[25]                                 NET DELAY               0.000                 21.386  1       
 u__pwr_rst/u_pwr_cnt/count__i25/D                            ENDPOINT                0.000                 21.386  1       
 
@@ -431,7 +494,7 @@ Name                                      Cell/Site Name     Delay Name         
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
                                                              CONSTRAINT              0.000                 20.833  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY               5.499                 26.332  19      
+u_sync/int_osc                                               NET DELAY               5.499                 26.332  19      
 {u__pwr_rst/u_pwr_cnt/count__i24/CK   u__pwr_rst/u_pwr_cnt/count__i25/CK}
                                                              CLOCK PIN               0.000                 26.332  1       
                                                              Uncertainty          -(0.000)                 26.332  
@@ -445,201 +508,24 @@ Path Slack  (Passed)                                                            
 
 
 
-++++ Path 4 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
-
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : {u__pwr_rst/u_pwr_cnt/count__i18/SP   u__pwr_rst/u_pwr_cnt/count__i19/SP}  (SLICE_R14C5D)
-Source Clock     : int_osc (R)
-Destination Clock: int_osc (R)
-Logic Level      : 4
-Delay Ratio      : 82.5% (route), 17.5% (logic)
-Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : 5.000 ns  (Passed)
-
-
-Source Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                  5.499  19      
-{u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
-                                                             CLOCK PIN           0.000                  5.499  1       
-
-
-Data Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY     1.388                  6.887  2       
-u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY           2.141                  9.028  2       
-u__pwr_rst/u_pwr_cnt/i7_4_lut/B->u__pwr_rst/u_pwr_cnt/i7_4_lut/Z
-                                          SLICE_R16C4B       A0_TO_F0_DELAY      0.449                  9.477  1       
-u__pwr_rst/u_pwr_cnt/n19                                     NET DELAY           3.661                 13.138  1       
-u__pwr_rst/i1134_4_lut/C->u__pwr_rst/i1134_4_lut/Z
-                                          SLICE_R14C3A       A1_TO_F1_DELAY      0.449                 13.587  29      
-u__pwr_rst/u_pwr_cnt/n1317                                   NET DELAY           3.357                 16.944  29      
-i393_2_lut_3_lut/B->i393_2_lut_3_lut/Z    SLICE_R14C6A       D1_TO_F1_DELAY      0.449                 17.393  13      
-u__pwr_rst/u_pwr_cnt/n461                                    NET DELAY           3.741                 21.134  13      
-{u__pwr_rst/u_pwr_cnt/count__i18/SP   u__pwr_rst/u_pwr_cnt/count__i19/SP}
-                                                             ENDPOINT            0.000                 21.134  1       
-
-
-Destination Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                 26.332  19      
-{u__pwr_rst/u_pwr_cnt/count__i18/CK   u__pwr_rst/u_pwr_cnt/count__i19/CK}
-                                                             CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.198)                 26.134  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.134  
-Arrival Time                                                                                        -(21.133)  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                    5.000  
-
-
-
-
 ++++ Path 5 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : {u__pwr_rst/u_pwr_cnt/count__i14/SP   u__pwr_rst/u_pwr_cnt/count__i15/SP}  (SLICE_R14C5C)
-Source Clock     : int_osc (R)
-Destination Clock: int_osc (R)
-Logic Level      : 4
-Delay Ratio      : 82.5% (route), 17.5% (logic)
-Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : 5.000 ns  (Passed)
-
-
-Source Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                  5.499  19      
-{u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
-                                                             CLOCK PIN           0.000                  5.499  1       
-
-
-Data Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY     1.388                  6.887  2       
-u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY           2.141                  9.028  2       
-u__pwr_rst/u_pwr_cnt/i7_4_lut/B->u__pwr_rst/u_pwr_cnt/i7_4_lut/Z
-                                          SLICE_R16C4B       A0_TO_F0_DELAY      0.449                  9.477  1       
-u__pwr_rst/u_pwr_cnt/n19                                     NET DELAY           3.661                 13.138  1       
-u__pwr_rst/i1134_4_lut/C->u__pwr_rst/i1134_4_lut/Z
-                                          SLICE_R14C3A       A1_TO_F1_DELAY      0.449                 13.587  29      
-u__pwr_rst/u_pwr_cnt/n1317                                   NET DELAY           3.357                 16.944  29      
-i393_2_lut_3_lut/B->i393_2_lut_3_lut/Z    SLICE_R14C6A       D1_TO_F1_DELAY      0.449                 17.393  13      
-u__pwr_rst/u_pwr_cnt/n461                                    NET DELAY           3.741                 21.134  13      
-{u__pwr_rst/u_pwr_cnt/count__i14/SP   u__pwr_rst/u_pwr_cnt/count__i15/SP}
-                                                             ENDPOINT            0.000                 21.134  1       
-
-
-Destination Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                 26.332  19      
-{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
-                                                             CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.198)                 26.134  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.134  
-Arrival Time                                                                                        -(21.133)  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                    5.000  
-
-
-
-
-++++ Path 6 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
-
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : {u__pwr_rst/u_pwr_cnt/count__i8/SP   u__pwr_rst/u_pwr_cnt/count__i9/SP}  (SLICE_R14C5A)
-Source Clock     : int_osc (R)
-Destination Clock: int_osc (R)
-Logic Level      : 4
-Delay Ratio      : 82.5% (route), 17.5% (logic)
-Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : 5.000 ns  (Passed)
-
-
-Source Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                  5.499  19      
-{u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
-                                                             CLOCK PIN           0.000                  5.499  1       
-
-
-Data Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY     1.388                  6.887  2       
-u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY           2.141                  9.028  2       
-u__pwr_rst/u_pwr_cnt/i7_4_lut/B->u__pwr_rst/u_pwr_cnt/i7_4_lut/Z
-                                          SLICE_R16C4B       A0_TO_F0_DELAY      0.449                  9.477  1       
-u__pwr_rst/u_pwr_cnt/n19                                     NET DELAY           3.661                 13.138  1       
-u__pwr_rst/i1134_4_lut/C->u__pwr_rst/i1134_4_lut/Z
-                                          SLICE_R14C3A       A1_TO_F1_DELAY      0.449                 13.587  29      
-u__pwr_rst/u_pwr_cnt/n1317                                   NET DELAY           3.357                 16.944  29      
-i393_2_lut_3_lut/B->i393_2_lut_3_lut/Z    SLICE_R14C6A       D1_TO_F1_DELAY      0.449                 17.393  13      
-u__pwr_rst/u_pwr_cnt/n461                                    NET DELAY           3.741                 21.134  13      
-{u__pwr_rst/u_pwr_cnt/count__i8/SP   u__pwr_rst/u_pwr_cnt/count__i9/SP}
-                                                             ENDPOINT            0.000                 21.134  1       
-
-
-Destination Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                 26.332  19      
-{u__pwr_rst/u_pwr_cnt/count__i8/CK   u__pwr_rst/u_pwr_cnt/count__i9/CK}
-                                                             CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.198)                 26.134  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.134  
-Arrival Time                                                                                        -(21.133)  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                    5.000  
-
-
-
-
-++++ Path 7 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
-
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i24/D  (SLICE_R16C5A)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R15C8C)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i24/D  (SLICE_R17C11A)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 27
-Delay Ratio      : 42.1% (route), 57.9% (logic)
+Delay Ratio      : 43.0% (route), 57.0% (logic)
 Clock Skew       : 0.000 ns 
 Setup Constraint : 20.833 ns 
-Path Slack       : 5.025 ns  (Passed)
+Path Slack       : 4.761 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY               5.499                  5.499  19      
+u_sync/int_osc                                               NET DELAY               5.499                  5.499  19      
 {u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
                                                              CLOCK PIN               0.000                  5.499  1       
 
@@ -648,87 +534,87 @@ Data Path
 Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY         1.388                  6.887  2       
+                                          SLICE_R15C8C       CLK_TO_Q1_DELAY         1.388                  6.887  2       
 u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY               2.075                  8.962  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_1/B1->u__pwr_rst/u_pwr_cnt/add_6_add_5_1/CO1
-                                          SLICE_R15C3A       B1_TO_COUT1_DELAY       0.357                  9.319  2       
-u__pwr_rst/u_pwr_cnt/n984                                    NET DELAY               0.000                  9.319  2       
+                                          SLICE_R16C8A       B1_TO_COUT1_DELAY       0.357                  9.319  2       
+u__pwr_rst/u_pwr_cnt/n2548                                   NET DELAY               0.000                  9.319  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CO0
-                                          SLICE_R15C3B       CIN0_TO_COUT0_DELAY     0.277                  9.596  2       
-u__pwr_rst/u_pwr_cnt/n1718                                   NET DELAY               0.000                  9.596  2       
+                                          SLICE_R16C8B       CIN0_TO_COUT0_DELAY     0.277                  9.596  2       
+u__pwr_rst/u_pwr_cnt/n3459                                   NET DELAY               0.000                  9.596  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CO1
-                                          SLICE_R15C3B       CIN1_TO_COUT1_DELAY     0.277                  9.873  2       
-u__pwr_rst/u_pwr_cnt/n986                                    NET DELAY               0.000                  9.873  2       
+                                          SLICE_R16C8B       CIN1_TO_COUT1_DELAY     0.277                  9.873  2       
+u__pwr_rst/u_pwr_cnt/n2550                                   NET DELAY               0.000                  9.873  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CO0
-                                          SLICE_R15C3C       CIN0_TO_COUT0_DELAY     0.277                 10.150  2       
-u__pwr_rst/u_pwr_cnt/n1733                                   NET DELAY               0.000                 10.150  2       
+                                          SLICE_R16C8C       CIN0_TO_COUT0_DELAY     0.277                 10.150  2       
+u__pwr_rst/u_pwr_cnt/n3462                                   NET DELAY               0.000                 10.150  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CO1
-                                          SLICE_R15C3C       CIN1_TO_COUT1_DELAY     0.277                 10.427  2       
-u__pwr_rst/u_pwr_cnt/n988                                    NET DELAY               0.000                 10.427  2       
+                                          SLICE_R16C8C       CIN1_TO_COUT1_DELAY     0.277                 10.427  2       
+u__pwr_rst/u_pwr_cnt/n2552                                   NET DELAY               0.000                 10.427  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CO0
-                                          SLICE_R15C3D       CIN0_TO_COUT0_DELAY     0.277                 10.704  2       
-u__pwr_rst/u_pwr_cnt/n1736                                   NET DELAY               0.000                 10.704  2       
+                                          SLICE_R16C8D       CIN0_TO_COUT0_DELAY     0.277                 10.704  2       
+u__pwr_rst/u_pwr_cnt/n3465                                   NET DELAY               0.000                 10.704  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CO1
-                                          SLICE_R15C3D       CIN1_TO_COUT1_DELAY     0.277                 10.981  2       
-u__pwr_rst/u_pwr_cnt/n990                                    NET DELAY               0.555                 11.536  2       
+                                          SLICE_R16C8D       CIN1_TO_COUT1_DELAY     0.277                 10.981  2       
+u__pwr_rst/u_pwr_cnt/n2554                                   NET DELAY               0.555                 11.536  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CO0
-                                          SLICE_R15C4A       CIN0_TO_COUT0_DELAY     0.277                 11.813  2       
-u__pwr_rst/u_pwr_cnt/n1739                                   NET DELAY               0.000                 11.813  2       
+                                          SLICE_R16C9A       CIN0_TO_COUT0_DELAY     0.277                 11.813  2       
+u__pwr_rst/u_pwr_cnt/n3468                                   NET DELAY               0.000                 11.813  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CO1
-                                          SLICE_R15C4A       CIN1_TO_COUT1_DELAY     0.277                 12.090  2       
-u__pwr_rst/u_pwr_cnt/n992                                    NET DELAY               0.000                 12.090  2       
+                                          SLICE_R16C9A       CIN1_TO_COUT1_DELAY     0.277                 12.090  2       
+u__pwr_rst/u_pwr_cnt/n2556                                   NET DELAY               0.000                 12.090  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CO0
-                                          SLICE_R15C4B       CIN0_TO_COUT0_DELAY     0.277                 12.367  2       
-u__pwr_rst/u_pwr_cnt/n1742                                   NET DELAY               0.000                 12.367  2       
+                                          SLICE_R16C9B       CIN0_TO_COUT0_DELAY     0.277                 12.367  2       
+u__pwr_rst/u_pwr_cnt/n3471                                   NET DELAY               0.000                 12.367  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CO1
-                                          SLICE_R15C4B       CIN1_TO_COUT1_DELAY     0.277                 12.644  2       
-u__pwr_rst/u_pwr_cnt/n994                                    NET DELAY               0.000                 12.644  2       
+                                          SLICE_R16C9B       CIN1_TO_COUT1_DELAY     0.277                 12.644  2       
+u__pwr_rst/u_pwr_cnt/n2558                                   NET DELAY               0.000                 12.644  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CO0
-                                          SLICE_R15C4C       CIN0_TO_COUT0_DELAY     0.277                 12.921  2       
-u__pwr_rst/u_pwr_cnt/n1745                                   NET DELAY               0.000                 12.921  2       
+                                          SLICE_R16C9C       CIN0_TO_COUT0_DELAY     0.277                 12.921  2       
+u__pwr_rst/u_pwr_cnt/n3474                                   NET DELAY               0.000                 12.921  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CO1
-                                          SLICE_R15C4C       CIN1_TO_COUT1_DELAY     0.277                 13.198  2       
-u__pwr_rst/u_pwr_cnt/n996                                    NET DELAY               0.000                 13.198  2       
+                                          SLICE_R16C9C       CIN1_TO_COUT1_DELAY     0.277                 13.198  2       
+u__pwr_rst/u_pwr_cnt/n2560                                   NET DELAY               0.000                 13.198  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CO0
-                                          SLICE_R15C4D       CIN0_TO_COUT0_DELAY     0.277                 13.475  2       
-u__pwr_rst/u_pwr_cnt/n1748                                   NET DELAY               0.000                 13.475  2       
+                                          SLICE_R16C9D       CIN0_TO_COUT0_DELAY     0.277                 13.475  2       
+u__pwr_rst/u_pwr_cnt/n3477                                   NET DELAY               0.000                 13.475  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CO1
-                                          SLICE_R15C4D       CIN1_TO_COUT1_DELAY     0.277                 13.752  2       
-u__pwr_rst/u_pwr_cnt/n998                                    NET DELAY               0.555                 14.307  2       
+                                          SLICE_R16C9D       CIN1_TO_COUT1_DELAY     0.277                 13.752  2       
+u__pwr_rst/u_pwr_cnt/n2562                                   NET DELAY               0.555                 14.307  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CO0
-                                          SLICE_R15C5A       CIN0_TO_COUT0_DELAY     0.277                 14.584  2       
-u__pwr_rst/u_pwr_cnt/n1751                                   NET DELAY               0.000                 14.584  2       
+                                          SLICE_R16C10A      CIN0_TO_COUT0_DELAY     0.277                 14.584  2       
+u__pwr_rst/u_pwr_cnt/n3480                                   NET DELAY               0.000                 14.584  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CO1
-                                          SLICE_R15C5A       CIN1_TO_COUT1_DELAY     0.277                 14.861  2       
-u__pwr_rst/u_pwr_cnt/n1000                                   NET DELAY               0.000                 14.861  2       
+                                          SLICE_R16C10A      CIN1_TO_COUT1_DELAY     0.277                 14.861  2       
+u__pwr_rst/u_pwr_cnt/n2564                                   NET DELAY               0.000                 14.861  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CO0
-                                          SLICE_R15C5B       CIN0_TO_COUT0_DELAY     0.277                 15.138  2       
-u__pwr_rst/u_pwr_cnt/n1754                                   NET DELAY               0.000                 15.138  2       
+                                          SLICE_R16C10B      CIN0_TO_COUT0_DELAY     0.277                 15.138  2       
+u__pwr_rst/u_pwr_cnt/n3483                                   NET DELAY               0.000                 15.138  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CO1
-                                          SLICE_R15C5B       CIN1_TO_COUT1_DELAY     0.277                 15.415  2       
-u__pwr_rst/u_pwr_cnt/n1002                                   NET DELAY               0.000                 15.415  2       
+                                          SLICE_R16C10B      CIN1_TO_COUT1_DELAY     0.277                 15.415  2       
+u__pwr_rst/u_pwr_cnt/n2566                                   NET DELAY               0.000                 15.415  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CO0
-                                          SLICE_R15C5C       CIN0_TO_COUT0_DELAY     0.277                 15.692  2       
-u__pwr_rst/u_pwr_cnt/n1757                                   NET DELAY               0.000                 15.692  2       
+                                          SLICE_R16C10C      CIN0_TO_COUT0_DELAY     0.277                 15.692  2       
+u__pwr_rst/u_pwr_cnt/n3486                                   NET DELAY               0.000                 15.692  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CO1
-                                          SLICE_R15C5C       CIN1_TO_COUT1_DELAY     0.277                 15.969  2       
-u__pwr_rst/u_pwr_cnt/n1004                                   NET DELAY               0.000                 15.969  2       
+                                          SLICE_R16C10C      CIN1_TO_COUT1_DELAY     0.277                 15.969  2       
+u__pwr_rst/u_pwr_cnt/n2568                                   NET DELAY               0.000                 15.969  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CO0
-                                          SLICE_R15C5D       CIN0_TO_COUT0_DELAY     0.277                 16.246  2       
-u__pwr_rst/u_pwr_cnt/n1760                                   NET DELAY               0.000                 16.246  2       
+                                          SLICE_R16C10D      CIN0_TO_COUT0_DELAY     0.277                 16.246  2       
+u__pwr_rst/u_pwr_cnt/n3489                                   NET DELAY               0.000                 16.246  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CO1
-                                          SLICE_R15C5D       CIN1_TO_COUT1_DELAY     0.277                 16.523  2       
-u__pwr_rst/u_pwr_cnt/n1006                                   NET DELAY               0.555                 17.078  2       
+                                          SLICE_R16C10D      CIN1_TO_COUT1_DELAY     0.277                 16.523  2       
+u__pwr_rst/u_pwr_cnt/n2570                                   NET DELAY               0.555                 17.078  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_25/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_25/CO0
-                                          SLICE_R15C6A       CIN0_TO_COUT0_DELAY     0.277                 17.355  2       
-u__pwr_rst/u_pwr_cnt/n1763                                   NET DELAY               0.661                 18.016  2       
+                                          SLICE_R16C11A      CIN0_TO_COUT0_DELAY     0.277                 17.355  2       
+u__pwr_rst/u_pwr_cnt/n3492                                   NET DELAY               0.661                 18.016  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_25/D1->u__pwr_rst/u_pwr_cnt/add_6_add_5_25/S1
-                                          SLICE_R15C6A       D1_TO_F1_DELAY          0.449                 18.465  1       
-u__pwr_rst/u_pwr_cnt/n137[24]                                NET DELAY               2.168                 20.633  1       
-u__pwr_rst/u_pwr_cnt/i671_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i671_2_lut_3_lut/Z
-                                          SLICE_R16C5A       D0_TO_F0_DELAY          0.476                 21.109  1       
-u__pwr_rst/u_pwr_cnt/n33[24]                                 NET DELAY               0.000                 21.109  1       
-u__pwr_rst/u_pwr_cnt/count__i24/D                            ENDPOINT                0.000                 21.109  1       
+                                          SLICE_R16C11A      D1_TO_F1_DELAY          0.449                 18.465  1       
+u__pwr_rst/u_pwr_cnt/n137[24]                                NET DELAY               2.432                 20.897  1       
+u__pwr_rst/u_pwr_cnt/i1666_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1666_2_lut_3_lut/Z
+                                          SLICE_R17C11A      C0_TO_F0_DELAY          0.476                 21.373  1       
+u__pwr_rst/u_pwr_cnt/n33[24]                                 NET DELAY               0.000                 21.373  1       
+u__pwr_rst/u_pwr_cnt/count__i24/D                            ENDPOINT                0.000                 21.373  1       
 
 
 Destination Clock Path
@@ -736,24 +622,264 @@ Name                                      Cell/Site Name     Delay Name         
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
                                                              CONSTRAINT              0.000                 20.833  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY               5.499                 26.332  19      
+u_sync/int_osc                                               NET DELAY               5.499                 26.332  19      
 {u__pwr_rst/u_pwr_cnt/count__i24/CK   u__pwr_rst/u_pwr_cnt/count__i25/CK}
                                                              CLOCK PIN               0.000                 26.332  1       
                                                              Uncertainty          -(0.000)                 26.332  
                                                              Setup time           -(0.198)                 26.134  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 Required Time                                                                                              26.134  
-Arrival Time                                                                                            -(21.108)  
+Arrival Time                                                                                            -(21.372)  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                        5.025  
+Path Slack  (Passed)                                                                                        4.761  
+
+
+
+
+++++ Path 6 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i14/Q  (SLICE_R17C10A)
+Path End         : {u__pwr_rst/u_pwr_cnt/count__i18/SP   u__pwr_rst/u_pwr_cnt/count__i19/SP}  (SLICE_R15C10B)
+Source Clock     : int_osc (R)
+Destination Clock: int_osc (R)
+Logic Level      : 4
+Delay Ratio      : 82.7% (route), 17.3% (logic)
+Clock Skew       : 0.000 ns 
+Setup Constraint : 20.833 ns 
+Path Slack       : 4.853 ns  (Passed)
+
+
+Source Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
+u_sync/int_osc                                               NET DELAY           5.499                  5.499  19      
+{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
+                                                             CLOCK PIN           0.000                  5.499  1       
+
+
+Data Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u__pwr_rst/u_pwr_cnt/count__i14/CK->u__pwr_rst/u_pwr_cnt/count__i14/Q
+                                          SLICE_R17C10A      CLK_TO_Q0_DELAY     1.388                  6.887  2       
+u__pwr_rst/u_pwr_cnt/cnt[14]                                 NET DELAY           3.265                 10.152  2       
+u__pwr_rst/u_pwr_cnt/i1_4_lut/B->u__pwr_rst/u_pwr_cnt/i1_4_lut/Z
+                                          SLICE_R15C9D       B0_TO_F0_DELAY      0.449                 10.601  1       
+u__pwr_rst/u_pwr_cnt/n2729                                   NET DELAY           2.763                 13.364  1       
+u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/B->u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/Z
+                                          SLICE_R14C8A       D1_TO_F1_DELAY      0.449                 13.813  29      
+u_matrix_driver/u_row_driver/u_col_cnt/n2730
+                                                             NET DELAY           3.027                 16.840  29      
+i874_2_lut_3_lut/B->i874_2_lut_3_lut/Z    SLICE_R14C8D       C0_TO_F0_DELAY      0.449                 17.289  13      
+u__pwr_rst/u_pwr_cnt/n1036                                   NET DELAY           3.992                 21.281  13      
+{u__pwr_rst/u_pwr_cnt/count__i18/SP   u__pwr_rst/u_pwr_cnt/count__i19/SP}
+                                                             ENDPOINT            0.000                 21.281  1       
+
+
+Destination Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+                                                             CONSTRAINT          0.000                 20.833  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
+u_sync/int_osc                                               NET DELAY           5.499                 26.332  19      
+{u__pwr_rst/u_pwr_cnt/count__i18/CK   u__pwr_rst/u_pwr_cnt/count__i19/CK}
+                                                             CLOCK PIN           0.000                 26.332  1       
+                                                             Uncertainty      -(0.000)                 26.332  
+                                                             Setup time       -(0.198)                 26.134  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Required Time                                                                                          26.134  
+Arrival Time                                                                                        -(21.280)  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Path Slack  (Passed)                                                                                    4.853  
+
+
+
+
+++++ Path 7 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i14/Q  (SLICE_R17C10A)
+Path End         : {u__pwr_rst/u_pwr_cnt/count__i16/SP   u__pwr_rst/u_pwr_cnt/count__i17/SP}  (SLICE_R15C10D)
+Source Clock     : int_osc (R)
+Destination Clock: int_osc (R)
+Logic Level      : 4
+Delay Ratio      : 82.7% (route), 17.3% (logic)
+Clock Skew       : 0.000 ns 
+Setup Constraint : 20.833 ns 
+Path Slack       : 4.853 ns  (Passed)
+
+
+Source Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
+u_sync/int_osc                                               NET DELAY           5.499                  5.499  19      
+{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
+                                                             CLOCK PIN           0.000                  5.499  1       
+
+
+Data Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u__pwr_rst/u_pwr_cnt/count__i14/CK->u__pwr_rst/u_pwr_cnt/count__i14/Q
+                                          SLICE_R17C10A      CLK_TO_Q0_DELAY     1.388                  6.887  2       
+u__pwr_rst/u_pwr_cnt/cnt[14]                                 NET DELAY           3.265                 10.152  2       
+u__pwr_rst/u_pwr_cnt/i1_4_lut/B->u__pwr_rst/u_pwr_cnt/i1_4_lut/Z
+                                          SLICE_R15C9D       B0_TO_F0_DELAY      0.449                 10.601  1       
+u__pwr_rst/u_pwr_cnt/n2729                                   NET DELAY           2.763                 13.364  1       
+u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/B->u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/Z
+                                          SLICE_R14C8A       D1_TO_F1_DELAY      0.449                 13.813  29      
+u_matrix_driver/u_row_driver/u_col_cnt/n2730
+                                                             NET DELAY           3.027                 16.840  29      
+i874_2_lut_3_lut/B->i874_2_lut_3_lut/Z    SLICE_R14C8D       C0_TO_F0_DELAY      0.449                 17.289  13      
+u__pwr_rst/u_pwr_cnt/n1036                                   NET DELAY           3.992                 21.281  13      
+{u__pwr_rst/u_pwr_cnt/count__i16/SP   u__pwr_rst/u_pwr_cnt/count__i17/SP}
+                                                             ENDPOINT            0.000                 21.281  1       
+
+
+Destination Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+                                                             CONSTRAINT          0.000                 20.833  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
+u_sync/int_osc                                               NET DELAY           5.499                 26.332  19      
+{u__pwr_rst/u_pwr_cnt/count__i16/CK   u__pwr_rst/u_pwr_cnt/count__i17/CK}
+                                                             CLOCK PIN           0.000                 26.332  1       
+                                                             Uncertainty      -(0.000)                 26.332  
+                                                             Setup time       -(0.198)                 26.134  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Required Time                                                                                          26.134  
+Arrival Time                                                                                        -(21.280)  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Path Slack  (Passed)                                                                                    4.853  
 
 
 
 
 ++++ Path 8 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i23/D  (SLICE_R16C6B)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i14/Q  (SLICE_R17C10A)
+Path End         : {u__pwr_rst/u_pwr_cnt/count__i12/SP   u__pwr_rst/u_pwr_cnt/count__i13/SP}  (SLICE_R15C9C)
+Source Clock     : int_osc (R)
+Destination Clock: int_osc (R)
+Logic Level      : 4
+Delay Ratio      : 82.7% (route), 17.3% (logic)
+Clock Skew       : 0.000 ns 
+Setup Constraint : 20.833 ns 
+Path Slack       : 4.853 ns  (Passed)
+
+
+Source Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
+u_sync/int_osc                                               NET DELAY           5.499                  5.499  19      
+{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
+                                                             CLOCK PIN           0.000                  5.499  1       
+
+
+Data Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u__pwr_rst/u_pwr_cnt/count__i14/CK->u__pwr_rst/u_pwr_cnt/count__i14/Q
+                                          SLICE_R17C10A      CLK_TO_Q0_DELAY     1.388                  6.887  2       
+u__pwr_rst/u_pwr_cnt/cnt[14]                                 NET DELAY           3.265                 10.152  2       
+u__pwr_rst/u_pwr_cnt/i1_4_lut/B->u__pwr_rst/u_pwr_cnt/i1_4_lut/Z
+                                          SLICE_R15C9D       B0_TO_F0_DELAY      0.449                 10.601  1       
+u__pwr_rst/u_pwr_cnt/n2729                                   NET DELAY           2.763                 13.364  1       
+u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/B->u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/Z
+                                          SLICE_R14C8A       D1_TO_F1_DELAY      0.449                 13.813  29      
+u_matrix_driver/u_row_driver/u_col_cnt/n2730
+                                                             NET DELAY           3.027                 16.840  29      
+i874_2_lut_3_lut/B->i874_2_lut_3_lut/Z    SLICE_R14C8D       C0_TO_F0_DELAY      0.449                 17.289  13      
+u__pwr_rst/u_pwr_cnt/n1036                                   NET DELAY           3.992                 21.281  13      
+{u__pwr_rst/u_pwr_cnt/count__i12/SP   u__pwr_rst/u_pwr_cnt/count__i13/SP}
+                                                             ENDPOINT            0.000                 21.281  1       
+
+
+Destination Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+                                                             CONSTRAINT          0.000                 20.833  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
+u_sync/int_osc                                               NET DELAY           5.499                 26.332  19      
+{u__pwr_rst/u_pwr_cnt/count__i12/CK   u__pwr_rst/u_pwr_cnt/count__i13/CK}
+                                                             CLOCK PIN           0.000                 26.332  1       
+                                                             Uncertainty      -(0.000)                 26.332  
+                                                             Setup time       -(0.198)                 26.134  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Required Time                                                                                          26.134  
+Arrival Time                                                                                        -(21.280)  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Path Slack  (Passed)                                                                                    4.853  
+
+
+
+
+++++ Path 9 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i14/Q  (SLICE_R17C10A)
+Path End         : {u__pwr_rst/u_pwr_cnt/count__i10/SP   u__pwr_rst/u_pwr_cnt/count__i11/SP}  (SLICE_R15C9A)
+Source Clock     : int_osc (R)
+Destination Clock: int_osc (R)
+Logic Level      : 4
+Delay Ratio      : 82.7% (route), 17.3% (logic)
+Clock Skew       : 0.000 ns 
+Setup Constraint : 20.833 ns 
+Path Slack       : 4.853 ns  (Passed)
+
+
+Source Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
+u_sync/int_osc                                               NET DELAY           5.499                  5.499  19      
+{u__pwr_rst/u_pwr_cnt/count__i14/CK   u__pwr_rst/u_pwr_cnt/count__i15/CK}
+                                                             CLOCK PIN           0.000                  5.499  1       
+
+
+Data Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u__pwr_rst/u_pwr_cnt/count__i14/CK->u__pwr_rst/u_pwr_cnt/count__i14/Q
+                                          SLICE_R17C10A      CLK_TO_Q0_DELAY     1.388                  6.887  2       
+u__pwr_rst/u_pwr_cnt/cnt[14]                                 NET DELAY           3.265                 10.152  2       
+u__pwr_rst/u_pwr_cnt/i1_4_lut/B->u__pwr_rst/u_pwr_cnt/i1_4_lut/Z
+                                          SLICE_R15C9D       B0_TO_F0_DELAY      0.449                 10.601  1       
+u__pwr_rst/u_pwr_cnt/n2729                                   NET DELAY           2.763                 13.364  1       
+u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/B->u__pwr_rst/u_pwr_cnt/i1_4_lut_adj_10/Z
+                                          SLICE_R14C8A       D1_TO_F1_DELAY      0.449                 13.813  29      
+u_matrix_driver/u_row_driver/u_col_cnt/n2730
+                                                             NET DELAY           3.027                 16.840  29      
+i874_2_lut_3_lut/B->i874_2_lut_3_lut/Z    SLICE_R14C8D       C0_TO_F0_DELAY      0.449                 17.289  13      
+u__pwr_rst/u_pwr_cnt/n1036                                   NET DELAY           3.992                 21.281  13      
+{u__pwr_rst/u_pwr_cnt/count__i10/SP   u__pwr_rst/u_pwr_cnt/count__i11/SP}
+                                                             ENDPOINT            0.000                 21.281  1       
+
+
+Destination Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+                                                             CONSTRAINT          0.000                 20.833  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
+u_sync/int_osc                                               NET DELAY           5.499                 26.332  19      
+{u__pwr_rst/u_pwr_cnt/count__i10/CK   u__pwr_rst/u_pwr_cnt/count__i11/CK}
+                                                             CLOCK PIN           0.000                 26.332  1       
+                                                             Uncertainty      -(0.000)                 26.332  
+                                                             Setup time       -(0.198)                 26.134  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Required Time                                                                                          26.134  
+Arrival Time                                                                                        -(21.280)  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Path Slack  (Passed)                                                                                    4.853  
+
+
+
+
+++++ Path 10 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R15C8C)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i23/D  (SLICE_R17C10B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 26
@@ -767,7 +893,7 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY               5.499                  5.499  19      
+u_sync/int_osc                                               NET DELAY               5.499                  5.499  19      
 {u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
                                                              CLOCK PIN               0.000                  5.499  1       
 
@@ -776,82 +902,82 @@ Data Path
 Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY         1.388                  6.887  2       
+                                          SLICE_R15C8C       CLK_TO_Q1_DELAY         1.388                  6.887  2       
 u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY               2.075                  8.962  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_1/B1->u__pwr_rst/u_pwr_cnt/add_6_add_5_1/CO1
-                                          SLICE_R15C3A       B1_TO_COUT1_DELAY       0.357                  9.319  2       
-u__pwr_rst/u_pwr_cnt/n984                                    NET DELAY               0.000                  9.319  2       
+                                          SLICE_R16C8A       B1_TO_COUT1_DELAY       0.357                  9.319  2       
+u__pwr_rst/u_pwr_cnt/n2548                                   NET DELAY               0.000                  9.319  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CO0
-                                          SLICE_R15C3B       CIN0_TO_COUT0_DELAY     0.277                  9.596  2       
-u__pwr_rst/u_pwr_cnt/n1718                                   NET DELAY               0.000                  9.596  2       
+                                          SLICE_R16C8B       CIN0_TO_COUT0_DELAY     0.277                  9.596  2       
+u__pwr_rst/u_pwr_cnt/n3459                                   NET DELAY               0.000                  9.596  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/CO1
-                                          SLICE_R15C3B       CIN1_TO_COUT1_DELAY     0.277                  9.873  2       
-u__pwr_rst/u_pwr_cnt/n986                                    NET DELAY               0.000                  9.873  2       
+                                          SLICE_R16C8B       CIN1_TO_COUT1_DELAY     0.277                  9.873  2       
+u__pwr_rst/u_pwr_cnt/n2550                                   NET DELAY               0.000                  9.873  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CO0
-                                          SLICE_R15C3C       CIN0_TO_COUT0_DELAY     0.277                 10.150  2       
-u__pwr_rst/u_pwr_cnt/n1733                                   NET DELAY               0.000                 10.150  2       
+                                          SLICE_R16C8C       CIN0_TO_COUT0_DELAY     0.277                 10.150  2       
+u__pwr_rst/u_pwr_cnt/n3462                                   NET DELAY               0.000                 10.150  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/CO1
-                                          SLICE_R15C3C       CIN1_TO_COUT1_DELAY     0.277                 10.427  2       
-u__pwr_rst/u_pwr_cnt/n988                                    NET DELAY               0.000                 10.427  2       
+                                          SLICE_R16C8C       CIN1_TO_COUT1_DELAY     0.277                 10.427  2       
+u__pwr_rst/u_pwr_cnt/n2552                                   NET DELAY               0.000                 10.427  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CO0
-                                          SLICE_R15C3D       CIN0_TO_COUT0_DELAY     0.277                 10.704  2       
-u__pwr_rst/u_pwr_cnt/n1736                                   NET DELAY               0.000                 10.704  2       
+                                          SLICE_R16C8D       CIN0_TO_COUT0_DELAY     0.277                 10.704  2       
+u__pwr_rst/u_pwr_cnt/n3465                                   NET DELAY               0.000                 10.704  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/CO1
-                                          SLICE_R15C3D       CIN1_TO_COUT1_DELAY     0.277                 10.981  2       
-u__pwr_rst/u_pwr_cnt/n990                                    NET DELAY               0.555                 11.536  2       
+                                          SLICE_R16C8D       CIN1_TO_COUT1_DELAY     0.277                 10.981  2       
+u__pwr_rst/u_pwr_cnt/n2554                                   NET DELAY               0.555                 11.536  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CO0
-                                          SLICE_R15C4A       CIN0_TO_COUT0_DELAY     0.277                 11.813  2       
-u__pwr_rst/u_pwr_cnt/n1739                                   NET DELAY               0.000                 11.813  2       
+                                          SLICE_R16C9A       CIN0_TO_COUT0_DELAY     0.277                 11.813  2       
+u__pwr_rst/u_pwr_cnt/n3468                                   NET DELAY               0.000                 11.813  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_9/CO1
-                                          SLICE_R15C4A       CIN1_TO_COUT1_DELAY     0.277                 12.090  2       
-u__pwr_rst/u_pwr_cnt/n992                                    NET DELAY               0.000                 12.090  2       
+                                          SLICE_R16C9A       CIN1_TO_COUT1_DELAY     0.277                 12.090  2       
+u__pwr_rst/u_pwr_cnt/n2556                                   NET DELAY               0.000                 12.090  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CO0
-                                          SLICE_R15C4B       CIN0_TO_COUT0_DELAY     0.277                 12.367  2       
-u__pwr_rst/u_pwr_cnt/n1742                                   NET DELAY               0.000                 12.367  2       
+                                          SLICE_R16C9B       CIN0_TO_COUT0_DELAY     0.277                 12.367  2       
+u__pwr_rst/u_pwr_cnt/n3471                                   NET DELAY               0.000                 12.367  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_11/CO1
-                                          SLICE_R15C4B       CIN1_TO_COUT1_DELAY     0.277                 12.644  2       
-u__pwr_rst/u_pwr_cnt/n994                                    NET DELAY               0.000                 12.644  2       
+                                          SLICE_R16C9B       CIN1_TO_COUT1_DELAY     0.277                 12.644  2       
+u__pwr_rst/u_pwr_cnt/n2558                                   NET DELAY               0.000                 12.644  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CO0
-                                          SLICE_R15C4C       CIN0_TO_COUT0_DELAY     0.277                 12.921  2       
-u__pwr_rst/u_pwr_cnt/n1745                                   NET DELAY               0.000                 12.921  2       
+                                          SLICE_R16C9C       CIN0_TO_COUT0_DELAY     0.277                 12.921  2       
+u__pwr_rst/u_pwr_cnt/n3474                                   NET DELAY               0.000                 12.921  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_13/CO1
-                                          SLICE_R15C4C       CIN1_TO_COUT1_DELAY     0.277                 13.198  2       
-u__pwr_rst/u_pwr_cnt/n996                                    NET DELAY               0.000                 13.198  2       
+                                          SLICE_R16C9C       CIN1_TO_COUT1_DELAY     0.277                 13.198  2       
+u__pwr_rst/u_pwr_cnt/n2560                                   NET DELAY               0.000                 13.198  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CO0
-                                          SLICE_R15C4D       CIN0_TO_COUT0_DELAY     0.277                 13.475  2       
-u__pwr_rst/u_pwr_cnt/n1748                                   NET DELAY               0.000                 13.475  2       
+                                          SLICE_R16C9D       CIN0_TO_COUT0_DELAY     0.277                 13.475  2       
+u__pwr_rst/u_pwr_cnt/n3477                                   NET DELAY               0.000                 13.475  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_15/CO1
-                                          SLICE_R15C4D       CIN1_TO_COUT1_DELAY     0.277                 13.752  2       
-u__pwr_rst/u_pwr_cnt/n998                                    NET DELAY               0.555                 14.307  2       
+                                          SLICE_R16C9D       CIN1_TO_COUT1_DELAY     0.277                 13.752  2       
+u__pwr_rst/u_pwr_cnt/n2562                                   NET DELAY               0.555                 14.307  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CO0
-                                          SLICE_R15C5A       CIN0_TO_COUT0_DELAY     0.277                 14.584  2       
-u__pwr_rst/u_pwr_cnt/n1751                                   NET DELAY               0.000                 14.584  2       
+                                          SLICE_R16C10A      CIN0_TO_COUT0_DELAY     0.277                 14.584  2       
+u__pwr_rst/u_pwr_cnt/n3480                                   NET DELAY               0.000                 14.584  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_17/CO1
-                                          SLICE_R15C5A       CIN1_TO_COUT1_DELAY     0.277                 14.861  2       
-u__pwr_rst/u_pwr_cnt/n1000                                   NET DELAY               0.000                 14.861  2       
+                                          SLICE_R16C10A      CIN1_TO_COUT1_DELAY     0.277                 14.861  2       
+u__pwr_rst/u_pwr_cnt/n2564                                   NET DELAY               0.000                 14.861  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CO0
-                                          SLICE_R15C5B       CIN0_TO_COUT0_DELAY     0.277                 15.138  2       
-u__pwr_rst/u_pwr_cnt/n1754                                   NET DELAY               0.000                 15.138  2       
+                                          SLICE_R16C10B      CIN0_TO_COUT0_DELAY     0.277                 15.138  2       
+u__pwr_rst/u_pwr_cnt/n3483                                   NET DELAY               0.000                 15.138  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_19/CO1
-                                          SLICE_R15C5B       CIN1_TO_COUT1_DELAY     0.277                 15.415  2       
-u__pwr_rst/u_pwr_cnt/n1002                                   NET DELAY               0.000                 15.415  2       
+                                          SLICE_R16C10B      CIN1_TO_COUT1_DELAY     0.277                 15.415  2       
+u__pwr_rst/u_pwr_cnt/n2566                                   NET DELAY               0.000                 15.415  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CO0
-                                          SLICE_R15C5C       CIN0_TO_COUT0_DELAY     0.277                 15.692  2       
-u__pwr_rst/u_pwr_cnt/n1757                                   NET DELAY               0.000                 15.692  2       
+                                          SLICE_R16C10C      CIN0_TO_COUT0_DELAY     0.277                 15.692  2       
+u__pwr_rst/u_pwr_cnt/n3486                                   NET DELAY               0.000                 15.692  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_21/CO1
-                                          SLICE_R15C5C       CIN1_TO_COUT1_DELAY     0.277                 15.969  2       
-u__pwr_rst/u_pwr_cnt/n1004                                   NET DELAY               0.000                 15.969  2       
+                                          SLICE_R16C10C      CIN1_TO_COUT1_DELAY     0.277                 15.969  2       
+u__pwr_rst/u_pwr_cnt/n2568                                   NET DELAY               0.000                 15.969  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CI0->u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CO0
-                                          SLICE_R15C5D       CIN0_TO_COUT0_DELAY     0.277                 16.246  2       
-u__pwr_rst/u_pwr_cnt/n1760                                   NET DELAY               0.000                 16.246  2       
+                                          SLICE_R16C10D      CIN0_TO_COUT0_DELAY     0.277                 16.246  2       
+u__pwr_rst/u_pwr_cnt/n3489                                   NET DELAY               0.000                 16.246  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CI1->u__pwr_rst/u_pwr_cnt/add_6_add_5_23/CO1
-                                          SLICE_R15C5D       CIN1_TO_COUT1_DELAY     0.277                 16.523  2       
-u__pwr_rst/u_pwr_cnt/n1006                                   NET DELAY               1.216                 17.739  2       
+                                          SLICE_R16C10D      CIN1_TO_COUT1_DELAY     0.277                 16.523  2       
+u__pwr_rst/u_pwr_cnt/n2570                                   NET DELAY               1.216                 17.739  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_25/D0->u__pwr_rst/u_pwr_cnt/add_6_add_5_25/S0
-                                          SLICE_R15C6A       D0_TO_F0_DELAY          0.449                 18.188  1       
+                                          SLICE_R16C11A      D0_TO_F0_DELAY          0.449                 18.188  1       
 u__pwr_rst/u_pwr_cnt/n137[23]                                NET DELAY               2.432                 20.620  1       
-u__pwr_rst/u_pwr_cnt/i672_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i672_2_lut_3_lut/Z
-                                          SLICE_R16C6B       C1_TO_F1_DELAY          0.476                 21.096  1       
+u__pwr_rst/u_pwr_cnt/i1665_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1665_2_lut_3_lut/Z
+                                          SLICE_R17C10B      C1_TO_F1_DELAY          0.476                 21.096  1       
 u__pwr_rst/u_pwr_cnt/n33[23]                                 NET DELAY               0.000                 21.096  1       
 u__pwr_rst/u_pwr_cnt/count__i23/D                            ENDPOINT                0.000                 21.096  1       
 
@@ -861,7 +987,7 @@ Name                                      Cell/Site Name     Delay Name         
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
                                                              CONSTRAINT              0.000                 20.833  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY               5.499                 26.332  19      
+u_sync/int_osc                                               NET DELAY               5.499                 26.332  19      
 {u__pwr_rst/u_pwr_cnt/count__i22/CK   u__pwr_rst/u_pwr_cnt/count__i23/CK}
                                                              CLOCK PIN               0.000                 26.332  1       
                                                              Uncertainty          -(0.000)                 26.332  
@@ -871,130 +997,6 @@ Required Time                                                                   
 Arrival Time                                                                                            -(21.095)  
 ----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
 Path Slack  (Passed)                                                                                        5.038  
-
-
-
-
-++++ Path 9 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
-
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i19/Q  (SLICE_R14C5D)
-Path End         : u_clk_div/count_143__i2/SR  (SLICE_R13C3A)
-Source Clock     : int_osc (R)
-Destination Clock: int_osc (R)
-Logic Level      : 5
-Delay Ratio      : 78.5% (route), 21.5% (logic)
-Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : 5.395 ns  (Passed)
-
-
-Source Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                  5.499  19      
-{u__pwr_rst/u_pwr_cnt/count__i18/CK   u__pwr_rst/u_pwr_cnt/count__i19/CK}
-                                                             CLOCK PIN           0.000                  5.499  1       
-
-
-Data Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i19/CK->u__pwr_rst/u_pwr_cnt/count__i19/Q
-                                          SLICE_R14C5D       CLK_TO_Q1_DELAY     1.388                  6.887  2       
-u__pwr_rst/u_pwr_cnt/cnt[19]                                 NET DELAY           2.617                  9.504  2       
-u__pwr_rst/u_pwr_cnt/i7_4_lut_adj_2/A->u__pwr_rst/u_pwr_cnt/i7_4_lut_adj_2/Z
-                                          SLICE_R16C5B       C0_TO_F0_DELAY      0.449                  9.953  1       
-u__pwr_rst/u_pwr_cnt/n17                                     NET DELAY           2.168                 12.121  1       
-u__pwr_rst/u_pwr_cnt/i9_4_lut_adj_3/A->u__pwr_rst/u_pwr_cnt/i9_4_lut_adj_3/Z
-                                          SLICE_R16C6A       D1_TO_F1_DELAY      0.449                 12.570  29      
-u__pwr_rst/u_pwr_cnt/n422                                    NET DELAY           3.357                 15.927  29      
-u__pwr_rst/i1_2_lut/A->u__pwr_rst/i1_2_lut/Z
-                                          SLICE_R14C3B       D0_TO_F0_DELAY      0.476                 16.403  6       
-u_clk_div/n51                                                NET DELAY           0.304                 16.707  6       
-u_clk_div/i133_2_lut_4_lut/D->u_clk_div/i133_2_lut_4_lut/Z
-                                          SLICE_R14C3B       C1_TO_F1_DELAY      0.449                 17.156  2       
-u_clk_div/n167                                               NET DELAY           3.252                 20.408  2       
-u_clk_div/count_143__i2/SR                                   ENDPOINT            0.000                 20.408  1       
-
-
-Destination Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                 26.332  19      
-u_clk_div/count_143__i2/CK                                   CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.529)                 25.803  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          25.803  
-Arrival Time                                                                                        -(20.407)  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                    5.395  
-
-
-
-
-++++ Path 10 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
-
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i19/Q  (SLICE_R14C5D)
-Path End         : {u_clk_div/count_143__i0/SR   u_clk_div/count_143__i1/SR}  (SLICE_R13C3D)
-Source Clock     : int_osc (R)
-Destination Clock: int_osc (R)
-Logic Level      : 5
-Delay Ratio      : 78.5% (route), 21.5% (logic)
-Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : 5.395 ns  (Passed)
-
-
-Source Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                  5.499  19      
-{u__pwr_rst/u_pwr_cnt/count__i18/CK   u__pwr_rst/u_pwr_cnt/count__i19/CK}
-                                                             CLOCK PIN           0.000                  5.499  1       
-
-
-Data Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i19/CK->u__pwr_rst/u_pwr_cnt/count__i19/Q
-                                          SLICE_R14C5D       CLK_TO_Q1_DELAY     1.388                  6.887  2       
-u__pwr_rst/u_pwr_cnt/cnt[19]                                 NET DELAY           2.617                  9.504  2       
-u__pwr_rst/u_pwr_cnt/i7_4_lut_adj_2/A->u__pwr_rst/u_pwr_cnt/i7_4_lut_adj_2/Z
-                                          SLICE_R16C5B       C0_TO_F0_DELAY      0.449                  9.953  1       
-u__pwr_rst/u_pwr_cnt/n17                                     NET DELAY           2.168                 12.121  1       
-u__pwr_rst/u_pwr_cnt/i9_4_lut_adj_3/A->u__pwr_rst/u_pwr_cnt/i9_4_lut_adj_3/Z
-                                          SLICE_R16C6A       D1_TO_F1_DELAY      0.449                 12.570  29      
-u__pwr_rst/u_pwr_cnt/n422                                    NET DELAY           3.357                 15.927  29      
-u__pwr_rst/i1_2_lut/A->u__pwr_rst/i1_2_lut/Z
-                                          SLICE_R14C3B       D0_TO_F0_DELAY      0.476                 16.403  6       
-u_clk_div/n51                                                NET DELAY           0.304                 16.707  6       
-u_clk_div/i133_2_lut_4_lut/D->u_clk_div/i133_2_lut_4_lut/Z
-                                          SLICE_R14C3B       C1_TO_F1_DELAY      0.449                 17.156  2       
-u_clk_div/n167                                               NET DELAY           3.252                 20.408  2       
-{u_clk_div/count_143__i0/SR   u_clk_div/count_143__i1/SR}
-                                                             ENDPOINT            0.000                 20.408  1       
-
-
-Destination Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  19      
-u_clk_div/int_osc                                            NET DELAY           5.499                 26.332  19      
-{u_clk_div/count_143__i0/CK   u_clk_div/count_143__i1/CK}
-                                                             CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.529)                 25.803  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          25.803  
-Arrival Time                                                                                        -(20.407)  
-----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Passed)                                                                                    5.395  
 
 
 
@@ -1017,13 +1019,13 @@ Path Slack  (Passed)                                                            
           Listing 10 End Points          |    Slack    
 -------------------------------------------------------
 u_clk_div/clk_out/D                      |    1.743 ns 
-u_clk_div/count_143__i2/D                |    1.743 ns 
-u_clk_div/count_143__i0/D                |    1.743 ns 
-u_clk_div/count_143__i1/D                |    1.743 ns 
-u__pwr_rst/u_pwr_cnt/count__i22/D        |    2.343 ns 
+u_clk_div/count_332__i2/D                |    1.743 ns 
+u_clk_div/count_332__i1/D                |    1.743 ns 
+u_clk_div/count_332__i0/D                |    1.743 ns 
 u__pwr_rst/u_pwr_cnt/count__i4/D         |    3.143 ns 
 u__pwr_rst/u_pwr_cnt/count__i5/D         |    3.143 ns 
 u__pwr_rst/u_pwr_cnt/count__i2/D         |    3.143 ns 
+u__pwr_rst/u_pwr_cnt/count__i3/D         |    3.143 ns 
 u__pwr_rst/u_pwr_cnt/count__i1/D         |    3.143 ns 
 u__pwr_rst/u_pwr_cnt/count__i0/D         |    3.143 ns 
 -------------------------------------------------------
@@ -1048,8 +1050,8 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 ++++ Path 1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_clk_div/clk_out/Q  (SLICE_R13C2D)
-Path End         : u_clk_div/clk_out/D  (SLICE_R13C2D)
+Path Begin       : u_clk_div/clk_out/Q  (SLICE_R14C7A)
+Path End         : u_clk_div/clk_out/D  (SLICE_R14C7A)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1063,7 +1065,7 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 u_clk_div/clk_out/CK                                         CLOCK PIN        0.000                  3.084  1       
 
 
@@ -1071,10 +1073,10 @@ Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_clk_div/clk_out/CK->u_clk_div/clk_out/Q
-                                          SLICE_R13C2D       CLK_TO_Q1_DELAY  0.779                  3.863  10      
-u_clk_div/clk_shift                                          NET DELAY        0.712                  4.575  10      
+                                          SLICE_R14C7A       CLK_TO_Q1_DELAY  0.779                  3.863  10      
+u_matrix_driver/u_row_driver/clk_shift                       NET DELAY        0.712                  4.575  10      
 u_clk_div/i16_2_lut_4_lut/A->u_clk_div/i16_2_lut_4_lut/Z
-                                          SLICE_R13C2D       D1_TO_F1_DELAY   0.252                  4.827  1       
+                                          SLICE_R14C7A       D1_TO_F1_DELAY   0.252                  4.827  1       
 u_clk_div/n15                                                NET DELAY        0.000                  4.827  1       
 u_clk_div/clk_out/D                                          ENDPOINT         0.000                  4.827  1       
 
@@ -1084,7 +1086,7 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 u_clk_div/clk_out/CK                                         CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1099,8 +1101,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 2 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_clk_div/count_143__i2/Q  (SLICE_R13C3A)
-Path End         : u_clk_div/count_143__i2/D  (SLICE_R13C3A)
+Path Begin       : u_clk_div/count_332__i2/Q  (SLICE_R13C8D)
+Path End         : u_clk_div/count_332__i2/D  (SLICE_R13C8D)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1114,20 +1116,20 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-u_clk_div/count_143__i2/CK                                   CLOCK PIN        0.000                  3.084  1       
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+u_clk_div/count_332__i2/CK                                   CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_clk_div/count_143__i2/CK->u_clk_div/count_143__i2/Q
-                                          SLICE_R13C3A       CLK_TO_Q0_DELAY  0.779                  3.863  3       
+u_clk_div/count_332__i2/CK->u_clk_div/count_332__i2/Q
+                                          SLICE_R13C8D       CLK_TO_Q0_DELAY  0.779                  3.863  3       
 u_clk_div/count[2]                                           NET DELAY        0.712                  4.575  3       
-u_clk_div/i899_2_lut_3_lut/C->u_clk_div/i899_2_lut_3_lut/Z
-                                          SLICE_R13C3A       D0_TO_F0_DELAY   0.252                  4.827  1       
+u_clk_div/i2376_2_lut_3_lut/C->u_clk_div/i2376_2_lut_3_lut/Z
+                                          SLICE_R13C8D       D0_TO_F0_DELAY   0.252                  4.827  1       
 u_clk_div/n17[2]                                             NET DELAY        0.000                  4.827  1       
-u_clk_div/count_143__i2/D                                    ENDPOINT         0.000                  4.827  1       
+u_clk_div/count_332__i2/D                                    ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
@@ -1135,8 +1137,8 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-u_clk_div/count_143__i2/CK                                   CLOCK PIN        0.000                  3.084  1       
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+u_clk_div/count_332__i2/CK                                   CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
@@ -1150,8 +1152,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 3 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_clk_div/count_143__i0/Q  (SLICE_R13C3D)
-Path End         : u_clk_div/count_143__i0/D  (SLICE_R13C3D)
+Path Begin       : u_clk_div/count_332__i1/Q  (SLICE_R13C8B)
+Path End         : u_clk_div/count_332__i1/D  (SLICE_R13C8B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1165,21 +1167,21 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u_clk_div/count_143__i0/CK   u_clk_div/count_143__i1/CK}
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u_clk_div/count_332__i1/CK   u_clk_div/count_332__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_clk_div/count_143__i0/CK->u_clk_div/count_143__i0/Q
-                                          SLICE_R13C3D       CLK_TO_Q0_DELAY  0.779                  3.863  5       
-u_clk_div/count[0]                                           NET DELAY        0.712                  4.575  5       
-u_clk_div/i890_1_lut/A->u_clk_div/i890_1_lut/Z
-                                          SLICE_R13C3D       D0_TO_F0_DELAY   0.252                  4.827  1       
-u_clk_div/n17[0]                                             NET DELAY        0.000                  4.827  1       
-u_clk_div/count_143__i0/D                                    ENDPOINT         0.000                  4.827  1       
+u_clk_div/count_332__i1/CK->u_clk_div/count_332__i1/Q
+                                          SLICE_R13C8B       CLK_TO_Q0_DELAY  0.779                  3.863  4       
+u_clk_div/count[1]                                           NET DELAY        0.712                  4.575  4       
+u_clk_div/i2369_2_lut/A->u_clk_div/i2369_2_lut/Z
+                                          SLICE_R13C8B       D0_TO_F0_DELAY   0.252                  4.827  1       
+u_clk_div/n17[1]                                             NET DELAY        0.000                  4.827  1       
+u_clk_div/count_332__i1/D                                    ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
@@ -1187,8 +1189,8 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u_clk_div/count_143__i0/CK   u_clk_div/count_143__i1/CK}
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u_clk_div/count_332__i1/CK   u_clk_div/count_332__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1203,8 +1205,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 4 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_clk_div/count_143__i1/Q  (SLICE_R13C3D)
-Path End         : u_clk_div/count_143__i1/D  (SLICE_R13C3D)
+Path Begin       : u_clk_div/count_332__i0/Q  (SLICE_R13C8B)
+Path End         : u_clk_div/count_332__i0/D  (SLICE_R13C8B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1218,21 +1220,21 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u_clk_div/count_143__i0/CK   u_clk_div/count_143__i1/CK}
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u_clk_div/count_332__i1/CK   u_clk_div/count_332__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_clk_div/count_143__i1/CK->u_clk_div/count_143__i1/Q
-                                          SLICE_R13C3D       CLK_TO_Q1_DELAY  0.779                  3.863  4       
-u_clk_div/count[1]                                           NET DELAY        0.712                  4.575  4       
-u_clk_div/i892_2_lut/A->u_clk_div/i892_2_lut/Z
-                                          SLICE_R13C3D       D1_TO_F1_DELAY   0.252                  4.827  1       
-u_clk_div/n17[1]                                             NET DELAY        0.000                  4.827  1       
-u_clk_div/count_143__i1/D                                    ENDPOINT         0.000                  4.827  1       
+u_clk_div/count_332__i0/CK->u_clk_div/count_332__i0/Q
+                                          SLICE_R13C8B       CLK_TO_Q1_DELAY  0.779                  3.863  5       
+u_clk_div/count[0]                                           NET DELAY        0.712                  4.575  5       
+u_clk_div/i2367_1_lut/A->u_clk_div/i2367_1_lut/Z
+                                          SLICE_R13C8B       D1_TO_F1_DELAY   0.252                  4.827  1       
+u_clk_div/n17[0]                                             NET DELAY        0.000                  4.827  1       
+u_clk_div/count_332__i0/D                                    ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
@@ -1240,8 +1242,8 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u_clk_div/count_143__i0/CK   u_clk_div/count_143__i1/CK}
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u_clk_div/count_332__i1/CK   u_clk_div/count_332__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1256,64 +1258,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 5 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i16/Q  (SLICE_R15C6C)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i22/D  (SLICE_R16C6B)
-Source Clock     : int_osc (R)
-Destination Clock: int_osc (R)
-Logic Level      : 3
-Delay Ratio      : 45.2% (route), 54.8% (logic)
-Clock Skew       : 0.000 ns 
-Hold Constraint  : 0.000 ns 
-Path Slack       : 2.343 ns  (Passed)
-
-
-Source Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u__pwr_rst/u_pwr_cnt/count__i16/CK   u__pwr_rst/u_pwr_cnt/count__i17/CK}
-                                                             CLOCK PIN        0.000                  3.084  1       
-
-
-Data Path
-Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i16/CK->u__pwr_rst/u_pwr_cnt/count__i16/Q
-                                          SLICE_R15C6C       CLK_TO_Q0_DELAY  0.779                  3.863  2       
-u__pwr_rst/u_pwr_cnt/cnt[16]                                 NET DELAY        0.912                  4.775  2       
-u__pwr_rst/u_pwr_cnt/i9_4_lut_adj_3/B->u__pwr_rst/u_pwr_cnt/i9_4_lut_adj_3/Z
-                                          SLICE_R16C6A       B1_TO_F1_DELAY   0.252                  5.027  29      
-u__pwr_rst/u_pwr_cnt/n422                                    NET DELAY        0.148                  5.175  29      
-u__pwr_rst/u_pwr_cnt/i674_2_lut_3_lut/B->u__pwr_rst/u_pwr_cnt/i674_2_lut_3_lut/Z
-                                          SLICE_R16C6B       C0_TO_F0_DELAY   0.252                  5.427  1       
-u__pwr_rst/u_pwr_cnt/n33[22]                                 NET DELAY        0.000                  5.427  1       
-u__pwr_rst/u_pwr_cnt/count__i22/D                            ENDPOINT         0.000                  5.427  1       
-
-
-Destination Clock Path
-Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-                                                             CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u__pwr_rst/u_pwr_cnt/count__i22/CK   u__pwr_rst/u_pwr_cnt/count__i23/CK}
-                                                             CLOCK PIN        0.000                  3.084  1       
-                                                             Uncertainty      0.000                  3.084  
-                                                             Hold time        0.000                  3.084  
-----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-Required Time                                                                                       -3.084  
-Arrival Time                                                                                         5.427  
-----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-Path Slack  (Passed)                                                                                 2.343  
-
-
-
-
-++++ Path 6 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
-
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i4/Q  (SLICE_R16C3C)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i4/D  (SLICE_R16C3C)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i4/Q  (SLICE_R17C8C)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i4/D  (SLICE_R17C8C)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 3
@@ -1327,7 +1273,7 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i4/CK   u__pwr_rst/u_pwr_cnt/count__i5/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
@@ -1336,13 +1282,13 @@ Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u__pwr_rst/u_pwr_cnt/count__i4/CK->u__pwr_rst/u_pwr_cnt/count__i4/Q
-                                          SLICE_R16C3C       CLK_TO_Q0_DELAY  0.779                  3.863  2       
+                                          SLICE_R17C8C       CLK_TO_Q0_DELAY  0.779                  3.863  2       
 u__pwr_rst/u_pwr_cnt/cnt[4]                                  NET DELAY        0.912                  4.775  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_5/B1->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/S1
-                                          SLICE_R15C3C       B1_TO_F1_DELAY   0.266                  5.041  1       
+                                          SLICE_R16C8C       B1_TO_F1_DELAY   0.266                  5.041  1       
 u__pwr_rst/u_pwr_cnt/n137[4]                                 NET DELAY        0.934                  5.975  1       
-u__pwr_rst/u_pwr_cnt/i714_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i714_2_lut_3_lut/Z
-                                          SLICE_R16C3C       D0_TO_F0_DELAY   0.252                  6.227  1       
+u__pwr_rst/u_pwr_cnt/i1646_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1646_2_lut_3_lut/Z
+                                          SLICE_R17C8C       D0_TO_F0_DELAY   0.252                  6.227  1       
 u__pwr_rst/u_pwr_cnt/n33[4]                                  NET DELAY        0.000                  6.227  1       
 u__pwr_rst/u_pwr_cnt/count__i4/D                             ENDPOINT         0.000                  6.227  1       
 
@@ -1352,7 +1298,63 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u__pwr_rst/u_pwr_cnt/count__i4/CK   u__pwr_rst/u_pwr_cnt/count__i5/CK}
+                                                             CLOCK PIN        0.000                  3.084  1       
+                                                             Uncertainty      0.000                  3.084  
+                                                             Hold time        0.000                  3.084  
+----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
+Required Time                                                                                       -3.084  
+Arrival Time                                                                                         6.227  
+----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
+Path Slack  (Passed)                                                                                 3.143  
+
+
+
+
+++++ Path 6 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
+
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i5/Q  (SLICE_R17C8C)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i5/D  (SLICE_R17C8C)
+Source Clock     : int_osc (R)
+Destination Clock: int_osc (R)
+Logic Level      : 3
+Delay Ratio      : 58.7% (route), 41.3% (logic)
+Clock Skew       : 0.000 ns 
+Hold Constraint  : 0.000 ns 
+Path Slack       : 3.143 ns  (Passed)
+
+
+Source Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u__pwr_rst/u_pwr_cnt/count__i4/CK   u__pwr_rst/u_pwr_cnt/count__i5/CK}
+                                                             CLOCK PIN        0.000                  3.084  1       
+
+
+Data Path
+Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
+u__pwr_rst/u_pwr_cnt/count__i5/CK->u__pwr_rst/u_pwr_cnt/count__i5/Q
+                                          SLICE_R17C8C       CLK_TO_Q1_DELAY  0.779                  3.863  2       
+u__pwr_rst/u_pwr_cnt/cnt[5]                                  NET DELAY        0.912                  4.775  2       
+u__pwr_rst/u_pwr_cnt/add_6_add_5_7/B0->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/S0
+                                          SLICE_R16C8D       B0_TO_F0_DELAY   0.266                  5.041  1       
+u__pwr_rst/u_pwr_cnt/n137[5]                                 NET DELAY        0.934                  5.975  1       
+u__pwr_rst/u_pwr_cnt/i1647_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1647_2_lut_3_lut/Z
+                                          SLICE_R17C8C       D1_TO_F1_DELAY   0.252                  6.227  1       
+u__pwr_rst/u_pwr_cnt/n33[5]                                  NET DELAY        0.000                  6.227  1       
+u__pwr_rst/u_pwr_cnt/count__i5/D                             ENDPOINT         0.000                  6.227  1       
+
+
+Destination Clock Path
+Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
+                                                             CONSTRAINT       0.000                  0.000  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i4/CK   u__pwr_rst/u_pwr_cnt/count__i5/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
@@ -1368,8 +1370,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 7 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i5/Q  (SLICE_R16C3C)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i5/D  (SLICE_R16C3C)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i2/Q  (SLICE_R17C8A)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i2/D  (SLICE_R17C8A)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 3
@@ -1383,24 +1385,24 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u__pwr_rst/u_pwr_cnt/count__i4/CK   u__pwr_rst/u_pwr_cnt/count__i5/CK}
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u__pwr_rst/u_pwr_cnt/count__i2/CK   u__pwr_rst/u_pwr_cnt/count__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i5/CK->u__pwr_rst/u_pwr_cnt/count__i5/Q
-                                          SLICE_R16C3C       CLK_TO_Q1_DELAY  0.779                  3.863  2       
-u__pwr_rst/u_pwr_cnt/cnt[5]                                  NET DELAY        0.912                  4.775  2       
-u__pwr_rst/u_pwr_cnt/add_6_add_5_7/B0->u__pwr_rst/u_pwr_cnt/add_6_add_5_7/S0
-                                          SLICE_R15C3D       B0_TO_F0_DELAY   0.266                  5.041  1       
-u__pwr_rst/u_pwr_cnt/n137[5]                                 NET DELAY        0.934                  5.975  1       
-u__pwr_rst/u_pwr_cnt/i713_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i713_2_lut_3_lut/Z
-                                          SLICE_R16C3C       D1_TO_F1_DELAY   0.252                  6.227  1       
-u__pwr_rst/u_pwr_cnt/n33[5]                                  NET DELAY        0.000                  6.227  1       
-u__pwr_rst/u_pwr_cnt/count__i5/D                             ENDPOINT         0.000                  6.227  1       
+u__pwr_rst/u_pwr_cnt/count__i2/CK->u__pwr_rst/u_pwr_cnt/count__i2/Q
+                                          SLICE_R17C8A       CLK_TO_Q0_DELAY  0.779                  3.863  2       
+u__pwr_rst/u_pwr_cnt/cnt[2]                                  NET DELAY        0.912                  4.775  2       
+u__pwr_rst/u_pwr_cnt/add_6_add_5_3/B1->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/S1
+                                          SLICE_R16C8B       B1_TO_F1_DELAY   0.266                  5.041  1       
+u__pwr_rst/u_pwr_cnt/n137[2]                                 NET DELAY        0.934                  5.975  1       
+u__pwr_rst/u_pwr_cnt/i1644_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1644_2_lut_3_lut/Z
+                                          SLICE_R17C8A       D0_TO_F0_DELAY   0.252                  6.227  1       
+u__pwr_rst/u_pwr_cnt/n33[2]                                  NET DELAY        0.000                  6.227  1       
+u__pwr_rst/u_pwr_cnt/count__i2/D                             ENDPOINT         0.000                  6.227  1       
 
 
 Destination Clock Path
@@ -1408,8 +1410,8 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
-{u__pwr_rst/u_pwr_cnt/count__i4/CK   u__pwr_rst/u_pwr_cnt/count__i5/CK}
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
+{u__pwr_rst/u_pwr_cnt/count__i2/CK   u__pwr_rst/u_pwr_cnt/count__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1424,8 +1426,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 8 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i2/Q  (SLICE_R16C3B)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i2/D  (SLICE_R16C3B)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i3/Q  (SLICE_R17C8A)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i3/D  (SLICE_R17C8A)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 3
@@ -1439,7 +1441,7 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i2/CK   u__pwr_rst/u_pwr_cnt/count__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
@@ -1447,16 +1449,16 @@ u_clk_div/int_osc                                            NET DELAY        3.
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u__pwr_rst/u_pwr_cnt/count__i2/CK->u__pwr_rst/u_pwr_cnt/count__i2/Q
-                                          SLICE_R16C3B       CLK_TO_Q0_DELAY  0.779                  3.863  2       
-u__pwr_rst/u_pwr_cnt/cnt[2]                                  NET DELAY        0.912                  4.775  2       
-u__pwr_rst/u_pwr_cnt/add_6_add_5_3/B1->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/S1
-                                          SLICE_R15C3B       B1_TO_F1_DELAY   0.266                  5.041  1       
-u__pwr_rst/u_pwr_cnt/n137[2]                                 NET DELAY        0.934                  5.975  1       
-u__pwr_rst/u_pwr_cnt/i716_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i716_2_lut_3_lut/Z
-                                          SLICE_R16C3B       D0_TO_F0_DELAY   0.252                  6.227  1       
-u__pwr_rst/u_pwr_cnt/n33[2]                                  NET DELAY        0.000                  6.227  1       
-u__pwr_rst/u_pwr_cnt/count__i2/D                             ENDPOINT         0.000                  6.227  1       
+u__pwr_rst/u_pwr_cnt/count__i3/CK->u__pwr_rst/u_pwr_cnt/count__i3/Q
+                                          SLICE_R17C8A       CLK_TO_Q1_DELAY  0.779                  3.863  2       
+u__pwr_rst/u_pwr_cnt/cnt[3]                                  NET DELAY        0.912                  4.775  2       
+u__pwr_rst/u_pwr_cnt/add_6_add_5_5/B0->u__pwr_rst/u_pwr_cnt/add_6_add_5_5/S0
+                                          SLICE_R16C8C       B0_TO_F0_DELAY   0.266                  5.041  1       
+u__pwr_rst/u_pwr_cnt/n137[3]                                 NET DELAY        0.934                  5.975  1       
+u__pwr_rst/u_pwr_cnt/i1645_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1645_2_lut_3_lut/Z
+                                          SLICE_R17C8A       D1_TO_F1_DELAY   0.252                  6.227  1       
+u__pwr_rst/u_pwr_cnt/n33[3]                                  NET DELAY        0.000                  6.227  1       
+u__pwr_rst/u_pwr_cnt/count__i3/D                             ENDPOINT         0.000                  6.227  1       
 
 
 Destination Clock Path
@@ -1464,7 +1466,7 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i2/CK   u__pwr_rst/u_pwr_cnt/count__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
@@ -1480,8 +1482,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 9 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i1/Q  (SLICE_R16C3D)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i1/D  (SLICE_R16C3D)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i1/Q  (SLICE_R15C8C)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i1/D  (SLICE_R15C8C)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 3
@@ -1495,7 +1497,7 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
@@ -1504,13 +1506,13 @@ Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u__pwr_rst/u_pwr_cnt/count__i1/CK->u__pwr_rst/u_pwr_cnt/count__i1/Q
-                                          SLICE_R16C3D       CLK_TO_Q0_DELAY  0.779                  3.863  2       
+                                          SLICE_R15C8C       CLK_TO_Q0_DELAY  0.779                  3.863  2       
 u__pwr_rst/u_pwr_cnt/cnt[1]                                  NET DELAY        0.912                  4.775  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_3/B0->u__pwr_rst/u_pwr_cnt/add_6_add_5_3/S0
-                                          SLICE_R15C3B       B0_TO_F0_DELAY   0.266                  5.041  1       
+                                          SLICE_R16C8B       B0_TO_F0_DELAY   0.266                  5.041  1       
 u__pwr_rst/u_pwr_cnt/n137[1]                                 NET DELAY        0.934                  5.975  1       
-u__pwr_rst/u_pwr_cnt/i717_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i717_2_lut_3_lut/Z
-                                          SLICE_R16C3D       D0_TO_F0_DELAY   0.252                  6.227  1       
+u__pwr_rst/u_pwr_cnt/i1643_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1643_2_lut_3_lut/Z
+                                          SLICE_R15C8C       D0_TO_F0_DELAY   0.252                  6.227  1       
 u__pwr_rst/u_pwr_cnt/n33[1]                                  NET DELAY        0.000                  6.227  1       
 u__pwr_rst/u_pwr_cnt/count__i1/D                             ENDPOINT         0.000                  6.227  1       
 
@@ -1520,7 +1522,7 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
@@ -1536,8 +1538,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 10 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R16C3D)
-Path End         : u__pwr_rst/u_pwr_cnt/count__i0/D  (SLICE_R16C3D)
+Path Begin       : u__pwr_rst/u_pwr_cnt/count__i0/Q  (SLICE_R15C8C)
+Path End         : u__pwr_rst/u_pwr_cnt/count__i0/D  (SLICE_R15C8C)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 3
@@ -1551,7 +1553,7 @@ Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
@@ -1560,13 +1562,13 @@ Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
 u__pwr_rst/u_pwr_cnt/count__i0/CK->u__pwr_rst/u_pwr_cnt/count__i0/Q
-                                          SLICE_R16C3D       CLK_TO_Q1_DELAY  0.779                  3.863  2       
+                                          SLICE_R15C8C       CLK_TO_Q1_DELAY  0.779                  3.863  2       
 u__pwr_rst/u_pwr_cnt/cnt[0]                                  NET DELAY        0.912                  4.775  2       
 u__pwr_rst/u_pwr_cnt/add_6_add_5_1/B1->u__pwr_rst/u_pwr_cnt/add_6_add_5_1/S1
-                                          SLICE_R15C3A       B1_TO_F1_DELAY   0.266                  5.041  1       
+                                          SLICE_R16C8A       B1_TO_F1_DELAY   0.266                  5.041  1       
 u__pwr_rst/u_pwr_cnt/n137[0]                                 NET DELAY        0.934                  5.975  1       
-u__pwr_rst/u_pwr_cnt/i667_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i667_2_lut_3_lut/Z
-                                          SLICE_R16C3D       D1_TO_F1_DELAY   0.252                  6.227  1       
+u__pwr_rst/u_pwr_cnt/i1565_2_lut_3_lut/C->u__pwr_rst/u_pwr_cnt/i1565_2_lut_3_lut/Z
+                                          SLICE_R15C8C       D1_TO_F1_DELAY   0.252                  6.227  1       
 u__pwr_rst/u_pwr_cnt/n33[0]                                  NET DELAY        0.000                  6.227  1       
 u__pwr_rst/u_pwr_cnt/count__i0/D                             ENDPOINT         0.000                  6.227  1       
 
@@ -1576,7 +1578,7 @@ Name                                      Cell/Site Name     Delay Name       In
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
 u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  20      
-u_clk_div/int_osc                                            NET DELAY        3.084                  3.084  20      
+u_sync/int_osc                                               NET DELAY        3.084                  3.084  20      
 {u__pwr_rst/u_pwr_cnt/count__i1/CK   u__pwr_rst/u_pwr_cnt/count__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
