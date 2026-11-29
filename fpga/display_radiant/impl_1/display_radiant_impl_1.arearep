@@ -1,21 +1,20 @@
 ----------------------------------------------------------------------
 Report for cell display_top.TECH
-Register bits:  120 of 5280 (2.273%)
+Register bits:  103 of 5280 (1.951%)
 I/O cells:      15
                                   Cell usage:
                                cell     count   Res Usage(%)
-                               CCU2        24          100.0
-                            FD1P3XZ       120          100.0
+                               CCU2        19          100.0
+                            FD1P3XZ       103          100.0
                          HSOSC_CORE         1          100.0
                                  IB         1          100.0
-                                INV         1          100.0
                               IOL_B         1          100.0
-                               LUT4       333          100.0
+                               LUT4       332          100.0
                                  OB        14          100.0
                               VFB_B         1          100.0
 SUB MODULES
-                            clk_div         1
-  counter(WIDTH=26,MAX_COUNT=65536)         1
+                 clk_div(DIVISOR=8)         1
+  counter(WIDTH=16,MAX_COUNT=32768)         1
       counter(WIDTH=5,MAX_COUNT=32)         1
      counter(WIDTH=8,MAX_COUNT=129)         1
           enable_flop(FLOP_SIZE=16)         1
@@ -25,130 +24,120 @@ SUB MODULES
         enable_flop(FLOP_SIZE=3)_U1         1
                       matrix_driver         1
 pixel_assembler(ARROW_COLOR=3'b010)         1
-                  pwr_rst(WIDTH=26)         1
+           pwr_rst(MAX_COUNT=32768)         1
                          row_driver         1
                    spram_controller         1
                      spram_datapath         1
                     sprite_init_rom         1
                       sync(WIDTH=1)         1
-                      sync(WIDTH=5)         1
-                              TOTAL       514
-----------------------------------------------------------------------
-Report for cell sprite_init_rom.v1
-Instance Path : u_sprite_init_rom
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                               LUT4        82           24.6
-                              TOTAL        82
-----------------------------------------------------------------------
-Report for cell pwr_rst(WIDTH=26).v1
-Instance Path : u__pwr_rst
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                                FA2        14           58.3
-                            FD1P3XZ        26           21.7
-                               LUT4        40           12.0
-SUB MODULES
-  counter(WIDTH=26,MAX_COUNT=65536)         1
-                              TOTAL        81
-----------------------------------------------------------------------
-Report for cell counter(WIDTH=26,MAX_COUNT=65536).v1
-Instance Path : u__pwr_rst.u_pwr_cnt
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                                FA2        14           58.3
-                            FD1P3XZ        26           21.7
-                               LUT4        34           10.2
-                              TOTAL        74
+                              TOTAL       489
 ----------------------------------------------------------------------
 Report for cell spram_controller.v1
 Instance Path : u_spram_ctrl
                                   Cell usage:
                                cell     count   Res Usage(%)
-                                FA2         5           20.8
-                            FD1P3XZ        16           13.3
-                               LUT4        68           20.4
-                              TOTAL        89
-----------------------------------------------------------------------
-Report for cell sync(WIDTH=1).v1
-Instance Path : u_sync
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                            FD1P3XZ         1            0.8
-                              IOL_B         1          100.0
-                               LUT4         1            0.3
-                              TOTAL         3
-----------------------------------------------------------------------
-Report for cell clk_div.v1
-Instance Path : u_clk_div
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                            FD1P3XZ         4            3.3
-                               LUT4         5            1.5
-                              TOTAL         9
+                                FA2         5           26.3
+                            FD1P3XZ        16           15.5
+                               LUT4        66           19.9
+                              TOTAL        87
 ----------------------------------------------------------------------
 Report for cell pixel_assembler(ARROW_COLOR=3'b010).v1
 Instance Path : u_pixel_assembler
                                   Cell usage:
                                cell     count   Res Usage(%)
-                               LUT4        78           23.4
-                              TOTAL        78
+                               LUT4        77           23.2
+                              TOTAL        77
+----------------------------------------------------------------------
+Report for cell sync(WIDTH=1).v1
+Instance Path : u_sync
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                            FD1P3XZ         1            1.0
+                              IOL_B         1          100.0
+                               LUT4         1            0.3
+                              TOTAL         3
+----------------------------------------------------------------------
+Report for cell sprite_init_rom.v1
+Instance Path : u_sprite_init_rom
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                               LUT4        79           23.8
+                              TOTAL        79
+----------------------------------------------------------------------
+Report for cell clk_div(DIVISOR=8).v1
+Instance Path : u_clk_div
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                            FD1P3XZ         4            3.9
+                               LUT4         5            1.5
+                              TOTAL         9
+----------------------------------------------------------------------
+Report for cell pwr_rst(MAX_COUNT=32768).v1
+Instance Path : u_pwr_rst
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2         9           47.4
+                            FD1P3XZ        16           15.5
+                               LUT4        29            8.7
+SUB MODULES
+  counter(WIDTH=16,MAX_COUNT=32768)         1
+                              TOTAL        55
+----------------------------------------------------------------------
+Report for cell counter(WIDTH=16,MAX_COUNT=32768).v1
+Instance Path : u_pwr_rst.u_pwr_cnt
+                                  Cell usage:
+                               cell     count   Res Usage(%)
+                                FA2         9           47.4
+                            FD1P3XZ        16           15.5
+                               LUT4        21            6.3
+                              TOTAL        46
 ----------------------------------------------------------------------
 Report for cell matrix_driver.v1
 Instance Path : u_matrix_driver
                                   Cell usage:
                                cell     count   Res Usage(%)
-                                FA2         5           20.8
-                            FD1P3XZ        13           10.8
-                                INV         1          100.0
-                               LUT4        14            4.2
+                                FA2         5           26.3
+                            FD1P3XZ        16           15.5
+                               LUT4        30            9.0
 SUB MODULES
       counter(WIDTH=5,MAX_COUNT=32)         1
      counter(WIDTH=8,MAX_COUNT=129)         1
                          row_driver         1
-                              TOTAL        36
+                              TOTAL        54
 ----------------------------------------------------------------------
 Report for cell row_driver.v1
 Instance Path : u_matrix_driver.u_row_driver
                                   Cell usage:
                                cell     count   Res Usage(%)
-                                FA2         5           20.8
-                            FD1P3XZ         8            6.7
-                                INV         1          100.0
-                               LUT4         7            2.1
+                                FA2         5           26.3
+                            FD1P3XZ        11           10.7
+                               LUT4        23            6.9
 SUB MODULES
      counter(WIDTH=8,MAX_COUNT=129)         1
-                              TOTAL        22
+                              TOTAL        40
 ----------------------------------------------------------------------
 Report for cell counter(WIDTH=8,MAX_COUNT=129).v1
 Instance Path : u_matrix_driver.u_row_driver.u_col_cnt
                                   Cell usage:
                                cell     count   Res Usage(%)
-                                FA2         5           20.8
-                            FD1P3XZ         8            6.7
-                               LUT4         1            0.3
-                              TOTAL        14
+                                FA2         5           26.3
+                            FD1P3XZ         8            7.8
+                               LUT4         8            2.4
+                              TOTAL        21
 ----------------------------------------------------------------------
 Report for cell counter(WIDTH=5,MAX_COUNT=32).v1
 Instance Path : u_matrix_driver.u_row_cnt
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ         5            4.2
+                            FD1P3XZ         5            4.9
                                LUT4         7            2.1
                               TOTAL        12
-----------------------------------------------------------------------
-Report for cell sync(WIDTH=5).v1
-Instance Path : u_row_sync
-                                  Cell usage:
-                               cell     count   Res Usage(%)
-                            FD1P3XZ        10            8.3
-                              TOTAL        10
 ----------------------------------------------------------------------
 Report for cell spram_datapath.v1
 Instance Path : u_spram_dp
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ        50           41.7
+                            FD1P3XZ        50           48.5
                                LUT4        25            7.5
                               VFB_B         1          100.0
 SUB MODULES
@@ -163,7 +152,7 @@ Report for cell enable_flop(FLOP_SIZE=3).v1
 Instance Path : u_spram_dp.u_tens_stage_ff
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ         3            2.5
+                            FD1P3XZ         3            2.9
                                LUT4         3            0.9
                               TOTAL         6
 ----------------------------------------------------------------------
@@ -171,14 +160,14 @@ Report for cell enable_flop(FLOP_SIZE=25).v1
 Instance Path : u_spram_dp.u_row_commit_ff
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ        25           20.8
+                            FD1P3XZ        25           24.3
                               TOTAL        25
 ----------------------------------------------------------------------
 Report for cell enable_flop(FLOP_SIZE=3)_U0.v1
 Instance Path : u_spram_dp.u_ones_stage_ff
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ         3            2.5
+                            FD1P3XZ         3            2.9
                                LUT4         3            0.9
                               TOTAL         6
 ----------------------------------------------------------------------
@@ -186,7 +175,7 @@ Report for cell enable_flop(FLOP_SIZE=3)_U1.v1
 Instance Path : u_spram_dp.u_life_stage_ff
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ         3            2.5
+                            FD1P3XZ         3            2.9
                                LUT4         3            0.9
                               TOTAL         6
 ----------------------------------------------------------------------
@@ -194,6 +183,6 @@ Report for cell enable_flop(FLOP_SIZE=16).v1
 Instance Path : u_spram_dp.u_arrow_stage_ff
                                   Cell usage:
                                cell     count   Res Usage(%)
-                            FD1P3XZ        16           13.3
+                            FD1P3XZ        16           15.5
                                LUT4        16            4.8
                               TOTAL        32

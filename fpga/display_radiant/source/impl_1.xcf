@@ -19,8 +19,8 @@
 				<BScanVal>0</BScanVal>
 			</Bypass>
 			<File>../../impl_1/display_radiant_impl_1.bin</File>
-			<FileTime>11/28/26 11:16:24</FileTime>
-			<JedecChecksum>0xEF8F</JedecChecksum>
+			<FileTime>11/29/26 01:08:09</FileTime>
+			<JedecChecksum>0x8168</JedecChecksum>
 			<MemoryType>External SPI Flash Memory (SPI FLASH)</MemoryType>
 			<Operation>Erase,Program,Verify</Operation>
 			<Option>
@@ -105,6 +105,6 @@
 	<CableOptions>
 		<CableName>USB2</CableName>
 		<PortAdd>FTUSB-0</PortAdd>
-		<USBID>UPduino v3.1 Location 0011 Serial </USBID>
+		<USBID>UPduino v3.1 Location 0014 Serial </USBID>
 	</CableOptions>
 </ispXCF>

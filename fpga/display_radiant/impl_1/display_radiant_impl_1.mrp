@@ -8,7 +8,7 @@ Package: SG48
 Performance Grade:  High-Performance_1.2V
 
 Mapper:    version Radiant Software (64-bit) 2026.1.0.37.0
-Mapped on: Sun Nov 29 00:58:09 2026
+Mapped on: Sun Nov 29 01:15:23 2026
 
 Design Information
 ------------------
@@ -22,12 +22,13 @@ Command line:   map -pdc C:/Users/jesli/Documents/GitHub/wizard/fpga/display_rad
 Design Summary
 --------------
 
-   Number of slice registers: 120 out of  5280 (2%)
+   Number of slice registers: 103 out of  5280 (2%)
    Number of I/O registers:      1 out of   117 (1%)
-   Number of LUT4s:           424 out of  5280 (8%)
-      Number of logic LUT4s:             335
-      Number of inserted feedthru LUT4s:  41
-      Number of ripple logic:             24 (48 LUT4s)
+   Number of LUT4s:           403 out of  5280 (8%)
+      Number of logic LUT4s:             333
+      Number of inserted feedthru LUT4s:  31
+      Number of replicated LUT4s:          1
+      Number of ripple logic:             19 (38 LUT4s)
    Number of IO sites used:   15 out of 39 (38%)
       Number of IO sites used for general PIO: 15
       Number of IO sites used for I3C: 0 out of 2 (0%)
@@ -49,17 +50,16 @@ Design Summary
    Number of SPIs:             0 out of 2 (0%)
    Number of EBRs:             0 out of 30 (0%)
    Number of PLLs:             0 out of 1 (0%)
-   Number of Clocks:  2
-      Net int_osc: 106 loads, 106 rising, 0 falling (Driver: Pin u_hfosc/CLKHF)
-      Net clk_shift: 10 loads, 0 rising, 10 falling (Driver: Pin
-     u_clk_div.clk_out/Q)
-   Number of Clock Enables:  6
+   Number of Clocks:  1
+      Net int_osc: 102 loads, 102 rising, 0 falling (Driver: Pin u_hfosc/CLKHF)
+   Number of Clock Enables:  7
       Net VCC_net: 5 loads, 0 SLICEs
-      Net n2260: 25 loads, 25 SLICEs
-      Net n2261: 5 loads, 5 SLICEs
-      Net n4438: 5 loads, 5 SLICEs
-      Net n2280: 26 loads, 26 SLICEs
+      Net n2196: 5 loads, 5 SLICEs
+      Net n2195: 8 loads, 8 SLICEs
       Net init_we: 1 loads, 0 SLICEs
+      Net u_spram_ctrl.n4769: 5 loads, 5 SLICEs
+      Net n2194: 25 loads, 25 SLICEs
+      Net n2212: 16 loads, 16 SLICEs
 
                                     Page 1
 
@@ -70,22 +70,22 @@ Design Summary
 Design Summary (cont)
 ---------------------
    Number of LSRs:  5
-      Net n3: 37 loads, 37 SLICEs
-      Net n163: 5 loads, 5 SLICEs
-      Net n907: 5 loads, 5 SLICEs
-      Net n2199: 26 loads, 26 SLICEs
-      Net u_clk_div.n878: 3 loads, 3 SLICEs
+      Net n3: 44 loads, 44 SLICEs
+      Net n159: 5 loads, 5 SLICEs
+      Net n2132: 16 loads, 16 SLICEs
+      Net u_clk_div.n143: 3 loads, 3 SLICEs
+      Net u_matrix_driver.u_row_driver.n4: 3 loads, 3 SLICEs
    Top 10 highest fanout non-clock nets:
-      Net n3: 66 loads
-      Net n2028: 32 loads
-      Net n5151: 32 loads
-      Net col_addr[1]: 31 loads
-      Net col_addr[0]: 29 loads
-      Net spram_addr[3]: 29 loads
+      Net n3: 80 loads
+      Net col_addr[1]: 34 loads
+      Net col_addr[0]: 31 loads
+      Net spram_addr[3]: 28 loads
       Net spram_addr[2]: 27 loads
-      Net n2199: 26 loads
-      Net n2280: 26 loads
-      Net n2260: 25 loads
+      Net row_addr_c_2: 26 loads
+      Net n2194: 25 loads
+      Net row_addr_c_1: 25 loads
+      Net n5652: 24 loads
+      Net spram_addr[0]: 24 loads
 
 
 
@@ -113,6 +113,8 @@ IO (PIO) Attributes
 +---------------------+-----------+-----------+-------+-------+-----------+
 | LAT                 | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
+| OE                  | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
 | nrst_in             | INPUT     |           | I     |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | R1                  | OUTPUT    |           |       |       |           |
@@ -125,8 +127,6 @@ IO (PIO) Attributes
 +---------------------+-----------+-----------+-------+-------+-----------+
 | G2                  | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
-| B2                  | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
 
                                     Page 2
 
@@ -136,21 +136,16 @@ IO (PIO) Attributes
 
 IO (PIO) Attributes (cont)
 --------------------------
+| B2                  | OUTPUT    |           |       |       |           |
++---------------------+-----------+-----------+-------+-------+-----------+
 | A                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | B                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
 | C                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
-| OE                  | OUTPUT    |           |       |       |           |
-+---------------------+-----------+-----------+-------+-------+-----------+
 | D                   | OUTPUT    |           |       |       |           |
 +---------------------+-----------+-----------+-------+-------+-----------+
-
-Removed logic
--------------
-
-Block u_matrix_driver/u_row_driver/i4_1_lut was optimized away.
 
 OSC Summary
 -----------
@@ -160,7 +155,7 @@ OSC 1:                                 Pin/Node Value
   Power UP:                            NODE     VCC_net
   Enable Signal:                       NODE     VCC_net
   OSC Output:                          NODE     int_osc
-  DIV Setting:                                  00
+  DIV Setting:                                  01
 
 ASIC Components
 ---------------
@@ -184,7 +179,12 @@ Run Time and Memory Usage
    Total CPU Time: 0 secs
    Total REAL Time: 0 secs
    Peak Memory Usage: 71 MB
-Checksum -- map: dc9553be3f47ab937fb7bbbd8b96a6e3fca588a
+Checksum -- map: 3151addf58888639125d571decdf6898505cdf2b
+
+
+
+
+
 
 
 

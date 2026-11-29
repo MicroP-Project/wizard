@@ -1,6 +1,6 @@
 Lattice Timing Report -  Setup  and Hold, Version Radiant Software (64-bit) 2026.1.0.37.0
 
-Sun Nov 29 00:58:23 2026
+Sun Nov 29 01:15:35 2026
 
 Copyright (c) 1991-1994 by NeoCAD Inc. All rights reserved.
 Copyright (c) 1995 AT&T Corp.   All rights reserved.
@@ -48,16 +48,16 @@ Package Status:                     Preliminary    Version 1.5
 
 1.1  SDC Constraints
 =====================
-create_clock -name {int_osc} -period 20.8333 [get_pins {u_hfosc/CLKHF }] 
+create_clock -name {int_osc} -period 41.6667 [get_pins {u_hfosc/CLKHF }] 
 
 1.2  Constraint Coverage
 ---------------------------
-Constraint Coverage: 73.2244%
+Constraint Coverage: 78.0439%
 
 
 1.3  Overall Summary
 ---------------------------
- Setup at Speed Grade High-Performance_1.2V Corner at 100 Degrees     Timing Errors: 20 endpoints;  Total Negative Slack: 103.727 ns 
+ Setup at Speed Grade High-Performance_1.2V Corner at 100 Degrees     Timing Errors: 0 endpoints;  Total Negative Slack: 0.000 ns 
  Hold at Speed Grade m Corner at -40 Degrees                          Timing Errors: 0 endpoints;  Total Negative Slack: 0.000 ns 
 
 1.4  Unconstrained Report
@@ -89,18 +89,13 @@ ints                                    |                        25
 
 Clocked but unconstrained timing end points
 -------------------------------------------------------------------
-          Listing 6 End Points          |           Type           
+          Listing 1 End Points          |           Type           
 -------------------------------------------------------------------
-u_row_sync/n1_i1/D                      |           No arrival time
-u_row_sync/n1_i0/D                      |           No arrival time
-u_row_sync/n1_i4/D                      |           No arrival time
-u_row_sync/n1_i2/D                      |           No arrival time
-u_row_sync/n1_i3/D                      |           No arrival time
 u_sync/n1[0]/PADDI                      |           No arrival time
 -------------------------------------------------------------------
                                         |                          
 Number of unconstrained timing end poin |                          
-ts                                      |                         6
+ts                                      |                         1
                                         |                          
 -------------------------------------------------------------------
 
@@ -124,12 +119,12 @@ nrst_in                                 |                     input
 E                                       |                    output
 CLK                                     |                    output
 LAT                                     |                    output
+OE                                      |                    output
 R1                                      |                    output
 G1                                      |                    output
 B1                                      |                    output
 G2                                      |                    output
 A                                       |                    output
-B                                       |                    output
 -------------------------------------------------------------------
                                         |                          
 Number of I/O ports without constraint  |                        13
@@ -138,16 +133,9 @@ Number of I/O ports without constraint  |                        13
 
 Nets without clock definition
 Define a clock on a top level port or a generated clock on a clock divider pin associated with this net(s).
--------------------------------------------------------------------
-            Listing 1 Net(s)            |        Source pin        
--------------------------------------------------------------------
-clk_shift                               |       u_clk_div/clk_out/Q
--------------------------------------------------------------------
-                                        |                          
-Number of clock nets without clock defi |                          
-nition                                  |                         1
-                                        |                          
--------------------------------------------------------------------
+--------------------------------------------------
+There is no instance satisfying reporting criteria
+
 
 
 1.5  Combinational Loop
@@ -163,14 +151,14 @@ None
 
 2.1.1 Clock "int_osc"
 =======================
-create_clock -name {int_osc} -period 20.8333 [get_pins {u_hfosc/CLKHF }] 
+create_clock -name {int_osc} -period 41.6667 [get_pins {u_hfosc/CLKHF }] 
 
 Single Clock Domain
 -------------------------------------------------------------------------------------------------------
              Clock int_osc              |                    |       Period       |     Frequency      
 -------------------------------------------------------------------------------------------------------
- From int_osc                           |             Target |          20.833 ns |         48.000 MHz 
-                                        | Actual (all paths) |          34.862 ns |         28.685 MHz 
+ From int_osc                           |             Target |          41.667 ns |         24.000 MHz 
+                                        | Actual (all paths) |          36.607 ns |         27.317 MHz 
 u_hfosc/CLKHF (MPW)                     |   (50% duty cycle) |          20.792 ns |         48.095 MHz 
 -------------------------------------------------------------------------------------------------------
 
@@ -181,19 +169,19 @@ Clock Domain Crossing
 -------------------------------------------------------
           Listing 10 End Points          |    Slack    
 -------------------------------------------------------
-u_spram_dp/u_spram/DATAIN1               |  -14.030 ns 
-u_spram_dp/u_spram/DATAIN2               |  -14.003 ns 
-u_spram_dp/u_spram/DATAIN0               |  -13.184 ns 
-u_spram_dp/u_spram/DATAIN8               |  -10.488 ns 
-u_spram_dp/u_spram/DATAIN3               |   -7.871 ns 
-u_spram_dp/u_spram/DATAIN9               |   -6.457 ns 
-u_spram_dp/u_spram/DATAIN4               |   -5.492 ns 
-u_spram_dp/u_spram/DATAIN7               |   -5.492 ns 
-u_spram_dp/u_spram/DATAIN11              |   -4.885 ns 
-u_spram_ctrl/cnt_797__i7/D               |   -3.747 ns 
+u_spram_dp/u_spram/DATAIN2               |    5.060 ns 
+u_spram_dp/u_spram/DATAIN0               |    5.152 ns 
+u_spram_dp/u_spram/DATAIN1               |    7.174 ns 
+u_spram_dp/u_spram/DATAIN9               |   11.879 ns 
+u_spram_dp/u_spram/DATAIN3               |   13.334 ns 
+u_spram_dp/u_spram/DATAIN8               |   13.862 ns 
+u_spram_dp/u_spram/DATAIN4               |   16.386 ns 
+u_spram_dp/u_spram/DATAIN7               |   16.386 ns 
+u_spram_dp/u_spram/DATAIN11              |   16.981 ns 
+u_spram_dp/u_spram/DATAIN10              |   18.659 ns 
 -------------------------------------------------------
                                          |             
-Setup # of endpoints with negative slack:|          20 
+Setup # of endpoints with negative slack:|           0 
                                          |             
 -------------------------------------------------------
 
@@ -213,750 +201,702 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 ++++ Path 1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
-Path End         : u_spram_dp/u_spram/DATAIN1  (SRAM_SRAM_R1C1B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
+Path End         : u_spram_dp/u_spram/DATAIN2  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 12
-Delay Ratio      : 81.7% (route), 18.3% (logic)
+Logic Level      : 11
+Delay Ratio      : 83.9% (route), 16.1% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -14.029 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 5.059 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           3.027                 23.170  27      
-u_sprite_init_rom/equal_25_i11_2_lut_4_lut/C->u_sprite_init_rom/equal_25_i11_2_lut_4_lut/Z
-                                          SLICE_R11C13A      C0_TO_F0_DELAY      0.449                 23.619  5       
-u_sprite_init_rom/n11_adj_5                                  NET DELAY           2.168                 25.787  5       
-i5085_3_lut_4_lut/D->i5085_3_lut_4_lut/Z  SLICE_R11C13D      D1_TO_F1_DELAY      0.449                 26.236  1       
-n5604                                                        NET DELAY           2.168                 28.404  1       
-i3_4_lut/A->i3_4_lut/Z                    SLICE_R11C12D      D1_TO_F1_DELAY      0.449                 28.853  1       
-n8_adj_272                                                   NET DELAY           2.168                 31.021  1       
-i4_4_lut/B->i4_4_lut/Z                    SLICE_R12C13A      D1_TO_F1_DELAY      0.449                 31.470  2       
-u_sprite_init_rom/n54                                        NET DELAY           2.432                 33.902  2       
-u_sprite_init_rom/i1_2_lut_adj_57/A->u_sprite_init_rom/i1_2_lut_adj_57/Z
-                                          SLICE_R13C13B      C0_TO_F0_DELAY      0.476                 34.378  1       
-u_sprite_init_rom/n6                                         NET DELAY           0.304                 34.682  1       
-u_sprite_init_rom/i5350_4_lut/D->u_sprite_init_rom/i5350_4_lut/Z
-                                          SLICE_R13C13B      C1_TO_F1_DELAY      0.449                 35.131  1       
-u_spram_dp/init_data[1]                                      NET DELAY           5.089                 40.220  1       
-u_spram_dp/u_spram/DATAIN1                                   ENDPOINT            0.000                 40.220  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           2.432                 15.002  8       
+u_spram_ctrl/i23_3_lut_adj_41/C->u_spram_ctrl/i23_3_lut_adj_41/Z
+                                          SLICE_R12C3D       C0_TO_F0_DELAY      0.449                 15.451  1       
+u_spram_ctrl/n9                                              NET DELAY           2.168                 17.619  1       
+u_spram_ctrl/i22_3_lut_adj_42/A->u_spram_ctrl/i22_3_lut_adj_42/Z
+                                          SLICE_R11C3C       D0_TO_F0_DELAY      0.449                 18.068  20      
+u_spram_dp/spram_addr[5]                                     NET DELAY           3.675                 21.743  20      
+u_sprite_init_rom/equal_57_i14_2_lut_3_lut/B->u_sprite_init_rom/equal_57_i14_2_lut_3_lut/Z
+                                          SLICE_R9C4A        B0_TO_F0_DELAY      0.449                 22.192  7       
+u_sprite_init_rom/n14                                        NET DELAY           2.432                 24.624  7       
+u_sprite_init_rom/i5307_2_lut_3_lut/C->u_sprite_init_rom/i5307_2_lut_3_lut/Z
+                                          SLICE_R8C4C        C1_TO_F1_DELAY      0.449                 25.073  2       
+u_sprite_init_rom/n5794                                      NET DELAY           3.278                 28.351  2       
+i1_4_lut_adj_57/C->i1_4_lut_adj_57/Z      SLICE_R12C3B       D1_TO_F1_DELAY      0.449                 28.800  1       
+n50                                                          NET DELAY           2.168                 30.968  1       
+i2_4_lut/C->i2_4_lut/Z                    SLICE_R12C3C       D1_TO_F1_DELAY      0.449                 31.417  1       
+n6_adj_261                                                   NET DELAY           2.168                 33.585  1       
+i3_4_lut/B->i3_4_lut/Z                    SLICE_R12C4B       D1_TO_F1_DELAY      0.449                 34.034  2       
+u_sprite_init_rom/n36                                        NET DELAY           3.661                 37.695  2       
+u_sprite_init_rom/i5643_4_lut/A->u_sprite_init_rom/i5643_4_lut/Z
+                                          SLICE_R9C5C        A0_TO_F0_DELAY      0.449                 38.144  1       
+u_spram_dp/init_data[2]                                      NET DELAY           3.820                 41.964  1       
+u_spram_dp/u_spram/DATAIN2                                   ENDPOINT            0.000                 41.964  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(40.219)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(41.963)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                  -14.029  
+Path Slack  (Passed)                                                                                    5.059  
 
 
 
 
 ++++ Path 2 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
-Path End         : u_spram_dp/u_spram/DATAIN2  (SRAM_SRAM_R1C1B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
+Path End         : u_spram_dp/u_spram/DATAIN0  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 12
-Delay Ratio      : 81.6% (route), 18.4% (logic)
+Logic Level      : 11
+Delay Ratio      : 83.8% (route), 16.2% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -14.002 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 5.151 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           2.485                 22.628  27      
-u_sprite_init_rom/equal_16_i11_2_lut_4_lut/C->u_sprite_init_rom/equal_16_i11_2_lut_4_lut/Z
-                                          SLICE_R11C11C      B1_TO_F1_DELAY      0.449                 23.077  7       
-u_sprite_init_rom/n11_adj_247                                NET DELAY           3.278                 26.355  7       
-u_sprite_init_rom/i2_4_lut_4_lut_adj_55/C->u_sprite_init_rom/i2_4_lut_4_lut_adj_55/Z
-                                          SLICE_R9C13B       D0_TO_F0_DELAY      0.449                 26.804  2       
-u_sprite_init_rom/n3947                                      NET DELAY           2.168                 28.972  2       
-u_sprite_init_rom/i1_4_lut/D->u_sprite_init_rom/i1_4_lut/Z
-                                          SLICE_R10C13A      D1_TO_F1_DELAY      0.476                 29.448  1       
-u_sprite_init_rom/n10_c                                      NET DELAY           0.304                 29.752  1       
-u_sprite_init_rom/i5_3_lut_4_lut/C->u_sprite_init_rom/i5_3_lut_4_lut/Z
-                                          SLICE_R10C13B      C0_TO_F0_DELAY      0.476                 30.228  1       
-u_sprite_init_rom/n14_c                                      NET DELAY           0.304                 30.532  1       
-u_sprite_init_rom/i8_4_lut/D->u_sprite_init_rom/i8_4_lut/Z
-                                          SLICE_R10C13B      C1_TO_F1_DELAY      0.449                 30.981  1       
-u_sprite_init_rom/n5386                                      NET DELAY           3.238                 34.219  1       
-u_sprite_init_rom/i5356_4_lut/D->u_sprite_init_rom/i5356_4_lut/Z
-                                          SLICE_R12C13B      D1_TO_F1_DELAY      0.449                 34.668  1       
-u_spram_dp/init_data[2]                                      NET DELAY           5.525                 40.193  1       
-u_spram_dp/u_spram/DATAIN2                                   ENDPOINT            0.000                 40.193  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           2.432                 15.002  8       
+u_spram_ctrl/i23_3_lut_adj_41/C->u_spram_ctrl/i23_3_lut_adj_41/Z
+                                          SLICE_R12C3D       C0_TO_F0_DELAY      0.449                 15.451  1       
+u_spram_ctrl/n9                                              NET DELAY           2.168                 17.619  1       
+u_spram_ctrl/i22_3_lut_adj_42/A->u_spram_ctrl/i22_3_lut_adj_42/Z
+                                          SLICE_R11C3C       D0_TO_F0_DELAY      0.449                 18.068  20      
+u_spram_dp/spram_addr[5]                                     NET DELAY           3.675                 21.743  20      
+u_sprite_init_rom/equal_57_i14_2_lut_3_lut/B->u_sprite_init_rom/equal_57_i14_2_lut_3_lut/Z
+                                          SLICE_R9C4A        B0_TO_F0_DELAY      0.449                 22.192  7       
+u_sprite_init_rom/n14                                        NET DELAY           2.432                 24.624  7       
+u_sprite_init_rom/i5307_2_lut_3_lut/C->u_sprite_init_rom/i5307_2_lut_3_lut/Z
+                                          SLICE_R8C4C        C1_TO_F1_DELAY      0.449                 25.073  2       
+u_sprite_init_rom/n5794                                      NET DELAY           3.278                 28.351  2       
+i1_4_lut_adj_57/C->i1_4_lut_adj_57/Z      SLICE_R12C3B       D1_TO_F1_DELAY      0.449                 28.800  1       
+n50                                                          NET DELAY           2.168                 30.968  1       
+i2_4_lut/C->i2_4_lut/Z                    SLICE_R12C3C       D1_TO_F1_DELAY      0.449                 31.417  1       
+n6_adj_261                                                   NET DELAY           2.168                 33.585  1       
+i3_4_lut/B->i3_4_lut/Z                    SLICE_R12C4B       D1_TO_F1_DELAY      0.449                 34.034  2       
+u_sprite_init_rom/n36                                        NET DELAY           3.080                 37.114  2       
+u_sprite_init_rom/i5646_3_lut_4_lut/C->u_sprite_init_rom/i5646_3_lut_4_lut/Z
+                                          SLICE_R11C4C       B1_TO_F1_DELAY      0.449                 37.563  1       
+u_spram_dp/init_data[0]                                      NET DELAY           4.309                 41.872  1       
+u_spram_dp/u_spram/DATAIN0                                   ENDPOINT            0.000                 41.872  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(40.192)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(41.871)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                  -14.002  
+Path Slack  (Passed)                                                                                    5.151  
 
 
 
 
 ++++ Path 3 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
-Path End         : u_spram_dp/u_spram/DATAIN0  (SRAM_SRAM_R1C1B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
+Path End         : u_spram_dp/u_spram/DATAIN1  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 12
-Delay Ratio      : 81.2% (route), 18.8% (logic)
+Logic Level      : 11
+Delay Ratio      : 82.7% (route), 17.3% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -13.183 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 7.173 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           3.027                 23.170  27      
-u_sprite_init_rom/equal_25_i11_2_lut_4_lut/C->u_sprite_init_rom/equal_25_i11_2_lut_4_lut/Z
-                                          SLICE_R11C13A      C0_TO_F0_DELAY      0.449                 23.619  5       
-u_sprite_init_rom/n11_adj_5                                  NET DELAY           2.168                 25.787  5       
-i5085_3_lut_4_lut/D->i5085_3_lut_4_lut/Z  SLICE_R11C13D      D1_TO_F1_DELAY      0.449                 26.236  1       
-n5604                                                        NET DELAY           2.168                 28.404  1       
-i3_4_lut/A->i3_4_lut/Z                    SLICE_R11C12D      D1_TO_F1_DELAY      0.449                 28.853  1       
-n8_adj_272                                                   NET DELAY           2.168                 31.021  1       
-i4_4_lut/B->i4_4_lut/Z                    SLICE_R12C13A      D1_TO_F1_DELAY      0.476                 31.497  2       
-u_sprite_init_rom/n54                                        NET DELAY           0.304                 31.801  2       
-u_sprite_init_rom/i1_4_lut_adj_46/A->u_sprite_init_rom/i1_4_lut_adj_46/Z
-                                          SLICE_R12C13B      C0_TO_F0_DELAY      0.449                 32.250  2       
-u_sprite_init_rom/n4111                                      NET DELAY           2.168                 34.418  2       
-u_sprite_init_rom/i5359_4_lut/D->u_sprite_init_rom/i5359_4_lut/Z
-                                          SLICE_R11C14C      D1_TO_F1_DELAY      0.449                 34.867  1       
-u_spram_dp/init_data[0]                                      NET DELAY           4.507                 39.374  1       
-u_spram_dp/u_spram/DATAIN0                                   ENDPOINT            0.000                 39.374  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           3.741                 16.311  8       
+u_spram_ctrl/i5555_4_lut/D->u_spram_ctrl/i5555_4_lut/Z
+                                          SLICE_R12C6D       A1_TO_F1_DELAY      0.449                 16.760  1       
+u_spram_ctrl/n1667                                           NET DELAY           2.168                 18.928  1       
+u_spram_ctrl/i1297_4_lut/A->u_spram_ctrl/i1297_4_lut/Z
+                                          SLICE_R12C5A       D0_TO_F0_DELAY      0.449                 19.377  24      
+u_spram_dp/spram_addr[0]                                     NET DELAY           4.190                 23.567  24      
+u_sprite_init_rom/equal_18_i11_2_lut_4_lut/A->u_sprite_init_rom/equal_18_i11_2_lut_4_lut/Z
+                                          SLICE_R9C3A        B0_TO_F0_DELAY      0.476                 24.043  4       
+u_sprite_init_rom/n11_adj_233                                NET DELAY           0.304                 24.347  4       
+u_sprite_init_rom/i2_3_lut_4_lut_4_lut/D->u_sprite_init_rom/i2_3_lut_4_lut_4_lut/Z
+                                          SLICE_R9C3A        C1_TO_F1_DELAY      0.449                 24.796  1       
+u_sprite_init_rom/n5367                                      NET DELAY           2.168                 26.964  1       
+u_sprite_init_rom/i1_4_lut_adj_27/B->u_sprite_init_rom/i1_4_lut_adj_27/Z
+                                          SLICE_R9C3B        D1_TO_F1_DELAY      0.449                 27.413  1       
+u_sprite_init_rom/n8_adj_215                                 NET DELAY           3.661                 31.074  1       
+u_sprite_init_rom/i1_4_lut_adj_28/D->u_sprite_init_rom/i1_4_lut_adj_28/Z
+                                          SLICE_R11C4B       A0_TO_F0_DELAY      0.449                 31.523  2       
+u_sprite_init_rom/n4072                                      NET DELAY           3.278                 34.801  2       
+u_sprite_init_rom/i3713_3_lut/B->u_sprite_init_rom/i3713_3_lut/Z
+                                          SLICE_R8C5C        D0_TO_F0_DELAY      0.476                 35.277  2       
+u_sprite_init_rom/n4090                                      NET DELAY           0.304                 35.581  2       
+u_sprite_init_rom/i5635_4_lut/B->u_sprite_init_rom/i5635_4_lut/Z
+                                          SLICE_R8C5C        C1_TO_F1_DELAY      0.449                 36.030  1       
+u_spram_dp/init_data[1]                                      NET DELAY           3.820                 39.850  1       
+u_spram_dp/u_spram/DATAIN1                                   ENDPOINT            0.000                 39.850  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(39.373)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(39.849)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                  -13.183  
+Path Slack  (Passed)                                                                                    7.173  
 
 
 
 
 ++++ Path 4 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
-Path End         : u_spram_dp/u_spram/DATAIN8  (SRAM_SRAM_R1C1B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
+Path End         : u_spram_dp/u_spram/DATAIN9  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 10
-Delay Ratio      : 82.6% (route), 17.4% (logic)
+Logic Level      : 9
+Delay Ratio      : 83.1% (route), 16.9% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -10.487 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 11.878 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           3.027                 23.170  27      
-u_sprite_init_rom/equal_25_i11_2_lut_4_lut/C->u_sprite_init_rom/equal_25_i11_2_lut_4_lut/Z
-                                          SLICE_R11C13A      C0_TO_F0_DELAY      0.449                 23.619  5       
-u_sprite_init_rom/n11_adj_5                                  NET DELAY           2.551                 26.170  5       
-u_sprite_init_rom/i1_2_lut/B->u_sprite_init_rom/i1_2_lut/Z
-                                          SLICE_R10C12A      A1_TO_F1_DELAY      0.449                 26.619  2       
-u_sprite_init_rom/n5407                                      NET DELAY           2.168                 28.787  2       
-u_sprite_init_rom/i3606_4_lut/C->u_sprite_init_rom/i3606_4_lut/Z
-                                          SLICE_R10C12B      D1_TO_F1_DELAY      0.449                 29.236  1       
-u_sprite_init_rom/n3960                                      NET DELAY           2.168                 31.404  1       
-u_sprite_init_rom/i5353_4_lut_4_lut/B->u_sprite_init_rom/i5353_4_lut_4_lut/Z
-                                          SLICE_R9C12B       D1_TO_F1_DELAY      0.449                 31.853  1       
-u_spram_dp/init_data[8]                                      NET DELAY           4.825                 36.678  1       
-u_spram_dp/u_spram/DATAIN8                                   ENDPOINT            0.000                 36.678  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           3.675                 16.245  8       
+u_spram_ctrl/i5557_4_lut/D->u_spram_ctrl/i5557_4_lut/Z
+                                          SLICE_R12C6B       B1_TO_F1_DELAY      0.449                 16.694  3       
+u_spram_ctrl/n569[0]                                         NET DELAY           3.357                 20.051  3       
+u_spram_ctrl/i1370_3_lut/A->u_spram_ctrl/i1370_3_lut/Z
+                                          SLICE_R10C3A       D0_TO_F0_DELAY      0.449                 20.500  27      
+u_spram_dp/spram_addr[2]                                     NET DELAY           3.357                 23.857  27      
+u_sprite_init_rom/equal_26_i11_2_lut_4_lut/C->u_sprite_init_rom/equal_26_i11_2_lut_4_lut/Z
+                                          SLICE_R12C4A       D0_TO_F0_DELAY      0.449                 24.306  4       
+u_sprite_init_rom/n11_adj_4                                  NET DELAY           2.763                 27.069  4       
+u_sprite_init_rom/equal_80_i15_3_lut_4_lut/A->u_sprite_init_rom/equal_80_i15_3_lut_4_lut/Z
+                                          SLICE_R10C4B       D0_TO_F0_DELAY      0.476                 27.545  1       
+u_sprite_init_rom/n15_adj_228                                NET DELAY           0.304                 27.849  1       
+u_sprite_init_rom/i3386_4_lut/A->u_sprite_init_rom/i3386_4_lut/Z
+                                          SLICE_R10C4B       C1_TO_F1_DELAY      0.449                 28.298  2       
+u_sprite_init_rom/n3720                                      NET DELAY           2.168                 30.466  2       
+u_sprite_init_rom/i5649_4_lut_4_lut/D->u_sprite_init_rom/i5649_4_lut_4_lut/Z
+                                          SLICE_R10C4C       D1_TO_F1_DELAY      0.449                 30.915  1       
+u_spram_dp/init_data[9]                                      NET DELAY           4.230                 35.145  1       
+u_spram_dp/u_spram/DATAIN9                                   ENDPOINT            0.000                 35.145  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(36.677)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(35.144)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                  -10.487  
+Path Slack  (Passed)                                                                                   11.878  
 
 
 
 
 ++++ Path 5 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
 Path End         : u_spram_dp/u_spram/DATAIN3  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 10
-Delay Ratio      : 80.9% (route), 19.1% (logic)
+Logic Level      : 8
+Delay Ratio      : 83.8% (route), 16.2% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -7.870 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 13.333 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           3.027                 23.170  27      
-u_sprite_init_rom/equal_25_i11_2_lut_4_lut/C->u_sprite_init_rom/equal_25_i11_2_lut_4_lut/Z
-                                          SLICE_R11C13A      C0_TO_F0_DELAY      0.449                 23.619  5       
-u_sprite_init_rom/n11_adj_5                                  NET DELAY           2.551                 26.170  5       
-u_sprite_init_rom/i1_2_lut/B->u_sprite_init_rom/i1_2_lut/Z
-                                          SLICE_R10C12A      A1_TO_F1_DELAY      0.449                 26.619  2       
-u_sprite_init_rom/n5407                                      NET DELAY           2.168                 28.787  2       
-u_sprite_init_rom/i3751_4_lut/B->u_sprite_init_rom/i3751_4_lut/Z
-                                          SLICE_R9C13B       D1_TO_F1_DELAY      0.476                 29.263  1       
-u_sprite_init_rom/n4105                                      NET DELAY           0.304                 29.567  1       
-u_sprite_init_rom/i5344_4_lut/C->u_sprite_init_rom/i5344_4_lut/Z
-                                          SLICE_R9C13C       C0_TO_F0_DELAY      0.449                 30.016  1       
-u_spram_dp/init_data[3]                                      NET DELAY           4.045                 34.061  1       
-u_spram_dp/u_spram/DATAIN3                                   ENDPOINT            0.000                 34.061  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           3.675                 16.245  8       
+u_spram_ctrl/i5557_4_lut/D->u_spram_ctrl/i5557_4_lut/Z
+                                          SLICE_R12C6B       B1_TO_F1_DELAY      0.449                 16.694  3       
+u_spram_ctrl/n569[0]                                         NET DELAY           3.357                 20.051  3       
+u_spram_ctrl/i1370_3_lut/A->u_spram_ctrl/i1370_3_lut/Z
+                                          SLICE_R10C3A       D0_TO_F0_DELAY      0.449                 20.500  27      
+u_spram_dp/spram_addr[2]                                     NET DELAY           3.357                 23.857  27      
+u_sprite_init_rom/equal_9_i11_2_lut_3_lut_4_lut/C->u_sprite_init_rom/equal_9_i11_2_lut_3_lut_4_lut/Z
+                                          SLICE_R12C4B       D0_TO_F0_DELAY      0.449                 24.306  6       
+u_sprite_init_rom/n11                                        NET DELAY           4.256                 28.562  6       
+u_sprite_init_rom/i1_4_lut_adj_18/C->u_sprite_init_rom/i1_4_lut_adj_18/Z
+                                          SLICE_R8C4B        A0_TO_F0_DELAY      0.476                 29.038  1       
+u_sprite_init_rom/n5729                                      NET DELAY           0.304                 29.342  1       
+u_sprite_init_rom/i5640_4_lut/C->u_sprite_init_rom/i5640_4_lut/Z
+                                          SLICE_R8C4B        C1_TO_F1_DELAY      0.449                 29.791  1       
+u_spram_dp/init_data[3]                                      NET DELAY           3.899                 33.690  1       
+u_spram_dp/u_spram/DATAIN3                                   ENDPOINT            0.000                 33.690  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(34.060)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(33.689)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                   -7.870  
+Path Slack  (Passed)                                                                                   13.333  
 
 
 
 
 ++++ Path 6 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
-Path End         : u_spram_dp/u_spram/DATAIN9  (SRAM_SRAM_R1C1B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
+Path End         : u_spram_dp/u_spram/DATAIN8  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 8
-Delay Ratio      : 83.3% (route), 16.7% (logic)
+Logic Level      : 9
+Delay Ratio      : 81.9% (route), 18.1% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -6.456 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 13.861 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           3.622                 23.765  27      
-i5124_3_lut_4_lut/A->i5124_3_lut_4_lut/Z  SLICE_R12C10C      C1_TO_F1_DELAY      0.449                 24.214  1       
-n5658                                                        NET DELAY           2.485                 26.699  1       
-i2_4_lut_adj_61/A->i2_4_lut_adj_61/Z      SLICE_R12C11B      B1_TO_F1_DELAY      0.449                 27.148  1       
-u_spram_dp/init_data[9]                                      NET DELAY           5.499                 32.647  1       
-u_spram_dp/u_spram/DATAIN9                                   ENDPOINT            0.000                 32.647  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           3.675                 16.245  8       
+u_spram_ctrl/i5557_4_lut/D->u_spram_ctrl/i5557_4_lut/Z
+                                          SLICE_R12C6B       B1_TO_F1_DELAY      0.449                 16.694  3       
+u_spram_ctrl/n569[0]                                         NET DELAY           3.357                 20.051  3       
+u_spram_ctrl/i1370_3_lut/A->u_spram_ctrl/i1370_3_lut/Z
+                                          SLICE_R10C3A       D0_TO_F0_DELAY      0.449                 20.500  27      
+u_spram_dp/spram_addr[2]                                     NET DELAY           2.168                 22.668  27      
+i5410_2_lut_3_lut_4_lut/B->i5410_2_lut_3_lut_4_lut/Z
+                                          SLICE_R9C4D        D0_TO_F0_DELAY      0.476                 23.144  1       
+n5792                                                        NET DELAY           0.304                 23.448  1       
+i5309_2_lut_3_lut/C->i5309_2_lut_3_lut/Z  SLICE_R9C4D        C1_TO_F1_DELAY      0.449                 23.897  1       
+u_sprite_init_rom/n5796                                      NET DELAY           2.168                 26.065  1       
+u_sprite_init_rom/i1_4_lut_adj_29/C->u_sprite_init_rom/i1_4_lut_adj_29/Z
+                                          SLICE_R8C4D        D1_TO_F1_DELAY      0.449                 26.514  2       
+u_sprite_init_rom/n15                                        NET DELAY           2.485                 28.999  2       
+i1_4_lut_adj_54/A->i1_4_lut_adj_54/Z      SLICE_R9C4B        B1_TO_F1_DELAY      0.449                 29.448  1       
+u_spram_dp/init_data[8]                                      NET DELAY           3.714                 33.162  1       
+u_spram_dp/u_spram/DATAIN8                                   ENDPOINT            0.000                 33.162  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(32.646)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(33.161)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                   -6.456  
+Path Slack  (Passed)                                                                                   13.861  
 
 
 
 
 ++++ Path 7 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
 Path End         : u_spram_dp/u_spram/DATAIN4  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 8
-Delay Ratio      : 82.7% (route), 17.3% (logic)
+Logic Level      : 7
+Delay Ratio      : 83.8% (route), 16.2% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -5.491 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 16.385 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           3.741                 23.884  27      
-i5077_3_lut/A->i5077_3_lut/Z              SLICE_R12C10D      A1_TO_F1_DELAY      0.449                 24.333  1       
-u_sprite_init_rom/n5596                                      NET DELAY           2.168                 26.501  1       
-u_sprite_init_rom/i5362_4_lut/A->u_sprite_init_rom/i5362_4_lut/Z
-                                          SLICE_R11C10B      D1_TO_F1_DELAY      0.449                 26.950  2       
-u_spram_dp/init_data[4]                                      NET DELAY           4.732                 31.682  2       
-u_spram_dp/u_spram/DATAIN4                                   ENDPOINT            0.000                 31.682  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           3.675                 16.245  8       
+u_spram_ctrl/i5557_4_lut/D->u_spram_ctrl/i5557_4_lut/Z
+                                          SLICE_R12C6B       B1_TO_F1_DELAY      0.449                 16.694  3       
+u_spram_ctrl/n569[0]                                         NET DELAY           3.357                 20.051  3       
+u_spram_ctrl/i1370_3_lut/A->u_spram_ctrl/i1370_3_lut/Z
+                                          SLICE_R10C3A       D0_TO_F0_DELAY      0.449                 20.500  27      
+u_spram_dp/spram_addr[2]                                     NET DELAY           2.763                 23.263  27      
+u_sprite_init_rom/i3625_3_lut/A->u_sprite_init_rom/i3625_3_lut/Z
+                                          SLICE_R11C5C       D1_TO_F1_DELAY      0.449                 23.712  1       
+u_sprite_init_rom/n3980                                      NET DELAY           2.168                 25.880  1       
+u_sprite_init_rom/i5652_4_lut/A->u_sprite_init_rom/i5652_4_lut/Z
+                                          SLICE_R12C5B       D1_TO_F1_DELAY      0.449                 26.329  2       
+u_spram_dp/init_data[4]                                      NET DELAY           4.309                 30.638  2       
+u_spram_dp/u_spram/DATAIN4                                   ENDPOINT            0.000                 30.638  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(31.681)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(30.637)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                   -5.491  
+Path Slack  (Passed)                                                                                   16.385  
 
 
 
 
 ++++ Path 8 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
 Path End         : u_spram_dp/u_spram/DATAIN7  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 8
-Delay Ratio      : 82.7% (route), 17.3% (logic)
+Logic Level      : 7
+Delay Ratio      : 83.8% (route), 16.2% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -5.491 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 16.385 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           2.485                 14.460  7       
-u_spram_ctrl/i5262_2_lut_3_lut/C->u_spram_ctrl/i5262_2_lut_3_lut/Z
-                                          SLICE_R12C11C      B0_TO_F0_DELAY      0.449                 14.909  2       
-u_spram_ctrl/n5822                                           NET DELAY           2.168                 17.077  2       
-u_spram_ctrl/i5263_4_lut/C->u_spram_ctrl/i5263_4_lut/Z
-                                          SLICE_R11C12B      D1_TO_F1_DELAY      0.449                 17.526  5       
-u_spram_ctrl/n574[0]                                         NET DELAY           2.168                 19.694  5       
-u_spram_ctrl/i1423_3_lut/A->u_spram_ctrl/i1423_3_lut/Z
-                                          SLICE_R10C11A      D0_TO_F0_DELAY      0.449                 20.143  27      
-u_spram_dp/spram_addr[2]                                     NET DELAY           3.741                 23.884  27      
-i5077_3_lut/A->i5077_3_lut/Z              SLICE_R12C10D      A1_TO_F1_DELAY      0.449                 24.333  1       
-u_sprite_init_rom/n5596                                      NET DELAY           2.168                 26.501  1       
-u_sprite_init_rom/i5362_4_lut/A->u_sprite_init_rom/i5362_4_lut/Z
-                                          SLICE_R11C10B      D1_TO_F1_DELAY      0.449                 26.950  2       
-u_spram_dp/init_data[4]                                      NET DELAY           4.732                 31.682  2       
-u_spram_dp/u_spram/DATAIN7                                   ENDPOINT            0.000                 31.682  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           3.675                 16.245  8       
+u_spram_ctrl/i5557_4_lut/D->u_spram_ctrl/i5557_4_lut/Z
+                                          SLICE_R12C6B       B1_TO_F1_DELAY      0.449                 16.694  3       
+u_spram_ctrl/n569[0]                                         NET DELAY           3.357                 20.051  3       
+u_spram_ctrl/i1370_3_lut/A->u_spram_ctrl/i1370_3_lut/Z
+                                          SLICE_R10C3A       D0_TO_F0_DELAY      0.449                 20.500  27      
+u_spram_dp/spram_addr[2]                                     NET DELAY           2.763                 23.263  27      
+u_sprite_init_rom/i3625_3_lut/A->u_sprite_init_rom/i3625_3_lut/Z
+                                          SLICE_R11C5C       D1_TO_F1_DELAY      0.449                 23.712  1       
+u_sprite_init_rom/n3980                                      NET DELAY           2.168                 25.880  1       
+u_sprite_init_rom/i5652_4_lut/A->u_sprite_init_rom/i5652_4_lut/Z
+                                          SLICE_R12C5B       D1_TO_F1_DELAY      0.449                 26.329  2       
+u_spram_dp/init_data[4]                                      NET DELAY           4.309                 30.638  2       
+u_spram_dp/u_spram/DATAIN7                                   ENDPOINT            0.000                 30.638  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(31.681)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(30.637)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                   -5.491  
+Path Slack  (Passed)                                                                                   16.385  
 
 
 
 
 ++++ Path 9 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_ctrl/cnt_797__i1/Q  (SLICE_R13C12B)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
 Path End         : u_spram_dp/u_spram/DATAIN11  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 7
-Delay Ratio      : 83.9% (route), 16.1% (logic)
+Logic Level      : 8
+Delay Ratio      : 81.3% (route), 18.7% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -4.884 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 16.980 ns  (Passed)
 
 
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  64      
-{u_spram_ctrl/cnt_797__i1/CK   u_spram_ctrl/cnt_797__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
                                                              CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-u_spram_ctrl/cnt_797__i1/CK->u_spram_ctrl/cnt_797__i1/Q
-                                          SLICE_R13C12B      CLK_TO_Q0_DELAY     1.388                  6.887  16      
-u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  16      
-u_spram_ctrl/i1351_2_lut/A->u_spram_ctrl/i1351_2_lut/Z
-                                          SLICE_R13C11C      C0_TO_F0_DELAY      0.449                  9.358  2       
-u_spram_ctrl/n1670                                           NET DELAY           2.168                 11.526  2       
-u_spram_ctrl/i2_4_lut_adj_28/B->u_spram_ctrl/i2_4_lut_adj_28/Z
-                                          SLICE_R12C12A      D1_TO_F1_DELAY      0.449                 11.975  7       
-u_spram_ctrl/n521                                            NET DELAY           3.146                 15.121  7       
-u_spram_ctrl/i5254_4_lut/D->u_spram_ctrl/i5254_4_lut/Z
-                                          SLICE_R11C10D      A1_TO_F1_DELAY      0.449                 15.570  1       
-u_spram_ctrl/n1709                                           NET DELAY           2.168                 17.738  1       
-u_spram_ctrl/i1340_4_lut/A->u_spram_ctrl/i1340_4_lut/Z
-                                          SLICE_R11C10A      D0_TO_F0_DELAY      0.449                 18.187  19      
-u_spram_dp/spram_addr[0]                                     NET DELAY           3.741                 21.928  19      
-u_sprite_init_rom.i1_2_lut_2_lut/D->u_sprite_init_rom.i1_2_lut_2_lut/Z
-                                          SLICE_R10C14A      A1_TO_F1_DELAY      0.449                 22.377  1       
-u_sprite_init_rom/n14_adj_8                                  NET DELAY           2.763                 25.140  1       
-i1_4_lut_adj_59/D->i1_4_lut_adj_59/Z      SLICE_R11C13C      D1_TO_F1_DELAY      0.476                 25.616  1       
-u_spram_dp/init_data[11]                                     NET DELAY           5.459                 31.075  1       
-u_spram_dp/u_spram/DATAIN11                                  ENDPOINT            0.000                 31.075  1       
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.476                 12.597  8       
+u_spram_ctrl/n375                                            NET DELAY           0.304                 12.901  8       
+u_spram_ctrl/i5408_3_lut_4_lut/B->u_spram_ctrl/i5408_3_lut_4_lut/Z
+                                          SLICE_R11C3B       C0_TO_F0_DELAY      0.476                 13.377  1       
+u_spram_ctrl/n5913                                           NET DELAY           0.304                 13.681  1       
+u_spram_ctrl/i2_4_lut_adj_50/A->u_spram_ctrl/i2_4_lut_adj_50/Z
+                                          SLICE_R11C3B       C1_TO_F1_DELAY      0.449                 14.130  24      
+u_sprite_init_rom/n5652                                      NET DELAY           3.741                 17.871  24      
+u_spram_ctrl/i1368_4_lut/C->u_spram_ctrl/i1368_4_lut/Z
+                                          SLICE_R10C6B       A0_TO_F0_DELAY      0.449                 18.320  28      
+u_spram_dp/spram_addr[3]                                     NET DELAY           3.146                 21.466  28      
+u_sprite_init_rom.equal_27_i10_2_lut/D->u_sprite_init_rom.equal_27_i10_2_lut/Z
+                                          SLICE_R12C6C       A0_TO_F0_DELAY      0.449                 21.915  2       
+u_sprite_init_rom/n10                                        NET DELAY           3.661                 25.576  2       
+i1_4_lut_adj_55/A->i1_4_lut_adj_55/Z      SLICE_R9C4C        A1_TO_F1_DELAY      0.449                 26.025  1       
+u_spram_dp/init_data[11]                                     NET DELAY           4.018                 30.043  1       
+u_spram_dp/u_spram/DATAIN11                                  ENDPOINT            0.000                 30.043  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-                                                             CONSTRAINT          0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 26.332  64      
-u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 26.332  1       
-                                                             Uncertainty      -(0.000)                 26.332  
-                                                             Setup time       -(0.142)                 26.190  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Required Time                                                                                          26.190  
-Arrival Time                                                                                        -(31.074)  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(30.042)  
 ----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                   -4.884  
+Path Slack  (Passed)                                                                                   16.980  
 
 
 
 
 ++++ Path 10 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_row_sync/q_i4/Q  (SLICE_R10C10D)
-Path End         : u_spram_ctrl/cnt_797__i7/D  (SLICE_R13C13A)
+Path Begin       : u_spram_ctrl/cnt_750__i1/Q  (SLICE_R13C3B)
+Path End         : u_spram_dp/u_spram/DATAIN10  (SRAM_SRAM_R1C1B)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
-Logic Level      : 14
-Delay Ratio      : 74.9% (route), 25.1% (logic)
+Logic Level      : 6
+Delay Ratio      : 84.1% (route), 15.9% (logic)
 Clock Skew       : 0.000 ns 
-Setup Constraint : 20.833 ns 
-Path Slack       : -3.746 ns  (Failed)
+Setup Constraint : 41.666 ns 
+Path Slack       : 18.658 ns  (Passed)
 
 
 Source Clock Path
-Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                  0.000  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY               5.499                  5.499  64      
-u_row_sync/q_i4/CK                                           CLOCK PIN               0.000                  5.499  1       
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                  0.000  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                  5.499  62      
+{u_spram_ctrl/cnt_750__i1/CK   u_spram_ctrl/cnt_750__i2/CK}
+                                                             CLOCK PIN           0.000                  5.499  1       
 
 
 Data Path
-Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
-u_row_sync/q_i4/CK->u_row_sync/q_i4/Q     SLICE_R10C10D      CLK_TO_Q1_DELAY         1.388                  6.887  6       
-u_row_sync/row_addr_sync[4]                                  NET DELAY               2.617                  9.504  6       
-u_spram_ctrl/i2_4_lut/A->u_spram_ctrl/i2_4_lut/Z
-                                          SLICE_R12C10A      C0_TO_F0_DELAY          0.449                  9.953  1       
-u_spram_ctrl/n6_c                                            NET DELAY               2.551                 12.504  1       
-u_spram_ctrl/i3_4_lut/B->u_spram_ctrl/i3_4_lut/Z
-                                          SLICE_R13C10A      A1_TO_F1_DELAY          0.449                 12.953  2       
-u_spram_ctrl/n4433                                           NET DELAY               3.080                 16.033  2       
-u_spram_ctrl/i5089_4_lut/A->u_spram_ctrl/i5089_4_lut/Z
-                                          SLICE_R13C11C      B1_TO_F1_DELAY          0.449                 16.482  1       
-u_spram_ctrl/n5608                                           NET DELAY               2.763                 19.245  1       
-u_spram_ctrl/i2_4_lut_adj_33/A->u_spram_ctrl/i2_4_lut_adj_33/Z
-                                          SLICE_R14C10B      D1_TO_F1_DELAY          0.449                 19.694  9       
-u_spram_ctrl/n5158                                           NET DELAY               2.432                 22.126  9       
-u_spram_ctrl/i77_2_lut/A->u_spram_ctrl/i77_2_lut/Z
-                                          SLICE_R14C10C      C1_TO_F1_DELAY          0.449                 22.575  1       
-u_spram_ctrl/n193                                            NET DELAY               3.595                 26.170  1       
-u_spram_ctrl/cnt_797_add_4_1/B1->u_spram_ctrl/cnt_797_add_4_1/CO1
-                                          SLICE_R13C12A      B1_TO_COUT1_DELAY       0.357                 26.527  2       
-u_spram_ctrl/n4863                                           NET DELAY               0.000                 26.527  2       
-u_spram_ctrl/cnt_797_add_4_3/CI0->u_spram_ctrl/cnt_797_add_4_3/CO0
-                                          SLICE_R13C12B      CIN0_TO_COUT0_DELAY     0.277                 26.804  2       
-u_spram_ctrl/n6377                                           NET DELAY               0.000                 26.804  2       
-u_spram_ctrl/cnt_797_add_4_3/CI1->u_spram_ctrl/cnt_797_add_4_3/CO1
-                                          SLICE_R13C12B      CIN1_TO_COUT1_DELAY     0.277                 27.081  2       
-u_spram_ctrl/n4865                                           NET DELAY               0.000                 27.081  2       
-u_spram_ctrl/cnt_797_add_4_5/CI0->u_spram_ctrl/cnt_797_add_4_5/CO0
-                                          SLICE_R13C12C      CIN0_TO_COUT0_DELAY     0.277                 27.358  2       
-u_spram_ctrl/n6380                                           NET DELAY               0.000                 27.358  2       
-u_spram_ctrl/cnt_797_add_4_5/CI1->u_spram_ctrl/cnt_797_add_4_5/CO1
-                                          SLICE_R13C12C      CIN1_TO_COUT1_DELAY     0.277                 27.635  2       
-u_spram_ctrl/n4867                                           NET DELAY               0.000                 27.635  2       
-u_spram_ctrl/cnt_797_add_4_7/CI0->u_spram_ctrl/cnt_797_add_4_7/CO0
-                                          SLICE_R13C12D      CIN0_TO_COUT0_DELAY     0.277                 27.912  2       
-u_spram_ctrl/n6383                                           NET DELAY               0.000                 27.912  2       
-u_spram_ctrl/cnt_797_add_4_7/CI1->u_spram_ctrl/cnt_797_add_4_7/CO1
-                                          SLICE_R13C12D      CIN1_TO_COUT1_DELAY     0.277                 28.189  2       
-u_spram_ctrl/n4869                                           NET DELAY               1.216                 29.405  2       
-u_spram_ctrl/cnt_797_add_4_9/D0->u_spram_ctrl/cnt_797_add_4_9/S0
-                                          SLICE_R13C13A      D0_TO_F0_DELAY          0.476                 29.881  1       
-u_spram_ctrl/n37[7]                                          NET DELAY               0.000                 29.881  1       
-u_spram_ctrl/cnt_797__i7/D                                   ENDPOINT                0.000                 29.881  1       
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+u_spram_ctrl/cnt_750__i1/CK->u_spram_ctrl/cnt_750__i1/Q
+                                          SLICE_R13C3B       CLK_TO_Q0_DELAY     1.388                  6.887  17      
+u_spram_ctrl/cnt[1]                                          NET DELAY           2.022                  8.909  17      
+i1_2_lut/B->i1_2_lut/Z                    SLICE_R12C4D       C0_TO_F0_DELAY      0.449                  9.358  1       
+u_spram_ctrl/n42                                             NET DELAY           2.763                 12.121  1       
+u_spram_ctrl/i2_4_lut_adj_40/B->u_spram_ctrl/i2_4_lut_adj_40/Z
+                                          SLICE_R11C3A       D1_TO_F1_DELAY      0.449                 12.570  8       
+u_spram_ctrl/n375                                            NET DELAY           3.675                 16.245  8       
+u_spram_ctrl/i5557_4_lut/D->u_spram_ctrl/i5557_4_lut/Z
+                                          SLICE_R12C6B       B1_TO_F1_DELAY      0.449                 16.694  3       
+u_spram_ctrl/n569[0]                                         NET DELAY           3.357                 20.051  3       
+u_spram_ctrl/i1370_3_lut/A->u_spram_ctrl/i1370_3_lut/Z
+                                          SLICE_R10C3A       D0_TO_F0_DELAY      0.449                 20.500  27      
+u_spram_dp/spram_addr[2]                                     NET DELAY           3.622                 24.122  27      
+u_sprite_init_rom/i5632_4_lut_4_lut/A->u_sprite_init_rom/i5632_4_lut_4_lut/Z
+                                          SLICE_R8C4C        C0_TO_F0_DELAY      0.449                 24.571  2       
+u_spram_dp/init_data[10]                                     NET DELAY           3.794                 28.365  2       
+u_spram_dp/u_spram/DATAIN10                                  ENDPOINT            0.000                 28.365  1       
 
 
 Destination Clock Path
-Name                                      Cell/Site Name     Delay Name           Incr      Arrival/Required Time  Fanout  
-----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
-                                                             CONSTRAINT              0.000                 20.833  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY           0.000                 20.833  64      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY               5.499                 26.332  64      
-u_spram_ctrl/cnt_797__i7/CK                                  CLOCK PIN               0.000                 26.332  1       
-                                                             Uncertainty          -(0.000)                 26.332  
-                                                             Setup time           -(0.198)                 26.134  
-----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
-Required Time                                                                                              26.134  
-Arrival Time                                                                                            -(29.880)  
-----------------------------------------  -----------------  -------------------  --------  ---------------------  ------  
-Path Slack  (Failed)                                                                                       -3.746  
+Name                                      Cell/Site Name     Delay Name       Incr      Arrival/Required Time  Fanout  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+                                                             CONSTRAINT          0.000                 41.666  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY       0.000                 41.666  62      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY           5.499                 47.165  62      
+u_spram_dp/u_spram/CLOCK                                     CLOCK PIN           0.000                 47.165  1       
+                                                             Uncertainty      -(0.000)                 47.165  
+                                                             Setup time       -(0.142)                 47.023  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Required Time                                                                                          47.023  
+Arrival Time                                                                                        -(28.364)  
+----------------------------------------  -----------------  ---------------  --------  ---------------------  ------  
+Path Slack  (Passed)                                                                                   18.658  
 
 
 
@@ -978,16 +918,17 @@ Path Slack  (Failed)                                                            
 -------------------------------------------------------
           Listing 10 End Points          |    Slack    
 -------------------------------------------------------
-u_spram_dp/u_row_commit_ff/d_out__i16/D  |    1.743 ns 
-u_spram_dp/u_row_commit_ff/d_out__i15/D  |    1.743 ns 
+u_spram_dp/u_row_commit_ff/d_out__i11/D  |    1.743 ns 
 u_spram_dp/u_row_commit_ff/d_out__i18/D  |    1.743 ns 
 u_spram_dp/u_row_commit_ff/d_out__i17/D  |    1.743 ns 
-u_spram_dp/u_row_commit_ff/d_out__i21/D  |    1.743 ns 
-u_spram_dp/u_row_commit_ff/d_out__i20/D  |    1.743 ns 
+u_spram_dp/u_row_commit_ff/d_out__i19/D  |    1.743 ns 
 u_spram_dp/u_row_commit_ff/d_out__i25/D  |    1.743 ns 
 u_spram_dp/u_tens_stage_ff/d_out__i1/D   |    1.743 ns 
-u_spram_dp/u_ones_stage_ff/d_out__i2/D   |    1.743 ns 
-u_spram_ctrl/latched_row__i1/D           |    1.743 ns 
+u_matrix_driver/u_row_cnt/count__i4/D    |    1.743 ns 
+u_matrix_driver/u_row_cnt/count__i3/D    |    1.743 ns 
+u_matrix_driver/u_row_driver/sub_cnt_749__i3/D              
+                                         |    1.743 ns 
+u_clk_div/cnt_748__i1/D                  |    1.743 ns 
 -------------------------------------------------------
                                          |             
 Hold # of endpoints with negative slack: |           0 
@@ -1010,8 +951,8 @@ XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
 
 ++++ Path 1 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_arrow_stage_ff/d_out__i15/Q  (SLICE_R9C5D)
-Path End         : u_spram_dp/u_row_commit_ff/d_out__i16/D  (SLICE_R10C4B)
+Path Begin       : u_spram_dp/u_arrow_stage_ff/d_out__i10/Q  (SLICE_R6C5D)
+Path End         : u_spram_dp/u_row_commit_ff/d_out__i11/D  (SLICE_R6C6D)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1024,33 +965,33 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_arrow_stage_ff/d_out__i14/CK   u_spram_dp/u_arrow_stage_ff/d_out__i15/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_spram_dp/u_arrow_stage_ff/d_out__i10/CK   u_spram_dp/u_arrow_stage_ff/d_out__i11/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_arrow_stage_ff/d_out__i15/CK->u_spram_dp/u_arrow_stage_ff/d_out__i15/Q
-                                          SLICE_R9C5D        CLK_TO_Q1_DELAY  0.779                  3.863  2       
-u_spram_dp/u_arrow_stage_ff/arrow_stage[15]
+u_spram_dp/u_arrow_stage_ff/d_out__i10/CK->u_spram_dp/u_arrow_stage_ff/d_out__i10/Q
+                                          SLICE_R6C5D        CLK_TO_Q0_DELAY  0.779                  3.863  2       
+u_spram_dp/u_arrow_stage_ff/arrow_stage[10]
                                                              NET DELAY        0.712                  4.575  2       
-u_spram_dp.SLICE_90/D0->u_spram_dp.SLICE_90/F0
-                                          SLICE_R10C4B       D0_TO_F0_DELAY   0.252                  4.827  1       
-u_spram_dp.arrow_stage[15].sig_025.FeedThruLUT
+u_spram_dp.SLICE_80/D1->u_spram_dp.SLICE_80/F1
+                                          SLICE_R6C6D        D1_TO_F1_DELAY   0.252                  4.827  1       
+u_spram_dp.arrow_stage[10].sig_020.FeedThruLUT
                                                              NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_row_commit_ff/d_out__i16/D                      ENDPOINT         0.000                  4.827  1       
+u_spram_dp/u_row_commit_ff/d_out__i11/D                      ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_row_commit_ff/d_out__i16/CK   u_spram_dp/u_row_commit_ff/d_out__i15/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_spram_dp/u_row_commit_ff/d_out__i12/CK   u_spram_dp/u_row_commit_ff/d_out__i11/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1065,8 +1006,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 2 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_arrow_stage_ff/d_out__i14/Q  (SLICE_R9C5D)
-Path End         : u_spram_dp/u_row_commit_ff/d_out__i15/D  (SLICE_R10C4B)
+Path Begin       : u_spram_dp/u_life_stage_ff/d_out__i1/Q  (SLICE_R13C6D)
+Path End         : u_spram_dp/u_row_commit_ff/d_out__i18/D  (SLICE_R13C7D)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1079,33 +1020,32 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_arrow_stage_ff/d_out__i14/CK   u_spram_dp/u_arrow_stage_ff/d_out__i15/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_spram_dp/u_life_stage_ff/d_out__i0/CK   u_spram_dp/u_life_stage_ff/d_out__i1/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_arrow_stage_ff/d_out__i14/CK->u_spram_dp/u_arrow_stage_ff/d_out__i14/Q
-                                          SLICE_R9C5D        CLK_TO_Q0_DELAY  0.779                  3.863  2       
-u_spram_dp/u_arrow_stage_ff/arrow_stage[14]
-                                                             NET DELAY        0.712                  4.575  2       
-u_spram_dp.SLICE_90/D1->u_spram_dp.SLICE_90/F1
-                                          SLICE_R10C4B       D1_TO_F1_DELAY   0.252                  4.827  1       
-u_spram_dp.arrow_stage[14].sig_026.FeedThruLUT
+u_spram_dp/u_life_stage_ff/d_out__i1/CK->u_spram_dp/u_life_stage_ff/d_out__i1/Q
+                                          SLICE_R13C6D       CLK_TO_Q1_DELAY  0.779                  3.863  2       
+u_spram_dp/u_life_stage_ff/life_stage[1]                     NET DELAY        0.712                  4.575  2       
+u_spram_dp.SLICE_74/D0->u_spram_dp.SLICE_74/F0
+                                          SLICE_R13C7D       D0_TO_F0_DELAY   0.252                  4.827  1       
+u_spram_dp.life_stage[1].sig_013.FeedThruLUT
                                                              NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_row_commit_ff/d_out__i15/D                      ENDPOINT         0.000                  4.827  1       
+u_spram_dp/u_row_commit_ff/d_out__i18/D                      ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_row_commit_ff/d_out__i16/CK   u_spram_dp/u_row_commit_ff/d_out__i15/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_spram_dp/u_row_commit_ff/d_out__i18/CK   u_spram_dp/u_row_commit_ff/d_out__i17/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1120,8 +1060,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 3 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_life_stage_ff/d_out__i1/Q  (SLICE_R13C7B)
-Path End         : u_spram_dp/u_row_commit_ff/d_out__i18/D  (SLICE_R14C7B)
+Path Begin       : u_spram_dp/u_life_stage_ff/d_out__i0/Q  (SLICE_R13C6D)
+Path End         : u_spram_dp/u_row_commit_ff/d_out__i17/D  (SLICE_R13C7D)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1134,8 +1074,8 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
 {u_spram_dp/u_life_stage_ff/d_out__i0/CK   u_spram_dp/u_life_stage_ff/d_out__i1/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
@@ -1143,22 +1083,22 @@ u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_life_stage_ff/d_out__i1/CK->u_spram_dp/u_life_stage_ff/d_out__i1/Q
-                                          SLICE_R13C7B       CLK_TO_Q1_DELAY  0.779                  3.863  2       
-u_spram_dp/u_life_stage_ff/life_stage[1]                     NET DELAY        0.712                  4.575  2       
-u_spram_dp.SLICE_88/D0->u_spram_dp.SLICE_88/F0
-                                          SLICE_R14C7B       D0_TO_F0_DELAY   0.252                  4.827  1       
-u_spram_dp.life_stage[1].sig_023.FeedThruLUT
+u_spram_dp/u_life_stage_ff/d_out__i0/CK->u_spram_dp/u_life_stage_ff/d_out__i0/Q
+                                          SLICE_R13C6D       CLK_TO_Q0_DELAY  0.779                  3.863  2       
+u_spram_dp/u_life_stage_ff/life_stage[0]                     NET DELAY        0.712                  4.575  2       
+u_spram_dp.SLICE_74/D1->u_spram_dp.SLICE_74/F1
+                                          SLICE_R13C7D       D1_TO_F1_DELAY   0.252                  4.827  1       
+u_spram_dp.life_stage[0].sig_014.FeedThruLUT
                                                              NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_row_commit_ff/d_out__i18/D                      ENDPOINT         0.000                  4.827  1       
+u_spram_dp/u_row_commit_ff/d_out__i17/D                      ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
 {u_spram_dp/u_row_commit_ff/d_out__i18/CK   u_spram_dp/u_row_commit_ff/d_out__i17/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
@@ -1174,8 +1114,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 4 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_life_stage_ff/d_out__i0/Q  (SLICE_R13C7B)
-Path End         : u_spram_dp/u_row_commit_ff/d_out__i17/D  (SLICE_R14C7B)
+Path Begin       : u_spram_dp/u_life_stage_ff/d_out__i2/Q  (SLICE_R14C6D)
+Path End         : u_spram_dp/u_row_commit_ff/d_out__i19/D  (SLICE_R15C6D)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1188,33 +1128,31 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_life_stage_ff/d_out__i0/CK   u_spram_dp/u_life_stage_ff/d_out__i1/CK}
-                                                             CLOCK PIN        0.000                  3.084  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+u_spram_dp/u_life_stage_ff/d_out__i2/CK                      CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_life_stage_ff/d_out__i0/CK->u_spram_dp/u_life_stage_ff/d_out__i0/Q
-                                          SLICE_R13C7B       CLK_TO_Q0_DELAY  0.779                  3.863  2       
-u_spram_dp/u_life_stage_ff/life_stage[0]                     NET DELAY        0.712                  4.575  2       
-u_spram_dp.SLICE_88/D1->u_spram_dp.SLICE_88/F1
-                                          SLICE_R14C7B       D1_TO_F1_DELAY   0.252                  4.827  1       
-u_spram_dp.life_stage[0].sig_024.FeedThruLUT
+u_spram_dp/u_life_stage_ff/d_out__i2/CK->u_spram_dp/u_life_stage_ff/d_out__i2/Q
+                                          SLICE_R14C6D       CLK_TO_Q1_DELAY  0.779                  3.863  2       
+u_spram_dp/u_life_stage_ff/life_stage[2]                     NET DELAY        0.712                  4.575  2       
+u_spram_dp.SLICE_73/D0->u_spram_dp.SLICE_73/F0
+                                          SLICE_R15C6D       D0_TO_F0_DELAY   0.252                  4.827  1       
+u_spram_dp.life_stage[2].sig_012.FeedThruLUT
                                                              NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_row_commit_ff/d_out__i17/D                      ENDPOINT         0.000                  4.827  1       
+u_spram_dp/u_row_commit_ff/d_out__i19/D                      ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_row_commit_ff/d_out__i18/CK   u_spram_dp/u_row_commit_ff/d_out__i17/CK}
-                                                             CLOCK PIN        0.000                  3.084  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+u_spram_dp/u_row_commit_ff/d_out__i19/CK                     CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
@@ -1228,8 +1166,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 5 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_ones_stage_ff/d_out__i1/Q  (SLICE_R13C7D)
-Path End         : u_spram_dp/u_row_commit_ff/d_out__i21/D  (SLICE_R13C6C)
+Path Begin       : u_spram_dp/u_tens_stage_ff/d_out__i2/Q  (SLICE_R14C10C)
+Path End         : u_spram_dp/u_row_commit_ff/d_out__i25/D  (SLICE_R14C9A)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1242,33 +1180,31 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_ones_stage_ff/d_out__i0/CK   u_spram_dp/u_ones_stage_ff/d_out__i1/CK}
-                                                             CLOCK PIN        0.000                  3.084  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+u_spram_dp/u_tens_stage_ff/d_out__i2/CK                      CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_ones_stage_ff/d_out__i1/CK->u_spram_dp/u_ones_stage_ff/d_out__i1/Q
-                                          SLICE_R13C7D       CLK_TO_Q1_DELAY  0.779                  3.863  2       
-u_spram_dp/u_ones_stage_ff/ones_stage[1]                     NET DELAY        0.712                  4.575  2       
-u_spram_dp.SLICE_85/D0->u_spram_dp.SLICE_85/F0
-                                          SLICE_R13C6C       D0_TO_F0_DELAY   0.252                  4.827  1       
-u_spram_dp.ones_stage[1].sig_020.FeedThruLUT
+u_spram_dp/u_tens_stage_ff/d_out__i2/CK->u_spram_dp/u_tens_stage_ff/d_out__i2/Q
+                                          SLICE_R14C10C      CLK_TO_Q1_DELAY  0.779                  3.863  2       
+u_spram_dp/u_row_commit_ff/tens_stage[2]                     NET DELAY        0.712                  4.575  2       
+u_spram_dp.SLICE_67/D0->u_spram_dp.SLICE_67/F0
+                                          SLICE_R14C9A       D0_TO_F0_DELAY   0.252                  4.827  1       
+u_spram_dp.tens_stage[2].sig_006.FeedThruLUT
                                                              NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_row_commit_ff/d_out__i21/D                      ENDPOINT         0.000                  4.827  1       
+u_spram_dp/u_row_commit_ff/d_out__i25/D                      ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_row_commit_ff/d_out__i21/CK   u_spram_dp/u_row_commit_ff/d_out__i20/CK}
-                                                             CLOCK PIN        0.000                  3.084  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+u_spram_dp/u_row_commit_ff/d_out__i25/CK                     CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
@@ -1282,8 +1218,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 6 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_ones_stage_ff/d_out__i0/Q  (SLICE_R13C7D)
-Path End         : u_spram_dp/u_row_commit_ff/d_out__i20/D  (SLICE_R13C6C)
+Path Begin       : u_spram_dp/u_tens_stage_ff/d_out__i1/Q  (SLICE_R13C6C)
+Path End         : u_spram_dp/u_tens_stage_ff/d_out__i1/D  (SLICE_R13C6C)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1296,32 +1232,31 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_ones_stage_ff/d_out__i0/CK   u_spram_dp/u_ones_stage_ff/d_out__i1/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_spram_dp/u_tens_stage_ff/d_out__i0/CK   u_spram_dp/u_tens_stage_ff/d_out__i1/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_ones_stage_ff/d_out__i0/CK->u_spram_dp/u_ones_stage_ff/d_out__i0/Q
-                                          SLICE_R13C7D       CLK_TO_Q0_DELAY  0.779                  3.863  2       
-u_spram_dp/u_ones_stage_ff/ones_stage[0]                     NET DELAY        0.712                  4.575  2       
-u_spram_dp.SLICE_85/D1->u_spram_dp.SLICE_85/F1
+u_spram_dp/u_tens_stage_ff/d_out__i1/CK->u_spram_dp/u_tens_stage_ff/d_out__i1/Q
+                                          SLICE_R13C6C       CLK_TO_Q1_DELAY  0.779                  3.863  2       
+u_spram_dp/u_row_commit_ff/tens_stage[1]                     NET DELAY        0.712                  4.575  2       
+u_spram_dp/u_tens_stage_ff/i1849_4_lut/B->u_spram_dp/u_tens_stage_ff/i1849_4_lut/Z
                                           SLICE_R13C6C       D1_TO_F1_DELAY   0.252                  4.827  1       
-u_spram_dp.ones_stage[0].sig_021.FeedThruLUT
-                                                             NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_row_commit_ff/d_out__i20/D                      ENDPOINT         0.000                  4.827  1       
+u_spram_dp/u_tens_stage_ff/n2193                             NET DELAY        0.000                  4.827  1       
+u_spram_dp/u_tens_stage_ff/d_out__i1/D                       ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_row_commit_ff/d_out__i21/CK   u_spram_dp/u_row_commit_ff/d_out__i20/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_spram_dp/u_tens_stage_ff/d_out__i0/CK   u_spram_dp/u_tens_stage_ff/d_out__i1/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1336,8 +1271,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 7 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_tens_stage_ff/d_out__i2/Q  (SLICE_R13C8A)
-Path End         : u_spram_dp/u_row_commit_ff/d_out__i25/D  (SLICE_R14C7C)
+Path Begin       : u_matrix_driver/u_row_cnt/count__i4/Q  (SLICE_R11C7C)
+Path End         : u_matrix_driver/u_row_cnt/count__i4/D  (SLICE_R11C7C)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1350,32 +1285,32 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_tens_stage_ff/d_out__i2/CK   u_spram_dp/u_ones_stage_ff/d_out__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_matrix_driver/u_row_cnt/count__i4/CK   u_matrix_driver/u_row_cnt/count__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_tens_stage_ff/d_out__i2/CK->u_spram_dp/u_tens_stage_ff/d_out__i2/Q
-                                          SLICE_R13C8A       CLK_TO_Q0_DELAY  0.779                  3.863  2       
-u_spram_dp/u_row_commit_ff/tens_stage[2]                     NET DELAY        0.712                  4.575  2       
-u_spram_dp.SLICE_81/D0->u_spram_dp.SLICE_81/F0
-                                          SLICE_R14C7C       D0_TO_F0_DELAY   0.252                  4.827  1       
-u_spram_dp.tens_stage[2].sig_016.FeedThruLUT
-                                                             NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_row_commit_ff/d_out__i25/D                      ENDPOINT         0.000                  4.827  1       
+u_matrix_driver/u_row_cnt/count__i4/CK->u_matrix_driver/u_row_cnt/count__i4/Q
+                                          SLICE_R11C7C       CLK_TO_Q0_DELAY  0.779                  3.863  15      
+u_matrix_driver/u_row_cnt/row_addr_c_0                       NET DELAY        0.712                  4.575  15      
+u_matrix_driver.u_row_cnt.i3402_3_lut_4_lut_3_lut/D->u_matrix_driver.u_row_cnt.i3402_3_lut_4_lut_3_lut/Z
+                                          SLICE_R11C7C       D0_TO_F0_DELAY   0.252                  4.827  1       
+u_matrix_driver/u_row_cnt/n12[3]                             NET DELAY        0.000                  4.827  1       
+u_matrix_driver/u_row_cnt/count__i4/D                        ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-u_spram_dp/u_row_commit_ff/d_out__i25/CK                     CLOCK PIN        0.000                  3.084  1       
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_matrix_driver/u_row_cnt/count__i4/CK   u_matrix_driver/u_row_cnt/count__i3/CK}
+                                                             CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
@@ -1389,8 +1324,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 8 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_tens_stage_ff/d_out__i1/Q  (SLICE_R12C7A)
-Path End         : u_spram_dp/u_tens_stage_ff/d_out__i1/D  (SLICE_R12C7A)
+Path Begin       : u_matrix_driver/u_row_cnt/count__i3/Q  (SLICE_R11C7C)
+Path End         : u_matrix_driver/u_row_cnt/count__i3/D  (SLICE_R11C7C)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1403,31 +1338,31 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_tens_stage_ff/d_out__i0/CK   u_spram_dp/u_tens_stage_ff/d_out__i1/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_matrix_driver/u_row_cnt/count__i4/CK   u_matrix_driver/u_row_cnt/count__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_tens_stage_ff/d_out__i1/CK->u_spram_dp/u_tens_stage_ff/d_out__i1/Q
-                                          SLICE_R12C7A       CLK_TO_Q1_DELAY  0.779                  3.863  2       
-u_spram_dp/u_row_commit_ff/tens_stage[1]                     NET DELAY        0.712                  4.575  2       
-u_spram_dp/u_tens_stage_ff/i1925_4_lut/B->u_spram_dp/u_tens_stage_ff/i1925_4_lut/Z
-                                          SLICE_R12C7A       D1_TO_F1_DELAY   0.252                  4.827  1       
-u_spram_dp/u_tens_stage_ff/n2259                             NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_tens_stage_ff/d_out__i1/D                       ENDPOINT         0.000                  4.827  1       
+u_matrix_driver/u_row_cnt/count__i3/CK->u_matrix_driver/u_row_cnt/count__i3/Q
+                                          SLICE_R11C7C       CLK_TO_Q1_DELAY  0.779                  3.863  25      
+u_matrix_driver/u_row_cnt/row_addr_c_1                       NET DELAY        0.712                  4.575  25      
+u_matrix_driver/u_row_cnt/i15_2_lut_3_lut/C->u_matrix_driver/u_row_cnt/i15_2_lut_3_lut/Z
+                                          SLICE_R11C7C       D1_TO_F1_DELAY   0.252                  4.827  1       
+u_matrix_driver/u_row_cnt/n5563                              NET DELAY        0.000                  4.827  1       
+u_matrix_driver/u_row_cnt/count__i3/D                        ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_tens_stage_ff/d_out__i0/CK   u_spram_dp/u_tens_stage_ff/d_out__i1/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_matrix_driver/u_row_cnt/count__i4/CK   u_matrix_driver/u_row_cnt/count__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1442,8 +1377,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 9 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_spram_dp/u_ones_stage_ff/d_out__i2/Q  (SLICE_R13C8A)
-Path End         : u_spram_dp/u_ones_stage_ff/d_out__i2/D  (SLICE_R13C8A)
+Path Begin       : u_matrix_driver/u_row_driver/sub_cnt_749__i2/Q  (SLICE_R10C8A)
+Path End         : u_matrix_driver/u_row_driver/sub_cnt_749__i3/D  (SLICE_R10C8A)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1456,31 +1391,32 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_tens_stage_ff/d_out__i2/CK   u_spram_dp/u_ones_stage_ff/d_out__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_matrix_driver/u_row_driver/sub_cnt_749__i2/CK   u_matrix_driver/u_row_driver/sub_cnt_749__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_spram_dp/u_ones_stage_ff/d_out__i2/CK->u_spram_dp/u_ones_stage_ff/d_out__i2/Q
-                                          SLICE_R13C8A       CLK_TO_Q1_DELAY  0.779                  3.863  2       
-u_spram_dp/u_ones_stage_ff/ones_stage[2]                     NET DELAY        0.712                  4.575  2       
-u_spram_dp/u_ones_stage_ff/i1919_4_lut/B->u_spram_dp/u_ones_stage_ff/i1919_4_lut/Z
-                                          SLICE_R13C8A       D1_TO_F1_DELAY   0.252                  4.827  1       
-u_spram_dp/u_ones_stage_ff/n2253                             NET DELAY        0.000                  4.827  1       
-u_spram_dp/u_ones_stage_ff/d_out__i2/D                       ENDPOINT         0.000                  4.827  1       
+u_matrix_driver/u_row_driver/sub_cnt_749__i2/CK->u_matrix_driver/u_row_driver/sub_cnt_749__i2/Q
+                                          SLICE_R10C8A       CLK_TO_Q0_DELAY  0.779                  3.863  2       
+u_matrix_driver/u_row_driver/n2                              NET DELAY        0.712                  4.575  2       
+u_matrix_driver/u_row_driver/i4754_3_lut/B->u_matrix_driver/u_row_driver/i4754_3_lut/Z
+                                          SLICE_R10C8A       D1_TO_F1_DELAY   0.252                  4.827  1       
+u_matrix_driver/u_row_driver/n17[2]                          NET DELAY        0.000                  4.827  1       
+u_matrix_driver/u_row_driver/sub_cnt_749__i3/D
+                                                             ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_dp/u_tens_stage_ff/d_out__i2/CK   u_spram_dp/u_ones_stage_ff/d_out__i2/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_matrix_driver/u_row_driver/sub_cnt_749__i2/CK   u_matrix_driver/u_row_driver/sub_cnt_749__i3/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  
@@ -1495,8 +1431,8 @@ Path Slack  (Passed)                                                            
 
 ++++ Path 10 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ 
 
-Path Begin       : u_row_sync/q_i1/Q  (SLICE_R11C9D)
-Path End         : u_spram_ctrl/latched_row__i1/D  (SLICE_R12C9C)
+Path Begin       : u_clk_div/cnt_748__i0/Q  (SLICE_R16C9D)
+Path End         : u_clk_div/cnt_748__i1/D  (SLICE_R16C9D)
 Source Clock     : int_osc (R)
 Destination Clock: int_osc (R)
 Logic Level      : 2
@@ -1509,29 +1445,31 @@ Path Slack       : 1.743 ns  (Passed)
 Source Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_row_sync/q_i1/CK   u_row_sync/q_i0/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_clk_div/cnt_748__i1/CK   u_clk_div/cnt_748__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
 
 
 Data Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
-u_row_sync/q_i1/CK->u_row_sync/q_i1/Q     SLICE_R11C9D       CLK_TO_Q0_DELAY  0.779                  3.863  10      
-u_row_sync/row_addr_sync[1]                                  NET DELAY        0.712                  4.575  10      
-SLICE_56/D0->SLICE_56/F0                  SLICE_R12C9C       D0_TO_F0_DELAY   0.252                  4.827  1       
-row_addr_sync[1].sig_003.FeedThruLUT                         NET DELAY        0.000                  4.827  1       
-u_spram_ctrl/latched_row__i1/D                               ENDPOINT         0.000                  4.827  1       
+u_clk_div/cnt_748__i0/CK->u_clk_div/cnt_748__i0/Q
+                                          SLICE_R16C9D       CLK_TO_Q1_DELAY  0.779                  3.863  5       
+u_clk_div/cnt[0]                                             NET DELAY        0.712                  4.575  5       
+u_clk_div/i4769_2_lut/B->u_clk_div/i4769_2_lut/Z
+                                          SLICE_R16C9D       D0_TO_F0_DELAY   0.252                  4.827  1       
+u_clk_div/n17[1]                                             NET DELAY        0.000                  4.827  1       
+u_clk_div/cnt_748__i1/D                                      ENDPOINT         0.000                  4.827  1       
 
 
 Destination Clock Path
 Name                                      Cell/Site Name     Delay Name       Incr   Arrival/Required Time  Fanout  
 ----------------------------------------  -----------------  ---------------  -----  ---------------------  ------  
                                                              CONSTRAINT       0.000                  0.000  1       
-u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  65      
-u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  65      
-{u_spram_ctrl/latched_row__i1/CK   u_spram_ctrl/latched_row__i0/CK}
+u_hfosc/CLKHF                             HFOSC_HFOSC_R1C32  CLOCK LATENCY    0.000                  0.000  63      
+u_spram_dp/u_arrow_stage_ff/int_osc                          NET DELAY        3.084                  3.084  63      
+{u_clk_div/cnt_748__i1/CK   u_clk_div/cnt_748__i0/CK}
                                                              CLOCK PIN        0.000                  3.084  1       
                                                              Uncertainty      0.000                  3.084  
                                                              Hold time        0.000                  3.084  

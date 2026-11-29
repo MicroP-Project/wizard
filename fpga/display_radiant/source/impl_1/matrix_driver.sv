@@ -1,9 +1,7 @@
-// Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  11/28/2026
-// 64x64 HUB75 LED matrix scanner (uses row_driver submodule to drive 32 row pairings)
-
 module matrix_driver (
-    input  logic       clk_shift,
+    input  logic       clk,          // 48 MHz int_osc
     input  logic       nrst,
+    input  logic       shift_en,     // 1-cycle pulse every 16 clocks
     input  logic       display_en,
     input  logic [2:0] top_rgb,
     input  logic [2:0] bot_rgb,
@@ -18,12 +16,11 @@ module matrix_driver (
 );
     logic row_done;
 
-    // Advance row_addr (0..31) each time row_driver finishes a 129-clock row cycle
     counter #(
         .WIDTH     (5),
         .MAX_COUNT (32)
     ) u_row_cnt (
-        .clk   (~clk_shift),
+        .clk   (clk),
         .nrst  (nrst),
         .en    (row_done),
         .count (row_addr)
@@ -32,8 +29,9 @@ module matrix_driver (
     assign {E, D, C, B, A} = row_addr;
 
     row_driver u_row_driver (
-        .clk_shift  (clk_shift),
+        .clk        (clk),
         .nrst       (nrst),
+        .shift_en   (shift_en),
         .display_en (display_en),
         .top_rgb    (top_rgb),
         .bot_rgb    (bot_rgb),
@@ -45,5 +43,4 @@ module matrix_driver (
         .LAT        (LAT),
         .OE         (OE)
     );
-
 endmodule

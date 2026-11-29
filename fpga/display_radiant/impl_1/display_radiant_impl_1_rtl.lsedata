@@ -2,13 +2,11 @@
 
 <clocks>
     <clockitem name = "int_osc"  type = "net" />
-    <clockitem name = "u_matrix_driver/n2"  type = "net" />
-    <clockitem name = "u_matrix_driver/u_row_driver/n2"  type = "net" />
 </clocks>
 
 <!--
     //=============================================================
-    //  Number of Clocks processed: 3
+    //  Number of Clocks processed: 1
     //
     //  If a clock cannot be found in the top level pins section,
     //  that means it is an internal clock.
