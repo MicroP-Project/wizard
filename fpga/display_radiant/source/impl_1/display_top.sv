@@ -16,7 +16,7 @@ module display_top (
     logic        nrst_sync;
     logic        nrst_int;
     logic        clk_shift;
-
+ 
     logic [4:0]  row_addr;
     logic [5:0]  col_addr;
     logic [2:0]  top_rgb;
@@ -25,7 +25,7 @@ module display_top (
 	// **************** SUBMODULE INSTANTIATIONS *******************************
     // 1. 48 MHz internal high-speed oscillator
     HSOSC #(
-        .CLKHF_DIV("0b00")
+        .CLKHF_DIV("0b01") // 0b01 0b00
     ) u_hfosc (
         .CLKHFPU(1'b1),
         .CLKHFEN(1'b1),
