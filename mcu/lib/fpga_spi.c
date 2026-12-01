@@ -48,7 +48,17 @@ void fpgaSendPacket(uint8_t packet) {
 }
 
 void fpgaSendRound(uint8_t next_spell, uint8_t result) {
-    uint8_t spell_bits = (next_spell & 0b111) << 3;   // bits 5-3
+    // convert main.c spell number (1-4) to the display's arrow_dir encoding
+    uint8_t dir;
+    switch (next_spell) {
+        case 1:  dir = FPGA_DIR_RIGHT; break;
+        case 2:  dir = FPGA_DIR_LEFT;  break;
+        case 3:  dir = FPGA_DIR_UP;    break;
+        case 4:  dir = FPGA_DIR_DOWN;  break;
+        default: dir = 0b00;           break;   // default case: 00
+    }
+
+    uint8_t spell_bits = (dir & 0b11) << 3;            // bits 4-3 (bit 5 = 0)
     uint8_t flag_bits  = (result     & 0b111);        // bits 2-0
     fpgaSendPacket(spell_bits | flag_bits);
 }

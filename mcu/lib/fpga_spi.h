@@ -33,10 +33,11 @@
 ///////////////////////////////////////////////////////////////////////////////
 // Packet format (1 byte, sent MSB first -> lands in packet[7:0] on the FPGA)
 //
-//   bit:   7  6  |  5  4  3   |    2     |   1   |   0
-//         unused | next spell | time out | wrong | right
+//   bit:   7  6  5  |   4  3     |    2     |   1   |   0
+//         unused(0) | next spell | time out | wrong | right
 //
-//   next spell: the direction the player must cast next (shown by the FPGA)
+//   next spell: the direction the player must cast next (shown by the FPGA),
+//               2 bits using the display's arrow_dir encoding (see FPGA_DIR_*)
 //   right:      1 = the player cast the correct spell in time  (FPGA: score + 1)
 //   wrong:      1 = the player cast the wrong spell            (FPGA: lives - 1)
 //   time out:   1 = the player ran out of time                 (FPGA: lives - 1)
@@ -45,18 +46,16 @@
 // plus the spell for the next round. For the very first round, send the first
 // spell with no flags set. Lives, score and game over are handled on the FPGA.
 //
-// FPGA decode:  next_spell = packet[5:3], timeout = packet[2],
-//               wrong      = packet[1],   right   = packet[0]
+// FPGA decode:  arrow_dir = packet[4:3], timeout = packet[2],
+//               wrong     = packet[1],   right   = packet[0]
 ///////////////////////////////////////////////////////////////////////////////
 
-// spell directions (3 bits) -- same numbering as user_input in main.c
-#define FPGA_DIR_NONE  0 // means do not update the display
-// #define FPGA_DIR_POS_X 5
-// #define FPGA_DIR_NEG_X 6
-#define FPGA_DIR_POS_Y 1
-#define FPGA_DIR_NEG_Y 2
-#define FPGA_DIR_POS_Z 3
-#define FPGA_DIR_NEG_Z 4
+// spell directions sent to the FPGA (2 bits) -- same as arrow_dir in the
+// display's spram_controller / sprite_init_rom
+#define FPGA_DIR_RIGHT 0b00   // main.c spell 1 (+y); also the default
+#define FPGA_DIR_LEFT  0b01   // main.c spell 2 (-y)
+#define FPGA_DIR_UP    0b10   // main.c spell 3 (+z)
+#define FPGA_DIR_DOWN  0b11   // main.c spell 4 (-z)
 
 // result flags (one bit each)
 #define FPGA_FLAG_NONE    0b000   // no result yet (first round)
@@ -77,9 +76,10 @@ void    initFPGA(void);
 void    fpgaSendPacket(uint8_t packet);
 
 /* Builds the packet from the next spell and a result flag, then sends it.
- *    -- next_spell: FPGA_DIR_POS_X, FPGA_DIR_POS_Y
+ *    -- next_spell: required_spell from main.c (1 = right, 2 = left, 3 = up, 4 = down);
+ *                   converted to FPGA_DIR_*; anything else is sent as 00 (right)
  *    -- result:     FPGA_FLAG_NONE, FPGA_FLAG_RIGHT, FPGA_FLAG_WRONG or FPGA_FLAG_TIMEOUT
- * Example: fpgaSendRound(FPGA_DIR_NEG_Y, FPGA_FLAG_RIGHT); */
+ * Example: fpgaSendRound(required_spell, FPGA_FLAG_RIGHT); */
 void    fpgaSendRound(uint8_t next_spell, uint8_t result);
 
 #endif

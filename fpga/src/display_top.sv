@@ -3,6 +3,10 @@
 
 module display_top (
     input  logic nrst_in,
+    input  logic sck,  // SPI clock from MCU (PB3)
+    input  logic sdi,  // MOSI from MCU (PB5)
+    output logic sdo,  // MISO to MCU (PB4)
+    input  logic cs,   // active-low chip select from MCU (PA8)
     output logic R1, G1, B1,
     output logic R2, G2, B2,
     output logic A, B, C, D, E,
@@ -21,7 +25,11 @@ module display_top (
     logic [5:0]  col_addr;
     logic [2:0]  top_rgb;
     logic [2:0]  bot_rgb;
-	
+
+    logic [7:0]  packet;
+    logic [2:0]  cs_sync;
+    logic        cs_rise;
+
 	// **************** SUBMODULE INSTANTIATIONS *******************************
     // 1. 48 MHz internal high-speed oscillator
     HSOSC #(
@@ -59,55 +67,37 @@ module display_top (
         .clk_out(clk_shift)
     );
 
-    // 5. Pixel source 
-    /* // Dummy sprite slices to verify alignment without SPRAM
-    logic [2:0]  test_tens_row;
-    logic [2:0]  test_ones_row;
-    logic [2:0]  test_life_row;
-    logic [15:0] test_arrow_row;
+    // SPI receiver: packet updates on the rising edge of cs
+    // packet = {2'b00, next_spell[1:0], timeout, wrong, right}
+    fpga_spi #(.N(8)) spi(.sck, .sdi, .sdo, .cs, .packet);
 
-    always_comb begin
-        // Dummy digit "7" on rows 2..6
-        case (row_addr)
-            5'd2:    test_tens_row = 3'b111;
-            5'd3:    test_tens_row = 3'b001;
-            5'd4:    test_tens_row = 3'b001;
-            5'd5:    test_tens_row = 3'b001;
-            5'd6:    test_tens_row = 3'b001;
-            default: test_tens_row = 3'b000;
-        endcase
+    // bring cs into the clk domain (2 flops for metastability + 1 for edge detect)
+    always_ff @(posedge int_osc)
+        cs_sync <= {cs_sync[1:0], cs};
 
-        // Dummy digit "3" on rows 2..6
-        case (row_addr)
-            5'd2:    test_ones_row = 3'b111;
-            5'd3:    test_ones_row = 3'b001;
-            5'd4:    test_ones_row = 3'b111;
-            5'd5:    test_ones_row = 3'b001;
-            5'd6:    test_ones_row = 3'b111;
-            default: test_ones_row = 3'b000;
-        endcase
+    // end of a packet; packet was latched on the real cs edge a few clks ago, so it is stable now
+    assign cs_rise = cs_sync[1] & ~cs_sync[2];
 
-        // Dummy digit "5" on rows 8..12
-        case (row_addr)
-            5'd8:    test_life_row = 3'b111;
-            5'd9:    test_life_row = 3'b100;
-            5'd10:   test_life_row = 3'b111;
-            5'd11:   test_life_row = 3'b001;
-            5'd12:   test_life_row = 3'b111;
-            default: test_life_row = 3'b000;
-        endcase
+    logic [7:0] score_count;
+    logic [3:0] life_count;
 
-        // Dummy 12x12 arrow on row_addr 18..29 (uses lower 12 bits)
-        case (row_addr)
-            5'd18: test_arrow_row = 16'h0060; // ..##..
-            5'd19: test_arrow_row = 16'h00F0; // .####.
-            5'd20: test_arrow_row = 16'h01F8; // ######
-            5'd21: test_arrow_row = 16'h03FC;
-            5'd22, 5'd25, 5'd26, 5'd27, 5'd28, 5'd29: test_arrow_row = 16'h00F0;
-            5'd23, 5'd24: test_arrow_row = 16'h00F0;
-            default:      test_arrow_row = 16'h0000;
-        endcase
-    end */
+    // correct
+    always_ff @(posedge int_osc)
+        if (nrst_int)                  score_count <= 8'b0;
+        else if (cs_rise && packet[0]) score_count <= score_count + 8'b1;
+
+    // wrong
+    // TODO: NEED TO DO SOMETHING IF IT WAS WRONG SPELL CASTED
+
+    // always_ff @(posedge int_osc)
+    //     if (nrst_int)                  life_count <= 8'b0;
+    //     else if (cs_rise && packet[1]) life_count <= life_count - 8'b1;
+    
+    // timeout
+    always_ff @(posedge int_osc)
+        if (nrst_int)                  life_count <= 4'b0;
+        else if (cs_rise && packet[2]) life_count <= life_count - 4'b1;
+    
 
     logic        init_we, fully_loaded_en, init_done;
     logic [3:0]  pixel_ff_en;
@@ -130,10 +120,10 @@ module display_top (
     );
 
     // Temporary test values until game logic module is connected
-    logic [3:0] score_tens = 4'd7;
-    logic [3:0] score_ones = 4'd3;
-    logic [3:0] life_ones  = 4'd5;
-    logic [1:0] arrow_dir  = 2'd2; // Up arrow
+    logic [3:0] score_tens = score_count / 10;
+    logic [3:0] score_ones = score_count % 10;
+    // logic [3:0] life_ones  = ;
+    // logic [1:0] arrow_dir  = ; // Up arrow
 
     spram_controller u_spram_ctrl (
         .clk             (int_osc),
@@ -141,8 +131,8 @@ module display_top (
         .row_addr        (row_addr_sync),
         .score_tens      (score_tens),
         .score_ones      (score_ones),
-        .life_ones       (life_ones),
-        .arrow_dir       (arrow_dir),
+        .life_ones       (life_count), // originally life_ones, should change when clean up code and stuff
+        .arrow_dir       (packet[4:3]), // originally arrow_dir
         .init_we         (init_we),
         .addr            (spram_addr),
         .fully_loaded_en (fully_loaded_en),
