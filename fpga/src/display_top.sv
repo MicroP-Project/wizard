@@ -114,12 +114,23 @@ module display_top (
     logic [3:0]  pixel_ff_en;
     logic [13:0] spram_addr;
     logic [15:0] init_data;
+    logic        load_we, load_done;
+    logic [7:0]  load_addr;
     logic [2:0]  score_tens_row, score_ones_row, life_ones_row;
     logic [15:0] arrow_row_bits;
 
-    sprite_init_rom u_sprite_init_rom (
-        .addr     (spram_addr[7:0]),
-        .data_out (init_data)
+    // Sprite table comes from the MCU over SPI at boot (replaces sprite_init_rom).
+    // Listens on the same pins as fpga_spi; game packets are ignored by this module.
+    sprite_spi_loader u_sprite_loader (
+        .clk       (int_osc),
+        .nrst      (nrst_int),
+        .sck       (sck),
+        .sdi       (sdi),
+        .cs        (cs),
+        .load_we   (load_we),
+        .load_addr (load_addr),
+        .load_data (init_data),
+        .load_done (load_done)
     );
 
     // Synchronize row_addr from clk_shift domain into 48 MHz int_osc domain
@@ -147,6 +158,9 @@ module display_top (
         .score_ones      (score_ones),
         .life_ones       (life_count), // originally life_ones, should change when clean up code and stuff
         .arrow_dir       (packet[4:3]), // originally arrow_dir
+        .load_we         (load_we),
+        .load_addr       (load_addr),
+        .load_done       (load_done),
         .init_we         (init_we),
         .addr            (spram_addr),
         .fully_loaded_en (fully_loaded_en),

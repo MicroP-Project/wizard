@@ -13,6 +13,8 @@
 #include <stm32l432xx.h>
 #include "STM32L432KC_GPIO.h"
 #include "STM32L432KC_SPI3.h"
+#include "STM32L432KC_TIM.h"
+#include "sprites.h"
 
 ///////////////////////////////////////////////////////////////////////////////
 // Wiring / SPI settings
@@ -64,12 +66,35 @@
 #define FPGA_FLAG_TIMEOUT 0b100   // bit 2
 
 ///////////////////////////////////////////////////////////////////////////////
+// Sprite load frame (sent once after reset by fpgaLoadSprites)
+//
+// One CS-low frame:  [0xA5] [word0 hi] [word0 lo] ... [word191 hi] [word191 lo] [0x00]
+//   0xA5:  load command. Game packets always have bits 7-5 = 0, so the FPGA can
+//          tell the two apart (fpga/src/sprite_spi_loader.sv).
+//   words: SPRAM addresses 0..191, see sprites.h for the address map.
+//   0x00:  pad byte. fpga_spi.sv keeps the LAST byte of every frame as `packet`,
+//          so this makes the load frame look like "no flags" to the game logic.
+// The FPGA only accepts the load once per FPGA reset; it shows nothing until then.
+///////////////////////////////////////////////////////////////////////////////
+
+#define FPGA_SPRITE_LOAD_CMD 0xA5
+
+// Time to wait after MCU reset before sending sprites, so the FPGA has finished
+// configuring from flash and leaving reset (otherwise the frame is lost).
+#define FPGA_BOOT_WAIT_MS    500
+#define FPGA_DELAY_TIM       TIM15   // timer used only for that wait (TIM2 is the game timer)
+
+///////////////////////////////////////////////////////////////////////////////
 // Function prototypes
 ///////////////////////////////////////////////////////////////////////////////
 
 /* Configures SPI3 for the FPGA (mode 3, 2.5 MHz) and leaves CS high (idle).
  * Call configureClock() first. */
 void    initFPGA(void);
+
+/* Waits FPGA_BOOT_WAIT_MS, then sends every sprite in sprites.c to the FPGA's SPRAM
+ * in one load frame. Call once after initFPGA() and before the first fpgaSendRound(). */
+void    fpgaLoadSprites(void);
 
 /* Sends one raw 1-byte packet as a single CS-framed transaction.
  * The FPGA latches it when CS goes back high. */

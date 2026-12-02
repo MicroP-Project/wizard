@@ -1,5 +1,7 @@
 // Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  11/29/2026
 // Controls SPRAM boot-loader initialization (S0 -> S1) and per-row sprite prefetch (S2)
+// S1 writes the sprite words sent by the MCU over SPI (sprite_spi_loader) and waits
+// until all of them have arrived (load_done).
 
 module spram_controller (
     input  logic        clk,             // 48 MHz system clock (int_osc)
@@ -9,6 +11,9 @@ module spram_controller (
     input  logic [3:0]  score_ones,
     input  logic [3:0]  life_ones,
     input  logic [1:0]  arrow_dir,
+    input  logic        load_we,         // from sprite_spi_loader: write one sprite word
+    input  logic [7:0]  load_addr,
+    input  logic        load_done,       // from sprite_spi_loader: all sprite words written
     output logic        init_we,
     output logic [13:0] addr,
     output logic        fully_loaded_en,
@@ -73,17 +78,17 @@ module spram_controller (
         next_state = state;
         case (state)
             S0_WAIT: if (cnt == 8'd15)  next_state = S1_INIT;
-            S1_INIT: if (cnt == 8'd191) next_state = S2_READ;
+            S1_INIT: if (load_done)     next_state = S2_READ;
             S2_READ: next_state = S2_READ;
             default: next_state = S0_WAIT;
         endcase
     end
 
-    // Control signals to datapath & sprite_init_rom
+    // Control signals to datapath
     always_comb begin
-        init_we         = (state == S1_INIT);
+        init_we         = (state == S1_INIT) && load_we;
         init_done       = (state == S2_READ) && first_read_done;
-        addr            = {6'd0, cnt};
+        addr            = (state == S1_INIT) ? {6'd0, load_addr} : {6'd0, cnt};
         pixel_ff_en     = 4'b0000;
         fully_loaded_en = 1'b0;
 

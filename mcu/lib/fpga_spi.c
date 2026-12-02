@@ -47,6 +47,23 @@ void fpgaSendPacket(uint8_t packet) {
     fpgaDeselect();
 }
 
+void fpgaLoadSprites(void) {
+    // wait for the FPGA to finish booting (TIM15 ticks at 10 kHz after initTIM)
+    RCC->APB2ENR |= RCC_APB2ENR_TIM15EN;
+    initTIM(FPGA_DELAY_TIM);
+    delay_millis(FPGA_DELAY_TIM, FPGA_BOOT_WAIT_MS * 10);   // arg is in 0.1 ms ticks
+
+    fpgaSelect();
+    spi3SendReceive(FPGA_SPRITE_LOAD_CMD);
+    for (uint16_t addr = 0; addr < SPRITE_WORDS; addr++) {
+        uint16_t word = spriteWord((uint8_t)addr);
+        spi3SendReceive((char)(word >> 8));     // high byte first
+        spi3SendReceive((char)(word & 0xFF));
+    }
+    spi3SendReceive(0x00);                       // pad: leaves fpga_spi's packet = 0 (no flags)
+    fpgaDeselect();
+}
+
 void fpgaSendRound(uint8_t next_spell, uint8_t result) {
     // convert main.c spell number (1-4) to the display's arrow_dir encoding
     uint8_t dir;

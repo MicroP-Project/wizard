@@ -32,6 +32,7 @@ int main(void) {
     /*Enables GPIOB, initializes SPI1 in Mode 3 at 2.5 MHz, verifies the sensor responds with 0x33 on WHO_AM_I, and configures the LIS3DH for 100 Hz output, X/Y/Z enabled, 12-bit high-resolution mode, $\pm 2g$ range, and Block Data Update (returns 1 on success, 0 on failure). */
     
     initFPGA();
+    fpgaLoadSprites();   // send the sprite art to the FPGA's SPRAM (FPGA waits for this)
     initTRNG();
 
     RCC->APB1ENR1 |= (1 << 0); // TIM2EN
