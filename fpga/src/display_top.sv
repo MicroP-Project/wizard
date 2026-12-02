@@ -78,13 +78,24 @@ module display_top (
     // end of a packet; packet was latched on the real cs edge a few clks ago, so it is stable now
     assign cs_rise = cs_sync[1] & ~cs_sync[2];
 
-    logic [7:0] score_count;
+    logic [7:0] score_count_ones;
+	logic [7:0] score_count_tens;
     logic [3:0] life_count;
 
     // correct
     always_ff @(posedge int_osc)
-        if (nrst_int)                  score_count <= 8'b0;
-        else if (cs_rise && packet[0]) score_count <= score_count + 8'b1;
+        if (~nrst_int) begin
+			score_count_ones <= 8'b0;
+			score_count_tens <= 8'b0;
+			end
+        else if (cs_rise && packet[0]) begin
+			if (score_count_ones == 8'd9) begin
+				score_count_ones <= 8'd0;
+				score_count_tens <= score_count_tens + 8'd1;
+			end else begin
+				score_count_ones <= score_count_ones + 8'd1;
+			end
+		end
 
     // wrong
     // TODO: NEED TO DO SOMETHING IF IT WAS WRONG SPELL CASTED
@@ -95,7 +106,7 @@ module display_top (
     
     // timeout
     always_ff @(posedge int_osc)
-        if (nrst_int)                  life_count <= 4'b0;
+        if (~nrst_int)                  life_count <= 4'd3;
         else if (cs_rise && packet[2]) life_count <= life_count - 4'b1;
     
 
@@ -120,8 +131,11 @@ module display_top (
     );
 
     // Temporary test values until game logic module is connected
-    logic [3:0] score_tens = score_count / 10;
-    logic [3:0] score_ones = score_count % 10;
+    logic [3:0] score_tens;
+	logic [3:0] score_ones;
+
+	assign score_tens = score_count_tens[3:0];
+	assign score_ones = score_count_ones[3:0];
     // logic [3:0] life_ones  = ;
     // logic [1:0] arrow_dir  = ; // Up arrow
 
