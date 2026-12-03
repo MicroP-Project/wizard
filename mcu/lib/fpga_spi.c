@@ -56,7 +56,7 @@ void fpgaLoadSprites(void) {
     fpgaSelect();
     spi3SendReceive(FPGA_SPRITE_LOAD_CMD);
     for (uint16_t addr = 0; addr < SPRITE_WORDS; addr++) {
-        uint16_t word = spriteWord(addr);              // full 9-bit address (ghost is at 0x100+)
+        uint16_t word = spriteWord(addr);              // full 10-bit address (ghost 0x100+, face 0x200+)
         spi3SendReceive((char)(word >> 8));     // high byte first
         spi3SendReceive((char)(word & 0xFF));
     }

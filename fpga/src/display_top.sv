@@ -116,10 +116,14 @@ module display_top (
     //     if (nrst_int)                  life_count <= 8'b0;
     //     else if (cs_rise && packet[1]) life_count <= life_count - 8'b1;
     
-    // timeout
+    // timeout (stops at 0 so it can't wrap around to 15 after game over)
     always_ff @(posedge int_osc)
         if (~nrst_int)                  life_count <= 4'd3;
-        else if (cs_rise && packet[2]) life_count <= life_count - 4'b1;
+        else if (cs_rise && packet[2] && life_count != 4'd0) life_count <= life_count - 4'b1;
+
+    // game over: lives hit 0 -> show the face sprite until the FPGA is reset
+    logic game_over;
+    assign game_over = (life_count == 4'd0);
     
 
     logic        init_we, fully_loaded_en, init_done;
@@ -127,7 +131,9 @@ module display_top (
     logic [13:0] spram_addr;
     logic [15:0] init_data;
     logic        load_we, load_done;
-    logic [8:0]  load_addr;
+    logic [9:0]  load_addr;
+    logic [7:0]  face_ff_en;
+    logic [63:0] face_top_bits, face_bot_bits;
     logic [2:0]  score_tens_row, score_ones_row, life_ones_row;
     logic [15:0] arrow_row_bits, ghost_row_bits;
     logic [4:0]  ghost_x;
@@ -188,6 +194,7 @@ module display_top (
         .life_ones       (life_count), // originally life_ones, should change when clean up code and stuff
         .arrow_dir       (packet[4:3]), // originally arrow_dir
         .ghost_frame     (ghost_frame),
+        .game_over       (game_over),
         .load_we         (load_we),
         .load_addr       (load_addr),
         .load_done       (load_done),
@@ -195,6 +202,7 @@ module display_top (
         .addr            (spram_addr),
         .fully_loaded_en (fully_loaded_en),
         .pixel_ff_en     (pixel_ff_en),
+        .face_ff_en      (face_ff_en),
         .init_done       (init_done)
     );
 
@@ -206,17 +214,21 @@ module display_top (
         .data_in         (init_data),
         .fully_loaded_en (fully_loaded_en),
         .pixel_ff_en     (pixel_ff_en),
+        .face_ff_en      (face_ff_en),
         .score_tens_row  (score_tens_row),
         .score_ones_row  (score_ones_row),
         .life_ones_row   (life_ones_row),
         .arrow_row_bits  (arrow_row_bits),
-		.ghost_row_bits  (ghost_row_bits)
+		.ghost_row_bits  (ghost_row_bits),
+        .face_top_bits   (face_top_bits),
+        .face_bot_bits   (face_bot_bits)
     );
 
     pixel_assembler #(
         .LABEL_COLOR (3'b111),
         .ARROW_COLOR (3'b010),
-        .WRONG_COLOR (3'b100)
+        .WRONG_COLOR (3'b100),
+        .FACE_COLOR  (3'b111)
     ) u_pixel_assembler (
         .row_addr       (row_addr),
         .col_addr       (col_addr),
@@ -226,6 +238,9 @@ module display_top (
         .arrow_row_bits (arrow_row_bits),
 		.ghost_row_bits  (ghost_row_bits),
         .wrong_flash    (wrong_flash),
+        .game_over      (game_over),
+        .face_top_bits  (face_top_bits),
+        .face_bot_bits  (face_bot_bits),
         .ghost_x        (ghost_x),
         .top_rgb        (top_rgb),
         .bot_rgb        (bot_rgb)

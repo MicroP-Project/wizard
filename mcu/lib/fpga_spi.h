@@ -68,7 +68,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 // Sprite load frame (sent once after reset by fpgaLoadSprites)
 //
-// One CS-low frame:  [0xA5] [word0 hi] [word0 lo] ... [word383 hi] [word383 lo] [0x00]
+// One CS-low frame:  [0xA5] [word0 hi] [word0 lo] ... [word767 hi] [word767 lo] [0x00]
 //   0xA5:  load command. Game packets always have bits 7-5 = 0, so the FPGA can
 //          tell the two apart (fpga/src/sprite_spi_loader.sv).
 //   words: SPRAM addresses 0..SPRITE_WORDS-1, see sprites.h for the address map.
