@@ -5,7 +5,8 @@
 module pixel_assembler #(
     parameter logic [2:0] LABEL_COLOR   = 3'b111, // White text
 	parameter logic [2:0] ARROW_COLOR = 3'b100,  // Red arrow
-	parameter logic [2:0] GHOST_COLOR   = 3'b111 // White 
+	parameter logic [2:0] GHOST_COLOR   = 3'b111, // White 
+	parameter logic [2:0] WRONG_COLOR   = 3'b100  // Red: arrow color while wrong_flash is on
 ) (
     input  logic [4:0]  row_addr,        // 0..31 from matrix_driver, keeps track of which row pair is selected
 	input  logic [5:0]  col_addr,        // 0..63 from matrix_driver, keeps track of which column is being shifted
@@ -14,6 +15,7 @@ module pixel_assembler #(
     input  logic [2:0]  life_ones_row,   // 3-bit row slice from SPRAM sprite register
     input  logic [15:0] arrow_row_bits,  // Up to 16-bit wide arrow slice from SPRAM
 	input  logic [15:0] ghost_row_bits,  // up to 16-bit wide ghost slice from SPRAM
+	input  logic        wrong_flash,     // from flash_timer: 1 for 0.1 s after a wrong spell -> red arrow
 	input  logic [4:0]  ghost_x,         // from ghost_animator: columns moved left from the start (0..21)
     output logic [2:0] top_rgb,        // {R1, G1, B1}
     output logic [2:0] bot_rgb         // {R2, G2, B2}
@@ -85,7 +87,7 @@ module pixel_assembler #(
         else if (row_addr >= 5'd14 && row_addr <= 5'd25) begin
             // 4a. Centered horizontally on cols 26..37 (12 pixels wide: 26 + 12 - 1 = 37)
             if (col_addr >= 6'd26 && col_addr <= 6'd37)
-                top_rgb = arrow_row_bits[6'd37 - col_addr] ? ARROW_COLOR : 3'b000;
+                top_rgb = arrow_row_bits[6'd37 - col_addr] ? (wrong_flash ? WRONG_COLOR : ARROW_COLOR) : 3'b000;
         end
 		
 		// 5. Is it a row in the GHOST rows? (matrix rows 32...49, row_addr 1-18 bot_rgb)

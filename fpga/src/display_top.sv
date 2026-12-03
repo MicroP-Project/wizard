@@ -100,6 +100,18 @@ module display_top (
     // wrong
     // TODO: NEED TO DO SOMETHING IF IT WAS WRONG SPELL CASTED
 
+    // wrong spell -> arrow turns red for 0.1 s (pixel_assembler uses WRONG_COLOR while wrong_flash = 1)
+    logic wrong_flash;
+    flash_timer #(
+        .CLK_HZ   (24_000_000),
+        .FLASH_MS (100)
+    ) u_wrong_flash (
+        .clk     (int_osc),
+        .nrst    (nrst_int),
+        .trigger (cs_rise && packet[1]),
+        .flash   (wrong_flash)
+    );
+
     // always_ff @(posedge int_osc)
     //     if (nrst_int)                  life_count <= 8'b0;
     //     else if (cs_rise && packet[1]) life_count <= life_count - 8'b1;
@@ -203,7 +215,8 @@ module display_top (
 
     pixel_assembler #(
         .LABEL_COLOR (3'b111),
-        .ARROW_COLOR (3'b010)
+        .ARROW_COLOR (3'b010),
+        .WRONG_COLOR (3'b100)
     ) u_pixel_assembler (
         .row_addr       (row_addr),
         .col_addr       (col_addr),
@@ -212,6 +225,7 @@ module display_top (
         .life_ones_row  (life_ones_row),
         .arrow_row_bits (arrow_row_bits),
 		.ghost_row_bits  (ghost_row_bits),
+        .wrong_flash    (wrong_flash),
         .ghost_x        (ghost_x),
         .top_rgb        (top_rgb),
         .bot_rgb        (bot_rgb)
