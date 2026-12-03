@@ -16,7 +16,8 @@
 //   addr = 0b1_0_s_rrrrr_h  -> 17x18 ghost frame s (0..1), row r (0..17), half h:
 //                                h = 0: bit 0 = leftmost pixel (pixel bit 16)
 //                                h = 1: bits [15:0] = the other 16 pixels (pixel bits 15..0)
-//                              FPGA rebuilds the row as {word_h0[0], word_h1}.
+//                              The FPGA reads only the h=1 word; ghost_animator.sv picks
+//                              frame s (spram_controller.sv). Pixel 16 needs a second read.
 //                              frame 0 = 0x100..0x13F, frame 1 = 0x140..0x17F
 // Addresses are 9 bits now (0..383). Addresses that are not a real sprite row are sent as 0.
 #define SPRITE_WORDS   384   // SPRAM addresses 0..383 are sent
@@ -27,7 +28,7 @@
 #define GHOST_COLS     17
 #define GHOST_FRAMES   2
 
-// Leftmost pixel is the highest bit (bit 2 for digits, bit 11 for arrows).
+// Leftmost pixel is the highest bit (bit 2 for digits, bit 11 for arrows, bit 16 for the ghost).
 extern const uint16_t digit_sprites[10][DIGIT_ROWS];
 extern const uint16_t arrow_sprites[4][ARROW_ROWS];   // index = FPGA_DIR_* (fpga_spi.h)
 // 17 pixels per row, right-aligned: leftmost pixel = bit 16, rightmost = bit 0.

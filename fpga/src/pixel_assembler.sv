@@ -14,11 +14,17 @@ module pixel_assembler #(
     input  logic [2:0]  life_ones_row,   // 3-bit row slice from SPRAM sprite register
     input  logic [15:0] arrow_row_bits,  // Up to 16-bit wide arrow slice from SPRAM
 	input  logic [15:0] ghost_row_bits,  // up to 16-bit wide ghost slice from SPRAM
+	input  logic [4:0]  ghost_x,         // from ghost_animator: columns moved left from the start (0..21)
     output logic [2:0] top_rgb,        // {R1, G1, B1}
     output logic [2:0] bot_rgb         // {R2, G2, B2}
 );
     logic [22:0] score_bitmap;
     logic [18:0] life_bitmap;
+
+    // Ghost's 16 columns: starts at cols 47..62 and slides left by ghost_x
+    logic [5:0]  ghost_right, ghost_left;
+    assign ghost_right = 6'd62 - {1'b0, ghost_x};
+    assign ghost_left  = ghost_right - 6'd15;
 	
 	// Hardcoded 1-bit row slices for "SCORE:" (rows 2..6), each letter is 3 pixels wide, 5 pixels tall. it should have a gap of 2 rows from the top and 2 columns from the left
     always_comb begin
@@ -84,9 +90,9 @@ module pixel_assembler #(
 		
 		// 5. Is it a row in the GHOST rows? (matrix rows 32...49, row_addr 1-18 bot_rgb)
 		if (row_addr >= 5'd1 && row_addr <= 5'd18) begin
-			// temp just spawn on screen
-			if (col_addr >= 6'd47 && col_addr <= 6'd62)
-				bot_rgb = ghost_row_bits[6'd62 - col_addr] ? GHOST_COLOR : 3'b000;
+			// moves left with ghost_x: cols 47..62 at the start, 26..41 after 5 s
+			if (col_addr >= ghost_left && col_addr <= ghost_right)
+				bot_rgb = ghost_row_bits[ghost_right - col_addr] ? GHOST_COLOR : 3'b000;
 				
 		end
 

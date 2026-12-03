@@ -118,6 +118,23 @@ module display_top (
     logic [8:0]  load_addr;
     logic [2:0]  score_tens_row, score_ones_row, life_ones_row;
     logic [15:0] arrow_row_bits, ghost_row_bits;
+    logic [4:0]  ghost_x;
+    logic        ghost_frame;
+
+    // Ghost walks 1/3 of the screen left in 5 s, swapping frames each step.
+    // Restarts with each new round, same as the MCU's 5 s round timer (TIMEOUT_MS):
+    // the first packet, a "right" or a "timeout" starts a new round; "wrong" does not.
+    ghost_animator #(
+        .CLK_HZ  (24_000_000),
+        .MOVE_MS (5000),
+        .STEPS   (21)
+    ) u_ghost_anim (
+        .clk         (int_osc),
+        .nrst        (nrst_int),
+        .restart     (cs_rise && !packet[1]),
+        .ghost_x     (ghost_x),
+        .ghost_frame (ghost_frame)
+    );
 
     // Sprite table comes from the MCU over SPI at boot (replaces sprite_init_rom).
     // Listens on the same pins as fpga_spi; game packets are ignored by this module.
@@ -158,6 +175,7 @@ module display_top (
         .score_ones      (score_ones),
         .life_ones       (life_count), // originally life_ones, should change when clean up code and stuff
         .arrow_dir       (packet[4:3]), // originally arrow_dir
+        .ghost_frame     (ghost_frame),
         .load_we         (load_we),
         .load_addr       (load_addr),
         .load_done       (load_done),
@@ -194,6 +212,7 @@ module display_top (
         .life_ones_row  (life_ones_row),
         .arrow_row_bits (arrow_row_bits),
 		.ghost_row_bits  (ghost_row_bits),
+        .ghost_x        (ghost_x),
         .top_rgb        (top_rgb),
         .bot_rgb        (bot_rgb)
     );

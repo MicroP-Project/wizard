@@ -7,14 +7,14 @@ module spram_datapath (
     input  logic        init_we,
     input  logic [13:0] addr,
     input  logic [15:0] data_in,
-    input  logic        fully_loaded_en, // Pulses when all 4 sprite slices for the row-pair are ready
+    input  logic        fully_loaded_en, // Pulses when all 5 sprite slices for the row-pair are ready
     input  logic [4:0]  pixel_ff_en,     // [0]=tens, [1]=ones, [2]=life, [3]=arrow, [4]=ghost
     // Outputs to pixel_assembler
     output logic [2:0]  score_tens_row,  // 3-bit row slice from SPRAM sprite register
     output logic [2:0]  score_ones_row,  // 3-bit row slice from SPRAM sprite register
     output logic [2:0]  life_ones_row,   // 3-bit row slice from SPRAM sprite register
     output logic [15:0] arrow_row_bits,   // Up to 16-bit wide arrow slice from SPRAM
-	output logic [15:0] ghost_row_bits    // Up to 16-bit wide arrow slice from SPRAM
+	output logic [15:0] ghost_row_bits    // ghost row, pixels 15..0 (the h=1 word; pixel 16 not read yet)
 );
     logic [15:0] rdata;
 
@@ -65,7 +65,7 @@ module spram_datapath (
         .d_in(rdata), .d_out(ghost_stage)
     );
 
-    // Stage 2: Commit all 4 slices together once the full row-pair is loaded
+    // Stage 2: Commit all 5 slices together once the full row-pair is loaded
     enable_flop #(.FLOP_SIZE(41)) u_row_commit_ff (
         .clk    (clk),
         .nreset (nrst),

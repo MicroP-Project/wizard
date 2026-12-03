@@ -11,6 +11,7 @@ module spram_controller (
     input  logic [3:0]  score_ones,
     input  logic [3:0]  life_ones,
     input  logic [1:0]  arrow_dir,
+    input  logic        ghost_frame,     // from ghost_animator: which ghost frame (0/1) to read
     input  logic        load_we,         // from sprite_spi_loader: write one sprite word
     input  logic [8:0]  load_addr,       // 9 bits: ghost lives at 0x100..0x17F
     input  logic        load_done,       // from sprite_spi_loader: all sprite words written
@@ -26,10 +27,10 @@ module spram_controller (
     logic [4:0] latched_row;
     logic       first_read_done;
 
-    // Clamped local row offsets inside the 3x5 digits and 12x12 arrow
+    // Clamped local row offsets inside the 3x5 digits, 12x12 arrow and 17x18 ghost
     logic [2:0] digit_row;
     logic [3:0] arrow_row;
-	logic [5:0] ghost_row; // 0 to 18
+	logic [5:0] ghost_row; // 0 to 17 (ghost row for row_addr 1..18)
 
     always_comb begin
         if (row_addr >= 5'd2 && row_addr <= 5'd6)
@@ -110,7 +111,7 @@ module spram_controller (
                 8'd6: pixel_ff_en[2]  = 1'b1;
                 8'd7: addr            = {7'b1, 1'b0, arrow_dir, arrow_row}; // 1_0_dd_rrrr: arrow
                 8'd8: pixel_ff_en[3]  = 1'b1;
-				8'd9: addr            = {5'd0, 1'b1, 1'b0, 1'b0, ghost_row[4:0], 1'b1};  // 1_0_s_rrrrr_h: ghost frame 0, h=1 (pixels 15..0)
+				8'd9: addr            = {5'd0, 1'b1, 1'b0, ghost_frame, ghost_row[4:0], 1'b1};  // 1_0_s_rrrrr_h: ghost frame s, h=1 (pixels 15..0)
                 8'd10: pixel_ff_en[4]  = 1'b1;
                 8'd11: fully_loaded_en = 1'b1;
                 default: ;

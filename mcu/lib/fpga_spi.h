@@ -53,7 +53,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 // spell directions sent to the FPGA (2 bits) -- same as arrow_dir in the
-// display's spram_controller / sprite_init_rom
+// display's spram_controller and arrow_sprites[] in sprites.c
 #define FPGA_DIR_RIGHT 0b00   // main.c spell 1 (+y); also the default
 #define FPGA_DIR_LEFT  0b01   // main.c spell 2 (-y)
 #define FPGA_DIR_UP    0b10   // main.c spell 3 (+z)

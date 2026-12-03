@@ -99,12 +99,12 @@ uint16_t spriteWord(uint16_t addr) {
         return 0x0000;
     }
     if ((addr & 0x80) == 0) {
-        // 0_dddd_rrr: digit
+        // 0_0_dddd_rrr: digit
         uint8_t digit = (addr >> 3) & 0xF;
         uint8_t row   = addr & 0x7;
         if (digit < 10 && row < DIGIT_ROWS) return digit_sprites[digit][row];
     } else if ((addr & 0x40) == 0) {
-        // 1_0_dd_rrrr: arrow
+        // 0_1_0_dd_rrrr: arrow
         uint8_t dir = (addr >> 4) & 0x3;
         uint8_t row = addr & 0xF;
         if (row < ARROW_ROWS) return arrow_sprites[dir][row];
