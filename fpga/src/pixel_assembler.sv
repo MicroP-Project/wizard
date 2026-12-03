@@ -4,7 +4,8 @@
 
 module pixel_assembler #(
     parameter logic [2:0] LABEL_COLOR   = 3'b111, // White text
-	parameter logic [2:0] ARROW_COLOR = 3'b100  // Red arrow
+	parameter logic [2:0] ARROW_COLOR = 3'b100,  // Red arrow
+	parameter logic [2:0] GHOST_COLOR   = 3'b111 // White 
 ) (
     input  logic [4:0]  row_addr,        // 0..31 from matrix_driver, keeps track of which row pair is selected
 	input  logic [5:0]  col_addr,        // 0..63 from matrix_driver, keeps track of which column is being shifted
@@ -12,6 +13,7 @@ module pixel_assembler #(
     input  logic [2:0]  score_ones_row,  // 3-bit row slice from SPRAM sprite register
     input  logic [2:0]  life_ones_row,   // 3-bit row slice from SPRAM sprite register
     input  logic [15:0] arrow_row_bits,  // Up to 16-bit wide arrow slice from SPRAM
+	input  logic [15:0] ghost_row_bits,  // up to 16-bit wide ghost slice from SPRAM
     output logic [2:0] top_rgb,        // {R1, G1, B1}
     output logic [2:0] bot_rgb         // {R2, G2, B2}
 );
@@ -45,7 +47,6 @@ module pixel_assembler #(
     end
 	
 	
-	// Assumptions: the inputs from SPRAM are the right row (selected row)
     always_comb begin
         // 1. Default pixel pair to be black (off)
         top_rgb = 3'b000;
@@ -74,12 +75,22 @@ module pixel_assembler #(
                 top_rgb = life_ones_row[6'd24 - col_addr] ? LABEL_COLOR : 3'b000;
         end
 
-        // 4. Is it a row that selects the Arrow rows (12x12)? (matrix rows 50..61 -> row_addr 18..29)
-        if (row_addr >= 5'd18 && row_addr <= 5'd29) begin
+		// 4. Is it a row that selects the Arrow rows (12x12)? (matrix rows 15..26)
+        else if (row_addr >= 5'd14 && row_addr <= 5'd25) begin
             // 4a. Centered horizontally on cols 26..37 (12 pixels wide: 26 + 12 - 1 = 37)
             if (col_addr >= 6'd26 && col_addr <= 6'd37)
-                bot_rgb = arrow_row_bits[6'd37 - col_addr] ? ARROW_COLOR : 3'b000;
+                top_rgb = arrow_row_bits[6'd37 - col_addr] ? ARROW_COLOR : 3'b000;
         end
+		
+		// 5. Is it a row in the GHOST rows? (matrix rows 32...49, row_addr 1-18 bot_rgb)
+		if (row_addr >= 5'd1 && row_addr <= 5'd18) begin
+			// temp just spawn on screen
+			if (col_addr >= 6'd47 && col_addr <= 6'd62)
+				bot_rgb = ghost_row_bits[6'd62 - col_addr] ? GHOST_COLOR : 3'b000;
+				
+		end
+
+		
     end
 endmodule
 

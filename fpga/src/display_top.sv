@@ -58,9 +58,9 @@ module display_top (
 	);
 	
 
-    // 4. Divide 48 MHz down to 3 MHz shift clock
+    // 4. Divide 24 MHz down to 3 MHz shift clock
     clk_div #(
-        .DIVISOR(16)
+        .DIVISOR(8)
     ) u_clk_div (
         .clk_in(int_osc),
         .nrst(nrst_int),
@@ -111,13 +111,13 @@ module display_top (
     
 
     logic        init_we, fully_loaded_en, init_done;
-    logic [3:0]  pixel_ff_en;
+    logic [4:0]  pixel_ff_en;
     logic [13:0] spram_addr;
     logic [15:0] init_data;
     logic        load_we, load_done;
     logic [7:0]  load_addr;
     logic [2:0]  score_tens_row, score_ones_row, life_ones_row;
-    logic [15:0] arrow_row_bits;
+    logic [15:0] arrow_row_bits, ghost_row_bits;
 
     // Sprite table comes from the MCU over SPI at boot (replaces sprite_init_rom).
     // Listens on the same pins as fpga_spi; game packets are ignored by this module.
@@ -179,7 +179,8 @@ module display_top (
         .score_tens_row  (score_tens_row),
         .score_ones_row  (score_ones_row),
         .life_ones_row   (life_ones_row),
-        .arrow_row_bits  (arrow_row_bits)
+        .arrow_row_bits  (arrow_row_bits),
+		.ghost_row_bits  (ghost_row_bits)
     );
 
     pixel_assembler #(
@@ -192,6 +193,7 @@ module display_top (
         .score_ones_row (score_ones_row),
         .life_ones_row  (life_ones_row),
         .arrow_row_bits (arrow_row_bits),
+		.ghost_row_bits  (ghost_row_bits),
         .top_rgb        (top_rgb),
         .bot_rgb        (bot_rgb)
     );

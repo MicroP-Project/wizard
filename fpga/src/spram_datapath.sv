@@ -8,12 +8,13 @@ module spram_datapath (
     input  logic [13:0] addr,
     input  logic [15:0] data_in,
     input  logic        fully_loaded_en, // Pulses when all 4 sprite slices for the row-pair are ready
-    input  logic [3:0]  pixel_ff_en,     // [0]=tens, [1]=ones, [2]=life, [3]=arrow
+    input  logic [4:0]  pixel_ff_en,     // [0]=tens, [1]=ones, [2]=life, [3]=arrow, [4]=ghost
     // Outputs to pixel_assembler
     output logic [2:0]  score_tens_row,  // 3-bit row slice from SPRAM sprite register
     output logic [2:0]  score_ones_row,  // 3-bit row slice from SPRAM sprite register
     output logic [2:0]  life_ones_row,   // 3-bit row slice from SPRAM sprite register
-    output logic [15:0] arrow_row_bits   // Up to 16-bit wide arrow slice from SPRAM
+    output logic [15:0] arrow_row_bits,   // Up to 16-bit wide arrow slice from SPRAM
+	output logic [15:0] ghost_row_bits    // Up to 16-bit wide arrow slice from SPRAM
 );
     logic [15:0] rdata;
 
@@ -22,6 +23,7 @@ module spram_datapath (
     logic [2:0]  ones_stage;
     logic [2:0]  life_stage;
     logic [15:0] arrow_stage;
+	logic [15:0] ghost_stage;
 
     // Lattice Radiant SP256K primitive (16K x 16-bit SPRAM)
     SP256K u_spram (
@@ -57,14 +59,19 @@ module spram_datapath (
         .clk(clk), .nreset(nrst), .enable(pixel_ff_en[3]),
         .d_in(rdata), .d_out(arrow_stage)
     );
+	
+	enable_flop #(.FLOP_SIZE(16)) u_ghost_stage_ff (
+        .clk(clk), .nreset(nrst), .enable(pixel_ff_en[4]),
+        .d_in(rdata), .d_out(ghost_stage)
+    );
 
     // Stage 2: Commit all 4 slices together once the full row-pair is loaded
-    enable_flop #(.FLOP_SIZE(25)) u_row_commit_ff (
+    enable_flop #(.FLOP_SIZE(41)) u_row_commit_ff (
         .clk    (clk),
         .nreset (nrst),
         .enable (fully_loaded_en),
-        .d_in   ({tens_stage, ones_stage, life_stage, arrow_stage}),
-        .d_out  ({score_tens_row, score_ones_row, life_ones_row, arrow_row_bits})
+        .d_in   ({tens_stage, ones_stage, life_stage, arrow_stage, ghost_stage}),
+        .d_out  ({score_tens_row, score_ones_row, life_ones_row, arrow_row_bits, ghost_row_bits})
     );
 
 endmodule
