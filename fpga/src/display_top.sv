@@ -115,7 +115,7 @@ module display_top (
     logic [13:0] spram_addr;
     logic [15:0] init_data;
     logic        load_we, load_done;
-    logic [7:0]  load_addr;
+    logic [8:0]  load_addr;
     logic [2:0]  score_tens_row, score_ones_row, life_ones_row;
     logic [15:0] arrow_row_bits, ghost_row_bits;
 

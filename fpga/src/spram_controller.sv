@@ -12,7 +12,7 @@ module spram_controller (
     input  logic [3:0]  life_ones,
     input  logic [1:0]  arrow_dir,
     input  logic        load_we,         // from sprite_spi_loader: write one sprite word
-    input  logic [7:0]  load_addr,
+    input  logic [8:0]  load_addr,       // 9 bits: ghost lives at 0x100..0x17F
     input  logic        load_done,       // from sprite_spi_loader: all sprite words written
     output logic        init_we,
     output logic [13:0] addr,
@@ -46,7 +46,7 @@ module spram_controller (
 		
 		// bottom half
 		if (row_addr >= 5'd1 && row_addr <= 5'd18) // (matrix rows 32...49, row_addr 1-18 bot_rgb)
-            ghost_row = row_addr[3:0] - 4'd1; 
+            ghost_row = row_addr - 5'd1;   // full 5 bits: row_addr[3:0] wrapped for row_addr 16..18
         else
             ghost_row = 4'd0;
 			
@@ -96,7 +96,7 @@ module spram_controller (
     always_comb begin
         init_we         = (state == S1_INIT) && load_we;
         init_done       = (state == S2_READ) && first_read_done;
-        addr            = (state == S1_INIT) ? {6'd0, load_addr} : {6'd0, cnt};
+        addr            = (state == S1_INIT) ? {5'd0, load_addr} : {6'd0, cnt};
         pixel_ff_en     = 4'b0000;
         fully_loaded_en = 1'b0;
 
@@ -110,7 +110,7 @@ module spram_controller (
                 8'd6: pixel_ff_en[2]  = 1'b1;
                 8'd7: addr            = {7'b1, 1'b0, arrow_dir, arrow_row}; // 1_0_dd_rrrr: arrow
                 8'd8: pixel_ff_en[3]  = 1'b1;
-				8'd9: addr            = {6'd0, 1'b1, 1'b0, 1'b0, ghost_row[4:0]};  // 1_1_s_rrrrr: ghost, 1 word per row (0x100..0x13F)
+				8'd9: addr            = {5'd0, 1'b1, 1'b0, 1'b0, ghost_row[4:0], 1'b1};  // 1_0_s_rrrrr_h: ghost frame 0, h=1 (pixels 15..0)
                 8'd10: pixel_ff_en[4]  = 1'b1;
                 8'd11: fully_loaded_en = 1'b1;
                 default: ;

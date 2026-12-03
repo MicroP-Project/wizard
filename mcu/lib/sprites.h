@@ -13,10 +13,11 @@
 // SPRAM address map (must match spram_controller.sv on the FPGA):
 //   addr = 0b0_0_dddd_rrr   -> 3x5 digit d (0..9), row r (0..4), pixels in bits [2:0]
 //   addr = 0b0_1_0_dd_rrrr  -> 12x12 arrow dir d (0..3), row r (0..11), pixels in bits [11:0]
-//   addr = 0b1_s_rrrrr_h    -> 17x18 ghost frame s (0..1), row r (0..17), half h:
+//   addr = 0b1_0_s_rrrrr_h  -> 17x18 ghost frame s (0..1), row r (0..17), half h:
 //                                h = 0: bit 0 = leftmost pixel (pixel bit 16)
 //                                h = 1: bits [15:0] = the other 16 pixels (pixel bits 15..0)
 //                              FPGA rebuilds the row as {word_h0[0], word_h1}.
+//                              frame 0 = 0x100..0x13F, frame 1 = 0x140..0x17F
 // Addresses are 9 bits now (0..383). Addresses that are not a real sprite row are sent as 0.
 #define SPRITE_WORDS   384   // SPRAM addresses 0..383 are sent
 

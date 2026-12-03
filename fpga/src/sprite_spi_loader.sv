@@ -10,9 +10,11 @@
 //   any extra bytes    : ignored (the MCU sends one 0x00 pad byte so that fpga_spi's
 //                        `packet` ends up as 0x00 = no score/life flags)
 //
-// Same address map as the old ROM:
-//   addr = 8'b0_dddd_rrr   -> 3x5 digits 0..9 (bits [2:0])
-//   addr = 8'b1_0_dd_rrrr  -> 12x12 arrows 0..3 (bits [11:0])
+// Address map (same as mcu/lib/sprites.h):
+//   addr = 9'b0_0_dddd_rrr   -> 3x5 digits 0..9 (bits [2:0])
+//   addr = 9'b0_1_0_dd_rrrr  -> 12x12 arrows 0..3 (bits [11:0])
+//   addr = 9'b1_0_s_rrrrr_h  -> 17x18 ghost frame s, row r; h=0: bit 0 = pixel 16,
+//                               h=1: bits [15:0] = pixels 15..0
 //
 // sck / sdi / cs are oversampled in the clk domain (clk must be several times faster than
 // sck: 24 or 48 MHz vs 2.5 MHz is fine), so the SPRAM write port stays on one clock.
@@ -20,7 +22,7 @@
 
 module sprite_spi_loader #(
     parameter logic [7:0] SPRITE_LOAD_CMD = 8'hA5,
-    parameter int         WORDS           = 192     // SPRAM addresses 0..191
+    parameter int         WORDS           = 384     // SPRAM addresses 0..383 (= SPRITE_WORDS in sprites.h)
 ) (
     input  logic        clk,        // system clock (int_osc)
     input  logic        nrst,       // active-low synchronized reset
@@ -28,7 +30,7 @@ module sprite_spi_loader #(
     input  logic        sdi,
     input  logic        cs,
     output logic        load_we,    // 1-cycle pulse: write load_data to load_addr
-    output logic [7:0]  load_addr,
+    output logic [8:0]  load_addr,  // 9 bits: ghost lives at 0x100..0x17F
     output logic [15:0] load_data,
     output logic        load_done   // sticky: all WORDS words have been received
 );
@@ -91,7 +93,7 @@ module sprite_spi_loader #(
             hi_byte    <= 8'd0;
             word_cnt   <= 9'd0;
             load_we    <= 1'b0;
-            load_addr  <= 8'd0;
+            load_addr  <= 9'd0;
             load_data  <= 16'd0;
             load_done  <= 1'b0;
         end else begin
@@ -114,7 +116,7 @@ module sprite_spi_loader #(
                     end else begin
                         have_hi   <= 1'b0;
                         load_we   <= 1'b1;
-                        load_addr <= word_cnt[7:0];
+                        load_addr <= word_cnt;
                         load_data <= {hi_byte, rx_byte};
                         word_cnt  <= word_cnt + 9'd1;
                         if (word_cnt == WORDS - 1)

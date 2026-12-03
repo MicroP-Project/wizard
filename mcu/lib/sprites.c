@@ -87,7 +87,7 @@ const uint32_t ghost_sprites[GHOST_FRAMES][GHOST_ROWS] = {
 
 uint16_t spriteWord(uint16_t addr) {
     if (addr & 0x100) {
-        // 1_s_rrrrr_h: ghost, two words per row
+        // 1_0_s_rrrrr_h: ghost, two words per row
         uint8_t frame = (addr >> 6) & 0x1;
         uint8_t row   = (addr >> 1) & 0x1F;
         uint8_t half  = addr & 0x1;
