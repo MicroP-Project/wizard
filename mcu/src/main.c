@@ -144,7 +144,7 @@ int main(void) {
             else if (z_only > THRESH_Z_UP){
                 dir = 3;
             }
-            else if ((z_only < THRESH_Z_DOWN)){
+            else if ((z_only < THRESH_Z_DOWN) & ((z_only * z_only) > 500000)){
                 dir = 4;
             }
 
