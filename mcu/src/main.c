@@ -141,7 +141,7 @@ int main(void) {
                 printf("user_input: %d \n", user_input);
                 break;
             }
-            else if (z_only < -THRESH_Z_DOWN){
+            else if ((z_only < THRESH_Z_DOWN)& ((x_only * x_only + y_only * y_only + z_only * z_only) > 2000000)){
                 user_input = 4;
                 valid_input = 1;
                 printf("user_input: %d \n", user_input);
