@@ -7,7 +7,8 @@ module pixel_assembler #(
 	parameter logic [2:0] ARROW_COLOR = 3'b100,  // Red arrow
 	parameter logic [2:0] GHOST_COLOR   = 3'b111, // White 
 	parameter logic [2:0] WRONG_COLOR   = 3'b100, // Red: arrow color while wrong_flash is on
-	parameter logic [2:0] FACE_COLOR    = 3'b111  // White: game-over face
+	parameter logic [2:0] FACE_COLOR    = 3'b111,  // White: game-over face
+	parameter logic [2:0] CAT_COLOR     = 3'b111  // cat is white
 ) (
     input  logic [4:0]  row_addr,        // 0..31 from matrix_driver, keeps track of which row pair is selected
 	input  logic [5:0]  col_addr,        // 0..63 from matrix_driver, keeps track of which column is being shifted
@@ -16,6 +17,7 @@ module pixel_assembler #(
     input  logic [2:0]  life_ones_row,   // 3-bit row slice from SPRAM sprite register
     input  logic [15:0] arrow_row_bits,  // Up to 16-bit wide arrow slice from SPRAM
 	input  logic [15:0] ghost_row_bits,  // up to 16-bit wide ghost slice from SPRAM
+	input  logic [19:0] cat_row_bits,    // 20 bit wide cat sprite slice from SPRAM
 	input  logic        wrong_flash,     // from flash_timer: 1 for 0.1 s after a wrong spell -> red arrow
 	input  logic        game_over,       // 1 = lives hit 0: show only the face
 	input  logic [63:0] face_top_bits,   // face row for the top half (bit 63 = column 0)
@@ -98,8 +100,13 @@ module pixel_assembler #(
 		if (row_addr >= 5'd1 && row_addr <= 5'd18) begin
 			// moves left with ghost_x: cols 47..62 at the start, 26..41 after 5 s
 			if (col_addr >= ghost_left && col_addr <= ghost_right)
-				bot_rgb = ghost_row_bits[ghost_right - col_addr] ? GHOST_COLOR : 3'b000;
-				
+				bot_rgb = ghost_row_bits[ghost_right - col_addr] ? GHOST_COLOR : 3'b000;	
+		end
+		
+		// 6. Is it in a row in the CAT rows? (matrix rows 32...51, row_addr 1-20 bot_rgb)
+		if (row_addr >= 5'd1 && row_addr <= 5'd20) begin
+			if (col_addr >= 6'd2 && col_addr <= 6'd21)
+				bot_rgb = cat_row_bits[6'd21 - col_addr] ? CAT_COLOR : 3'b000;	
 		end
 
 		

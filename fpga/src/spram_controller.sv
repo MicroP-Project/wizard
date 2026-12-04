@@ -14,6 +14,7 @@ module spram_controller (
     input  logic [3:0]  life_ones,
     input  logic [1:0]  arrow_dir,
     input  logic        ghost_frame,     // from ghost_animator: which ghost frame (0/1) to read
+	input  logic        cat_frame,       // from MCU packet signaling button press (accelerometer polling in progress)
     input  logic        game_over,       // 1 = lives hit 0: fetch the face instead of the game sprites
     input  logic        load_we,         // from sprite_spi_loader: write one sprite word
     input  logic [9:0]  load_addr,       // 10 bits: ghost at 0x100..0x17F, face at 0x200..0x2FF
@@ -21,7 +22,7 @@ module spram_controller (
     output logic        init_we,
     output logic [13:0] addr,
     output logic        fully_loaded_en,
-    output logic [4:0]  pixel_ff_en,
+    output logic [6:0]  pixel_ff_en,
     output logic [7:0]  face_ff_en,      // [0..3] = top row q0..q3, [4..7] = bottom row q0..q3
     output logic        init_done
 );
@@ -35,6 +36,7 @@ module spram_controller (
     logic [2:0] digit_row;
     logic [3:0] arrow_row;
 	logic [5:0] ghost_row; // 0 to 17 (ghost row for row_addr 1..18)
+	logic [5:0] cat_row; // 0 to 19 (cat row for row_addr 1...20)
 
     always_comb begin
         if (row_addr >= 5'd2 && row_addr <= 5'd6)
@@ -54,7 +56,12 @@ module spram_controller (
             ghost_row = row_addr - 5'd1;   // full 5 bits: row_addr[3:0] wrapped for row_addr 16..18
         else
             ghost_row = 4'd0;
-			
+		
+		// calculate cat_row, row# relative to the sprite (matrix rows 32...51, row_addr 1-20 bot_rgb) --> sprite row 0-19
+		if (row_addr >=5'd1 && row_addr <= 5'd20)
+			cat_row = row_addr - 5'd1;
+		else
+			cat_row = 5'd0;
     end
 
     // State & counter
@@ -78,7 +85,7 @@ module spram_controller (
                     latched_row     <= row_addr;
                     first_read_done <= 1'b1;
                     cnt             <= 8'd1;
-                end else if (cnt != 8'd0 && cnt < (game_over ? 8'd17 : 8'd11)) begin
+                end else if (cnt != 8'd0 && cnt < (game_over ? 8'd17 : 8'd15)) begin
                     cnt <= cnt + 8'd1;
                 end else begin
                     cnt <= 8'd0;
@@ -141,7 +148,11 @@ module spram_controller (
                 8'd8: pixel_ff_en[3]  = 1'b1;
 				8'd9: addr            = {5'd0, 1'b1, 1'b0, ghost_frame, ghost_row[4:0], 1'b1};  // 1_0_s_rrrrr_h: ghost frame s, h=1 (pixels 15..0)
                 8'd10: pixel_ff_en[4]  = 1'b1;
-                8'd11: fully_loaded_en = 1'b1;
+				8'd11: addr            = {5'd0, 1'b1, 1'b1, cat_frame, cat_row[4:0], 1'b0};  // 0_1_1_f_rrrrr_h: wizard frame f, two words per row // (frame 0 = 0x180..0x1A7, frame 1 = 0x1C0..0x1E7)
+                8'd12: pixel_ff_en[5]  = 1'b1;
+				8'd13: addr            = {5'd0, 1'b1, 1'b1, cat_frame, cat_row[4:0], 1'b1};  // same as above, except h=1 instead of 0 to select the other piece
+                8'd14: pixel_ff_en[6]  = 1'b1;
+                8'd15: fully_loaded_en = 1'b1;
                 default: ;
             endcase
         end

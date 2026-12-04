@@ -97,9 +97,6 @@ module display_top (
 			end
 		end
 
-    // wrong
-    // TODO: NEED TO DO SOMETHING IF IT WAS WRONG SPELL CASTED
-
     // wrong spell -> arrow turns red for 0.1 s (pixel_assembler uses WRONG_COLOR while wrong_flash = 1)
     logic wrong_flash;
     flash_timer #(
@@ -127,7 +124,7 @@ module display_top (
     
 
     logic        init_we, fully_loaded_en, init_done;
-    logic [4:0]  pixel_ff_en;
+    logic [6:0]  pixel_ff_en;
     logic [13:0] spram_addr;
     logic [15:0] init_data;
     logic        load_we, load_done;
@@ -136,8 +133,9 @@ module display_top (
     logic [63:0] face_top_bits, face_bot_bits;
     logic [2:0]  score_tens_row, score_ones_row, life_ones_row;
     logic [15:0] arrow_row_bits, ghost_row_bits;
+	logic [19:0] cat_row_bits;
     logic [4:0]  ghost_x;
-    logic        ghost_frame;
+    logic        ghost_frame, cat_frame;
 
     // Ghost walks 1/3 of the screen left in 5 s, swapping frames each step.
     // Restarts with each new round, same as the MCU's 5 s round timer (TIMEOUT_MS):
@@ -149,7 +147,7 @@ module display_top (
     ) u_ghost_anim (
         .clk         (int_osc),
         .nrst        (nrst_int),
-        .restart     (cs_rise && !packet[1]),
+        .restart     (cs_rise && !packet[1] && !packet[5]),
         .ghost_x     (ghost_x),
         .ghost_frame (ghost_frame)
     );
@@ -194,6 +192,7 @@ module display_top (
         .life_ones       (life_count), // originally life_ones, should change when clean up code and stuff
         .arrow_dir       (packet[4:3]), // originally arrow_dir
         .ghost_frame     (ghost_frame),
+		.cat_frame       (packet[5]),  // FROM MCU SPI PACKET 
         .game_over       (game_over),
         .load_we         (load_we),
         .load_addr       (load_addr),
@@ -220,6 +219,7 @@ module display_top (
         .life_ones_row   (life_ones_row),
         .arrow_row_bits  (arrow_row_bits),
 		.ghost_row_bits  (ghost_row_bits),
+		.cat_row_bits    (cat_row_bits),
         .face_top_bits   (face_top_bits),
         .face_bot_bits   (face_bot_bits)
     );
@@ -237,6 +237,7 @@ module display_top (
         .life_ones_row  (life_ones_row),
         .arrow_row_bits (arrow_row_bits),
 		.ghost_row_bits  (ghost_row_bits),
+		.cat_row_bits   (cat_row_bits),
         .wrong_flash    (wrong_flash),
         .game_over      (game_over),
         .face_top_bits  (face_top_bits),
