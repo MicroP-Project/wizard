@@ -17,12 +17,12 @@
 
 #define BUTTON_PIN PA9
 #define THRESH_X_Y 0x300
-#define THRESH_Z_UP 0x600
+#define THRESH_Z_UP 0x500
 #define THRESH_Z_DOWN 0x0
 
 // Input debounce: a direction only counts once it is seen on MORE than this many
 // consecutive fresh accelerometer samples (100 Hz -> 6 samples = 60 ms).
-#define ACCEL_DEBOUNCE_READS 5
+#define ACCEL_DEBOUNCE_READS 3
 
 // Round timeout (TIM2 ticks at 10 kHz, set by initTIM's prescaler)
 #define TIMEOUT_MS    5000                    // time per round in ms -- change this to adjust
