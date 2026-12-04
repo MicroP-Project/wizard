@@ -1,6 +1,6 @@
 // ACCEL_SPI.h
 // Driver for the ST LIS3DH 3-axis accelerometer over 4-wire SPI.
-// Built on top of STM32L432KC_SPI (SPI1: SCK=PB3, MISO=PB4, MOSI=PB5, CS=PB0).
+// Built on top of STM32L432KC_SPI (SPI1: SCK=PA5, MISO=PA6, MOSI=PA7, CS=PA10).
 // Datasheet: https://pages.hmc.edu/harris/class/e85/LIS3DH.pdf (Doc ID 17530)
 
 #ifndef ACCEL_SPI_H
@@ -16,7 +16,7 @@
 ///////////////////////////////////////////////////////////////////////////////
 
 // Chip select: active low, must idle HIGH. Software-controlled GPIO.
-#define ACCEL_CS_PIN   OUTPUT_PIN   // PB0
+#define ACCEL_CS_PIN   OUTPUT_PIN   // PA10
 
 // LIS3DH: SPC idles high when CS is high, data driven on the falling edge and
 // sampled on the rising edge -> SPI mode 3 (CPOL = 1, CPHA = 1). MSB first, 8-bit.
@@ -135,7 +135,7 @@ void    accelWriteReg(uint8_t reg, uint8_t val);
 /* Read `len` consecutive registers starting at `reg` (uses MS auto-increment). */
 void    accelReadMulti(uint8_t reg, uint8_t *buf, uint8_t len);
 
-/* Enables GPIOB, configures SPI1 for the LIS3DH, then configures the sensor:
+/* Enables GPIOA, configures SPI1 for the LIS3DH, then configures the sensor:
  * 100 Hz, X/Y/Z on, high-resolution (12-bit), +/-2 g, block data update.
  *    -- return: 1 if WHO_AM_I == 0x33 (sensor found), 0 otherwise.
  * Call configureClock() first. Give the sensor ~5 ms after power-up before calling. */

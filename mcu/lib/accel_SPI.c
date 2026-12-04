@@ -52,8 +52,8 @@ void accelReadMulti(uint8_t reg, uint8_t *buf, uint8_t len) {
 ///////////////////////////////////////////////////////////////////////////////
 
 int initAccel(void) {
-    // initSPI() uses pinMode() on port B but does not turn on its clock.
-    gpioEnable(GPIO_PORT_B);
+    // initSPI() uses pinMode() on port A (PA5-7, PA10) but does not turn on its clock.
+    gpioEnable(GPIO_PORT_A);
 
     initSPI(ACCEL_SPI_BR, ACCEL_SPI_CPOL, ACCEL_SPI_CPHA);
 

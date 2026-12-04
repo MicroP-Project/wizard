@@ -19,7 +19,6 @@ module display_top (
     logic        int_osc;
     logic        nrst_sync;
     logic        nrst_int;
-    logic        clk_shift;
  
     logic [4:0]  row_addr;
     logic [5:0]  col_addr;
@@ -57,15 +56,6 @@ module display_top (
 		.nrst_out(nrst_int)
 	);
 	
-
-    // 4. Divide 24 MHz down to 3 MHz shift clock
-    clk_div #(
-        .DIVISOR(8)
-    ) u_clk_div (
-        .clk_in(int_osc),
-        .nrst(nrst_int),
-        .clk_out(clk_shift)
-    );
 
     // SPI receiver: packet updates on the rising edge of cs
     // packet = {2'b00, next_spell[1:0], timeout, wrong, right}
@@ -166,13 +156,6 @@ module display_top (
         .load_done (load_done)
     );
 
-    // Synchronize row_addr from clk_shift domain into 48 MHz int_osc domain
-    logic [4:0] row_addr_sync;
-    sync #(.WIDTH(5)) u_row_sync (
-        .clk (int_osc),
-        .d   (row_addr),
-        .q   (row_addr_sync)
-    );
 
     // Temporary test values until game logic module is connected
     logic [3:0] score_tens;
@@ -186,7 +169,7 @@ module display_top (
     spram_controller u_spram_ctrl (
         .clk             (int_osc),
         .nrst            (nrst_int),
-        .row_addr        (row_addr_sync),
+        .row_addr        (row_addr),  // same clock domain as matrix_driver, no sync needed
         .score_tens      (score_tens),
         .score_ones      (score_ones),
         .life_ones       (life_count), // originally life_ones, should change when clean up code and stuff
@@ -247,9 +230,11 @@ module display_top (
         .bot_rgb        (bot_rgb)
     );
 
-    // 6. 64x64 HUB75 LED matrix driver
-    matrix_driver u_matrix_driver (
-        .clk_shift(clk_shift),
+    // 6. 64x64 HUB75 LED matrix driver (3 MHz panel CLK made with enables, 24 MHz / 8)
+    matrix_driver #(
+        .SHIFT_DIV(8)
+    ) u_matrix_driver (
+        .clk(int_osc),
         .nrst(nrst_int),
         .display_en(init_done),
         .top_rgb(top_rgb),
