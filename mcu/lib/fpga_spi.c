@@ -76,6 +76,6 @@ void fpgaSendRound(uint8_t next_spell, uint8_t result) {
     }
 
     uint8_t spell_bits = (dir & 0b11) << 3;            // bits 4-3 (bit 5 = 0)
-    uint8_t flag_bits  = (result     & 0b111);        // bits 2-0
+    uint8_t flag_bits  = (result     & 0b100111);        // bits 5, 2-0
     fpgaSendPacket(spell_bits | flag_bits);
 }

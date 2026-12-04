@@ -87,7 +87,10 @@ int main(void) {
                 }
             }
         }
-
+        // send signal to say a button press happend
+        if (debounce_en){
+          fpgaSendRound(required_spell, FPGA_FLAG_BUTTON);  
+        }
         while (debounce_en){
             accel_t accel_mg;
             accelReadMg(&accel_mg);

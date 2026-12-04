@@ -35,8 +35,8 @@
 ///////////////////////////////////////////////////////////////////////////////
 // Packet format (1 byte, sent MSB first -> lands in packet[7:0] on the FPGA)
 //
-//   bit:   7  6  5  |   4  3     |    2     |   1   |   0
-//         unused(0) | next spell | time out | wrong | right
+//   bit:   7   6    |       5        |   4  3     |    2     |   1   |   0
+//         unused(0) | button pressed | next spell | time out | wrong | right
 //
 //   next spell: the direction the player must cast next (shown by the FPGA),
 //               2 bits using the display's arrow_dir encoding (see FPGA_DIR_*)
@@ -60,10 +60,11 @@
 #define FPGA_DIR_DOWN  0b11   // main.c spell 4 (-z)
 
 // result flags (one bit each)
-#define FPGA_FLAG_NONE    0b000   // no result yet (first round)
-#define FPGA_FLAG_RIGHT   0b001   // bit 0
-#define FPGA_FLAG_WRONG   0b010   // bit 1
-#define FPGA_FLAG_TIMEOUT 0b100   // bit 2
+#define FPGA_FLAG_NONE    0b000000 // no result yet (first round)
+#define FPGA_FLAG_RIGHT   0b000001 // bit 0
+#define FPGA_FLAG_WRONG   0b000010 // bit 1
+#define FPGA_FLAG_TIMEOUT 0b000100 // bit 2
+#define FPGA_FLAG_BUTTON  0b100000 // bit 5
 
 ///////////////////////////////////////////////////////////////////////////////
 // Sprite load frame (sent once after reset by fpgaLoadSprites)
@@ -77,7 +78,7 @@
 // The FPGA only accepts the load once per FPGA reset; it shows nothing until then.
 ///////////////////////////////////////////////////////////////////////////////
 
-#define FPGA_SPRITE_LOAD_CMD 0xA5
+#define FPGA_SPRITE_LOAD_CMD 0xA5 // 0b10100101
 
 // Time to wait after MCU reset before sending sprites, so the FPGA has finished
 // configuring from flash and leaving reset (otherwise the frame is lost).
