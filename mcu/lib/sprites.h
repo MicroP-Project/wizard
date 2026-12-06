@@ -27,8 +27,9 @@
 //                                   q = 0: columns 0..15 (leftmost), q = 3: columns 48..63
 //                                   in each word the leftmost pixel of that quarter is bit 15
 //                                 0x200..0x2FF. FPGA rebuilds the row as {q0, q1, q2, q3}.
+//   addr = 0b1_1_rrrrrr_qq    -> 64x64 win screen, same layout as the face, 0x300..0x3FF
 // Addresses that are not a real sprite row are sent as 0.
-#define SPRITE_WORDS   768   // SPRAM addresses 0..767 are sent
+#define SPRITE_WORDS   1024  // SPRAM addresses 0..1023 are sent
 
 #define DIGIT_ROWS     5
 #define ARROW_ROWS     12
@@ -40,6 +41,8 @@
 #define WIZARD_FRAMES  2     // 0 = idle, 1 = casting
 #define FACE_ROWS      64
 #define FACE_WORDS_PER_ROW 4
+#define WIN_ROWS       64
+#define WIN_WORDS_PER_ROW  4
 
 // Leftmost pixel is the highest bit (bit 2 for digits, bit 11 for arrows, bit 16 for the ghost,
 // bit 19 for the wizard).
@@ -51,6 +54,8 @@ extern const uint32_t ghost_sprites[GHOST_FRAMES][GHOST_ROWS];
 extern const uint32_t wizard_sprites[WIZARD_FRAMES][WIZARD_ROWS];
 // 64 pixels per row: leftmost pixel = bit 63, rightmost = bit 0. 1 = lit.
 extern const uint64_t face_sprite[FACE_ROWS];
+// 64x64 win screen, same format as face_sprite. 1 = lit.
+extern const uint64_t win_sprite[WIN_ROWS];
 
 /* Returns the 16-bit SPRAM word for one address of the map above. */
 uint16_t spriteWord(uint16_t addr);
