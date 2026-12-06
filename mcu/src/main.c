@@ -32,6 +32,7 @@ int main(void) {
     /*Enables GPIOB, initializes SPI1 in Mode 3 at 2.5 MHz, verifies the sensor responds with 0x33 on WHO_AM_I, and configures the LIS3DH for 100 Hz output, X/Y/Z enabled, 12-bit high-resolution mode, $\pm 2g$ range, and Block Data Update (returns 1 on success, 0 on failure). */
     
     initFPGA();
+    fpgaLoadSprites();   // send the sprite art to the FPGA's SPRAM (FPGA waits for this)
     initTRNG();
 
     RCC->APB1ENR1 |= (1 << 0); // TIM2EN
@@ -86,8 +87,21 @@ int main(void) {
                 }
             }
         }
-
+        // send signal to say a button press happend
+        if (debounce_en){
+          fpgaSendRound(required_spell, FPGA_FLAG_BUTTON);  
+        }
+        int last_dir   = 0; // direction seen on the previous sample (0 = none)
+        int same_count = 0; // how many samples in a row have shown last_dir
         while (debounce_en){
+            if(time_up){
+                break;
+            }
+            // only look at fresh samples (100 Hz); otherwise the same sample
+            // would be counted several times and the debounce would do nothing
+            if (!accelDataReady()){
+                continue;
+            }
             accel_t accel_mg;
             accelReadMg(&accel_mg);
             int16_t x_only = accel_mg.x;
@@ -119,36 +133,37 @@ int main(void) {
             //    break;
             //}
             //else 
+            // which direction (if any) does THIS sample satisfy?
+            int dir = 0;
             if ((y_only > THRESH_X_Y) & ((x_only * x_only + y_only * y_only + z_only * z_only) > 2000000)){
-                user_input = 1;
-                valid_input = 1;
-                printf("user_input: %d \n", user_input);
-                break;
+                dir = 1;
             }
             else if ((y_only < -THRESH_X_Y) & ((x_only * x_only + y_only * y_only + z_only * z_only) > 2000000)){
-                user_input = 2;
-                valid_input = 1;
-                printf("user_input: %d \n", user_input);
-                break;
+                dir = 2;
             }
             else if (z_only > THRESH_Z_UP){
-                user_input = 3;
-                valid_input = 1;
-                printf("user_input: %d \n", user_input);
-                break;
+                dir = 3;
             }
-            else if (z_only < -THRESH_Z_DOWN){
-                user_input = 4;
-                valid_input = 1;
-                printf("user_input: %d \n", user_input);
-                break;
-            }else{
-                user_input = 0;
-            }
-            if(time_up){
-                break;
+            else if ((z_only < THRESH_Z_DOWN) & ((z_only * z_only) > 500000)){
+                dir = 4;
             }
 
+            // debounce: count consecutive samples showing the same direction;
+            // a different direction or no direction restarts the count
+            if (dir != 0 && dir == last_dir){
+                same_count++;
+            } else {
+                same_count = (dir != 0) ? 1 : 0;
+            }
+            last_dir = dir;
+
+            if (same_count > ACCEL_DEBOUNCE_READS){
+                user_input = dir;
+                valid_input = 1;
+                printf("user_input: %d \n", user_input);
+                break;
+            }
+            user_input = 0;
         }
         
         if(valid_input){

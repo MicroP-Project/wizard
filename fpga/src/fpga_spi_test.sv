@@ -38,6 +38,7 @@ module fpga_spi_test(input  logic sck, // P21
     ////////////////// the code that lights LED for testing //////////////////////
 
     // start (or restart) a 1 s countdown whenever a packet with right flag arrives
+    // correct
     always_ff @(posedge clk)
         if (cs_rise && packet[0]) counter0 <= ONE_SECOND - 1;
         else if (counter0 != 0)                counter0 <= counter0 - 1;
