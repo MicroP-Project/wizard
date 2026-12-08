@@ -54,6 +54,7 @@ int main(void) {
     volatile int debounce_en = 0;
     volatile int required_spell = nextSpellGenerator(); // generating next move 1-4
 
+    int valid_input_first_half = 0;
     int valid_input = 0;
     int user_input;
 
@@ -70,7 +71,6 @@ int main(void) {
             }
     TIM2->CNT = 0;
     time_up = 0;
-    
     while (1){
 
 
@@ -92,7 +92,9 @@ int main(void) {
           fpgaSendRound(required_spell, FPGA_FLAG_BUTTON);  
         }
         int last_dir   = 0; // direction seen on the previous sample (0 = none)
+        int last_dir_opp = 0;
         int same_count = 0; // how many samples in a row have shown last_dir
+        int same_count_opp = 0;
         while (debounce_en){
             if(time_up){
                 break;
@@ -113,7 +115,7 @@ int main(void) {
 
             //printf("x: %d \n", x_only);
             //printf("y: %d \n", y_only);
-            //printf("z: %d \n", z_only);
+            printf("z: %d \n", z_only);
 
             // 5 -> +x
             // 6 -> -x
@@ -147,9 +149,30 @@ int main(void) {
             else if ((z_only < THRESH_Z_DOWN) & ((z_only * z_only) > 500000)){
                 dir = 4;
             }
-
+            int dir_opp = 0;
+            if (valid_input_first_half){
+              if ((y_only < -THRESH_X_Y_OPP)){
+                  dir_opp = 1;
+              }
+              else if ((y_only > THRESH_X_Y_OPP)){
+                  dir_opp = 2;
+              }
+              else if (z_only < -THRESH_Z_UP_OPP){
+                  dir_opp = 3;
+              }
+              else if ((z_only > THRESH_Z_DOWN_OPP)){
+                  dir_opp = 4;
+              }
+            }
             // debounce: count consecutive samples showing the same direction;
             // a different direction or no direction restarts the count
+            if (dir_opp != 0 && dir_opp == last_dir_opp){
+                same_count_opp++;
+            } else {
+                same_count_opp = (dir_opp != 0) ? 1 : 0;
+            }
+            last_dir_opp = dir_opp;
+            
             if (dir != 0 && dir == last_dir){
                 same_count++;
             } else {
@@ -158,6 +181,12 @@ int main(void) {
             last_dir = dir;
 
             if (same_count > ACCEL_DEBOUNCE_READS){
+                // user_input = dir;
+                valid_input_first_half = 1;
+                // printf("user_input: %d \n", user_input);
+                // break;
+            }
+            if ((same_count_opp > ACCEL_DEBOUNCE_READS) & valid_input_first_half){
                 user_input = dir;
                 valid_input = 1;
                 printf("user_input: %d \n", user_input);
