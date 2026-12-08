@@ -55,6 +55,7 @@ int main(void) {
     volatile int required_spell = nextSpellGenerator(); // generating next move 1-4
 
     int valid_input_first_half = 0;
+    int valid_input = 0;
     int user_input;
 
     fpgaSendRound(required_spell, FPGA_FLAG_NONE);
@@ -150,16 +151,16 @@ int main(void) {
             }
             int dir_opp = 0;
             if (valid_input_first_half){
-              if ((y_only > -THRESH_X_Y_OPP)){
+              if ((y_only < -THRESH_X_Y_OPP)){
                   dir_opp = 1;
               }
-              else if ((y_only < THRESH_X_Y_OPP)){
+              else if ((y_only > THRESH_X_Y_OPP)){
                   dir_opp = 2;
               }
-              else if (z_only > -THRESH_Z_UP_OPP){
+              else if (z_only < -THRESH_Z_UP_OPP){
                   dir_opp = 3;
               }
-              else if ((z_only < THRESH_Z_DOWN_OPP)){
+              else if ((z_only > THRESH_Z_DOWN_OPP)){
                   dir_opp = 4;
               }
             }
@@ -170,6 +171,7 @@ int main(void) {
             } else {
                 same_count_opp = (dir_opp != 0) ? 1 : 0;
             }
+            last_dir_opp = dir_opp;
             
             if (dir != 0 && dir == last_dir){
                 same_count++;
@@ -179,16 +181,22 @@ int main(void) {
             last_dir = dir;
 
             if (same_count > ACCEL_DEBOUNCE_READS){
-                user_input = dir;
+                // user_input = dir;
                 valid_input_first_half = 1;
+                // printf("user_input: %d \n", user_input);
+                // break;
+            }
+            if ((same_count_opp > ACCEL_DEBOUNCE_READS) & valid_input_first_half){
+                user_input = dir;
+                valid_input = 1;
                 printf("user_input: %d \n", user_input);
                 break;
             }
             user_input = 0;
         }
         
-        if(valid_input_first_half){
-          valid_input_first_half = 0;
+        if(valid_input){
+          valid_input = 0;
             // take in the user input and check whether the input match the required spell
           if (user_input == required_spell){
             // take next spell
