@@ -24,7 +24,7 @@
 
 module sprite_spi_loader #(
     parameter logic [7:0] SPRITE_LOAD_CMD = 8'hA5,
-    parameter int         WORDS           = 768     // SPRAM addresses 0..767 (= SPRITE_WORDS in sprites.h)
+    parameter int         WORDS           = 1024     // SPRAM addresses 0..767 (= SPRITE_WORDS in sprites.h)
 ) (
     input  logic        clk,        // system clock (int_osc)
     input  logic        nrst,       // active-low synchronized reset

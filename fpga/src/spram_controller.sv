@@ -114,8 +114,30 @@ module spram_controller (
         pixel_ff_en     = 5'b00000;
         face_ff_en      = 8'b0;
         fully_loaded_en = 1'b0;
-
-        if (state == S2_READ && game_over_lose) begin
+		
+		if (state == S2_READ && game_over_win) begin
+			//   addr = 0b1_1_rrrrrr_qq    -> 64x64 win screen, same layout as the face, 0x300..0x3FF
+            case (cnt) // addr is 14 bits, row_addr is 5 bits
+                8'd1:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd0};  // top q0 (cols 0..15)
+                8'd2:  face_ff_en[0]  = 1'b1;
+                8'd3:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd1};  // top q1
+                8'd4:  face_ff_en[1]  = 1'b1;
+                8'd5:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd2};  // top q2
+                8'd6:  face_ff_en[2]  = 1'b1;
+                8'd7:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd3};  // top q3 (cols 48..63)
+                8'd8:  face_ff_en[3]  = 1'b1;
+                8'd9:  addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd0};  // bottom q0
+                8'd10: face_ff_en[4]  = 1'b1;
+                8'd11: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd1};  // bottom q1
+                8'd12: face_ff_en[5]  = 1'b1;
+                8'd13: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd2};  // bottom q2
+                8'd14: face_ff_en[6]  = 1'b1;
+                8'd15: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd3};  // bottom q3
+                8'd16: face_ff_en[7]  = 1'b1;
+                8'd17: fully_loaded_en = 1'b1;
+                default: ;
+            endcase end
+        else if (state == S2_READ && game_over_lose) begin
             // Face address 1_0_rrrrrr_qq: top half = face row {0, row_addr}, bottom = {1, row_addr}
             case (cnt) // addr is 14 bits
                 8'd1:  addr           = {4'd0, 2'b10, 1'b0, row_addr, 2'd0};  // top q0 (cols 0..15)
@@ -138,30 +160,7 @@ module spram_controller (
                 default: ;
             endcase
 			end
-            // TODO: Fix the address: done 12/7 3:51 pm
-        else if (state == S2_READ && game_over_win) begin
-			//   addr = 0b1_1_rrrrrr_qq    -> 64x64 win screen, same layout as the face, 0x300..0x3FF
-            case (cnt) // addr is 14 bits, row_addr is 5 bits
-                8'd1:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd0};  // top q0 (cols 0..15)
-                8'd2:  face_ff_en[0]  = 1'b1;
-                8'd3:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd1};  // top q1
-                8'd4:  face_ff_en[1]  = 1'b1;
-                8'd5:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd2};  // top q2
-                8'd6:  face_ff_en[2]  = 1'b1;
-                8'd7:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd3};  // top q3 (cols 48..63)
-                8'd8:  face_ff_en[3]  = 1'b1;
-                8'd9:  addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd0};  // bottom q0
-                8'd10: face_ff_en[4]  = 1'b1;
-                8'd11: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd1};  // bottom q1
-                8'd12: face_ff_en[5]  = 1'b1;
-                8'd13: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd2};  // bottom q2
-                8'd14: face_ff_en[6]  = 1'b1;
-                8'd15: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd3};  // bottom q3
-                8'd16: face_ff_en[7]  = 1'b1;
-                8'd17: fully_loaded_en = 1'b1;
-                default: ;
-            endcase
-        end else if (state == S2_READ) begin
+        else if (state == S2_READ) begin
             case (cnt) // addr is 14 bits
                 8'd1: addr            = {7'd0, score_tens, digit_row};
                 8'd2: pixel_ff_en[0]  = 1'b1;
