@@ -2,7 +2,7 @@
 // Controls SPRAM boot-loader initialization (S0 -> S1) and per-row sprite prefetch (S2)
 // S1 writes the sprite words sent by the MCU over SPI (sprite_spi_loader) and waits
 // until all of them have arrived (load_done).
-// When game_over = 1, S2 fetches the 64x64 face instead: 4 words for the top-half row
+// When game_over_lose = 1, S2 fetches the 64x64 face instead: 4 words for the top-half row
 // (row_addr) and 4 words for the bottom-half row (row_addr + 32), 17 cycles per row.
 
 module spram_controller (
@@ -15,7 +15,8 @@ module spram_controller (
     input  logic [1:0]  arrow_dir,
     input  logic        ghost_frame,     // from ghost_animator: which ghost frame (0/1) to read
 	input  logic        cat_frame,       // from MCU packet signaling button press (accelerometer polling in progress)
-    input  logic        game_over,       // 1 = lives hit 0: fetch the face instead of the game sprites
+    input  logic        game_over_lose,  // 1 = lives hit 0: fetch the face instead of the game sprites
+    input  logic        game_over_win,   // 1 = fetch the win screen instead of sprites
     input  logic        load_we,         // from sprite_spi_loader: write one sprite word
     input  logic [9:0]  load_addr,       // 10 bits: ghost at 0x100..0x17F, face at 0x200..0x2FF
     input  logic        load_done,       // from sprite_spi_loader: all sprite words written
@@ -85,7 +86,7 @@ module spram_controller (
                     latched_row     <= row_addr;
                     first_read_done <= 1'b1;
                     cnt             <= 8'd1;
-                end else if (cnt != 8'd0 && cnt < (game_over ? 8'd17 : 8'd15)) begin
+                end else if (cnt != 8'd0 && cnt < ((game_over_lose | game_over_win) ? 8'd17 : 8'd15)) begin
                     cnt <= cnt + 8'd1;
                 end else begin
                     cnt <= 8'd0;
@@ -113,8 +114,30 @@ module spram_controller (
         pixel_ff_en     = 5'b00000;
         face_ff_en      = 8'b0;
         fully_loaded_en = 1'b0;
-
-        if (state == S2_READ && game_over) begin
+		
+		if (state == S2_READ && game_over_win) begin
+			//   addr = 0b1_1_rrrrrr_qq    -> 64x64 win screen, same layout as the face, 0x300..0x3FF
+            case (cnt) // addr is 14 bits, row_addr is 5 bits
+                8'd1:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd0};  // top q0 (cols 0..15)
+                8'd2:  face_ff_en[0]  = 1'b1;
+                8'd3:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd1};  // top q1
+                8'd4:  face_ff_en[1]  = 1'b1;
+                8'd5:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd2};  // top q2
+                8'd6:  face_ff_en[2]  = 1'b1;
+                8'd7:  addr           = {4'd0, 2'b11, 1'b0, row_addr, 2'd3};  // top q3 (cols 48..63)
+                8'd8:  face_ff_en[3]  = 1'b1;
+                8'd9:  addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd0};  // bottom q0
+                8'd10: face_ff_en[4]  = 1'b1;
+                8'd11: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd1};  // bottom q1
+                8'd12: face_ff_en[5]  = 1'b1;
+                8'd13: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd2};  // bottom q2
+                8'd14: face_ff_en[6]  = 1'b1;
+                8'd15: addr           = {4'd0, 2'b11, 1'b1, row_addr, 2'd3};  // bottom q3
+                8'd16: face_ff_en[7]  = 1'b1;
+                8'd17: fully_loaded_en = 1'b1;
+                default: ;
+            endcase end
+        else if (state == S2_READ && game_over_lose) begin
             // Face address 1_0_rrrrrr_qq: top half = face row {0, row_addr}, bottom = {1, row_addr}
             case (cnt) // addr is 14 bits
                 8'd1:  addr           = {4'd0, 2'b10, 1'b0, row_addr, 2'd0};  // top q0 (cols 0..15)
@@ -136,7 +159,8 @@ module spram_controller (
                 8'd17: fully_loaded_en = 1'b1;
                 default: ;
             endcase
-        end else if (state == S2_READ) begin
+			end
+        else if (state == S2_READ) begin
             case (cnt) // addr is 14 bits
                 8'd1: addr            = {7'd0, score_tens, digit_row};
                 8'd2: pixel_ff_en[0]  = 1'b1;

@@ -19,7 +19,8 @@ module pixel_assembler #(
 	input  logic [15:0] ghost_row_bits,  // up to 16-bit wide ghost slice from SPRAM
 	input  logic [19:0] cat_row_bits,    // 20 bit wide cat sprite slice from SPRAM
 	input  logic        wrong_flash,     // from flash_timer: 1 for 0.1 s after a wrong spell -> red arrow
-	input  logic        game_over,       // 1 = lives hit 0: show only the face
+	input  logic        game_over_lose,       // 1 = lives hit 0: show only the face
+    input  logic        game_over_win,
 	input  logic [63:0] face_top_bits,   // face row for the top half (bit 63 = column 0)
 	input  logic [63:0] face_bot_bits,   // face row for the bottom half
 	input  logic [4:0]  ghost_x,         // from ghost_animator: columns moved left from the start (0..21)
@@ -111,7 +112,7 @@ module pixel_assembler #(
 
 		
 		// 6. Game over: the 64x64 face replaces everything else on the screen
-		if (game_over) begin
+		if (game_over_win | game_over_lose) begin
 			top_rgb = face_top_bits[6'd63 - col_addr] ? FACE_COLOR : 3'b000;
 			bot_rgb = face_bot_bits[6'd63 - col_addr] ? FACE_COLOR : 3'b000;
 		end

@@ -108,9 +108,10 @@ module display_top (
         if (~nrst_int)                  life_count <= 4'd3;
         else if (cs_rise && packet[2] && life_count != 4'd0) life_count <= life_count - 4'b1;
 
-    // game over: lives hit 0 -> show the face sprite until the FPGA is reset
-    logic game_over;
-    assign game_over = (life_count == 4'd0);
+    // game over lost: lives hit 0 -> show the face sprite until the FPGA is reset
+    logic game_over_lose, game_over_win;
+    assign game_over_lose = (life_count == 4'd0);
+    assign game_over_win  = ((score_count_ones == 4'd1) & (score_count_tens == 4'd1));
     
 
     logic        init_we, fully_loaded_en, init_done;
@@ -176,7 +177,8 @@ module display_top (
         .arrow_dir       (packet[4:3]), // originally arrow_dir
         .ghost_frame     (ghost_frame),
 		.cat_frame       (packet[5]),  // FROM MCU SPI PACKET 
-        .game_over       (game_over),
+        .game_over_lose  (game_over_lose),
+        .game_over_win   (game_over_win),
         .load_we         (load_we),
         .load_addr       (load_addr),
         .load_done       (load_done),
@@ -219,10 +221,11 @@ module display_top (
         .score_ones_row (score_ones_row),
         .life_ones_row  (life_ones_row),
         .arrow_row_bits (arrow_row_bits),
-		.ghost_row_bits  (ghost_row_bits),
+		.ghost_row_bits (ghost_row_bits),
 		.cat_row_bits   (cat_row_bits),
         .wrong_flash    (wrong_flash),
-        .game_over      (game_over),
+        .game_over_lose (game_over_lose),
+        .game_over_win  (game_over_win),
         .face_top_bits  (face_top_bits),
         .face_bot_bits  (face_bot_bits),
         .ghost_x        (ghost_x),
