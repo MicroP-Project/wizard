@@ -115,7 +115,7 @@ module display_top (
     ghost_animator #(
         .CLK_HZ  (24_000_000),
         .MOVE_MS (5000),
-        .STEPS   (21)
+        .STEPS   (25)
     ) u_ghost_anim (
         .clk         (int_osc),
         .nrst        (nrst_int),

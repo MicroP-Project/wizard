@@ -33,6 +33,6 @@ module game_logic (
 
     // game over lost: lives hit 0 -> show the face sprite until the FPGA is reset
     assign game_over_lose = (life_count == 4'd0);
-    assign game_over_win  = ((score_ones == 4'd1) & (score_tens == 4'd1));
+    assign game_over_win  = ((score_ones == 4'd2) & (score_tens == 4'd4));
 	
 endmodule
