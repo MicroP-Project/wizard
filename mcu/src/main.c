@@ -6,6 +6,7 @@
 #include <stdio.h>
 #include "main.h"
 
+
 // Redirect printf to the debugger's SWO/ITM console (same as lab 5)
 int _write(int file, char *ptr, int len) {
   int i = 0;
@@ -50,7 +51,6 @@ int main(void) {
     __enable_irq();
 
 
-    volatile int en = 0;
     volatile int debounce_en = 0;
     volatile int required_spell = nextSpellGenerator(); // generating next move 1-4
 
@@ -74,19 +74,7 @@ int main(void) {
     while (1){
 
 
-        debounce_en = 0;
-        if (digitalRead(BUTTON_PIN)){
-            for (int i = 0; i < 10000; i++) {
-                en = digitalRead(BUTTON_PIN);
-                if (!en){
-                    debounce_en = 0;
-                    break;
-                }
-                else if (i == 9999){
-                    debounce_en = 1;
-                }
-            }
-        }
+        debounce_en = debounce();
         // send signal to say a button press happend
         if (debounce_en){
           fpgaSendRound(required_spell, FPGA_FLAG_BUTTON);  
@@ -115,27 +103,8 @@ int main(void) {
 
             //printf("x: %d \n", x_only);
             //printf("y: %d \n", y_only);
-            printf("z: %d \n", z_only);
+            //printf("z: %d \n", z_only);
 
-            // 5 -> +x
-            // 6 -> -x
-            // 1 -> +y
-            // 2 -> -y
-            // 3 -> +z
-            // 4 -> -z
-            //if ((x_only > THRESH_X_Y) & ((x_only * x_only + y_only * y_only + z_only * z_only) > 2000000)){
-            //    user_input = 5; // x direction
-            //    printf("user_input: %d \n", user_input);
-            //    // SPI write to the FPGA with the specific value
-            //    break;
-            //    }
-            //else if ((x_only < -THRESH_X_Y) & ((x_only * x_only + y_only * y_only + z_only * z_only) > 2000000)){
-            //    user_input = 6;
-            //    printf("user_input: %d \n", user_input);
-            //    break;
-            //}
-            //else 
-            // which direction (if any) does THIS sample satisfy?
             int dir = 0;
             if ((y_only > THRESH_X_Y) & ((x_only * x_only + y_only * y_only + z_only * z_only) > 2000000)){
                 dir = 1;
@@ -226,8 +195,8 @@ int main(void) {
         }
 
         // wait for button to be released
-        while(en){
-            en = digitalRead(BUTTON_PIN);
+        while(debounce_en){
+            debounce_en = digitalRead(BUTTON_PIN);
             if (time_up){
               break;
             }

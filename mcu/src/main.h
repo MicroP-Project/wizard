@@ -13,6 +13,7 @@
 #include "STM32L432KC_FLASH.h"
 #include "STM32L432KC_TRNG.h"       // initTRNG(), nextSpellGenerator()
 #include "fpga_spi.h"
+#include "debounce.h"
 
 
 #define BUTTON_PIN PA9
