@@ -19,36 +19,8 @@ int _write(int file, char *ptr, int len) {
 volatile int time_up;
 
 int main(void) {
-    configureFlash();
-    configureClock();
-
-    gpioEnable(GPIO_PORT_A); // enabling PA pins
-    gpioEnable(GPIO_PORT_B); // enabling PB pins
-
-    // Button input initialization (for accelerometer sampling enable)
-    pinMode(BUTTON_PIN, GPIO_INPUT);
-
-    // initialize spi for accelerometer (which also calls initSPI for MCU)
-    initAccel(); // assumes 80 Mhz, which is how system clock is configured in RCC
-    /*Enables GPIOB, initializes SPI1 in Mode 3 at 2.5 MHz, verifies the sensor responds with 0x33 on WHO_AM_I, and configures the LIS3DH for 100 Hz output, X/Y/Z enabled, 12-bit high-resolution mode, $\pm 2g$ range, and Block Data Update (returns 1 on success, 0 on failure). */
-    
-    initFPGA();
-    fpgaLoadSprites();   // send the sprite art to the FPGA's SPRAM (FPGA waits for this)
-    initTRNG();
-
-    RCC->APB1ENR1 |= (1 << 0); // TIM2EN
-    initTIM(TIM2);
-
-    // Enable interrupt for TIM2 
-    NVIC->ISER[0] |= (1 << 28);
-
-    TIM2->ARR = TIMEOUT_ARR; // round timeout = TIMEOUT_MS (set in main.h)
-    TIM2->EGR |= 1;     // Force update
-    TIM2->SR &= ~(0x1); // Clear UIF
-    TIM2->DIER |= TIM_DIER_UIE;
-
-    // enable interrupt globally
-    __enable_irq();
+    // flash, clock, GPIO, button, accelerometer, FPGA + sprites, TRNG, TIM2 timeout interrupt
+    initAll();
 
 
     volatile int debounce_en = 0;
@@ -59,16 +31,20 @@ int main(void) {
     int user_input;
 
     fpgaSendRound(required_spell, FPGA_FLAG_NONE);
+
+    // for DEBUGGING
+
     //printf("target spell: %d \n", required_spell);
-    if (required_spell == 1){
-              printf("target spell: right \n");
-            }else if (required_spell == 2){
-              printf("target spell: left \n");
-            }else if (required_spell == 3){
-              printf("target spell: up \n");
-            }else{
-              printf("target spell: down \n");
-            }
+    
+    // if (required_spell == 1){
+    //           printf("target spell: right \n");
+    //         }else if (required_spell == 2){
+    //           printf("target spell: left \n");
+    //         }else if (required_spell == 3){
+    //           printf("target spell: up \n");
+    //         }else{
+    //           printf("target spell: down \n");
+    //         }
     TIM2->CNT = 0;
     time_up = 0;
     while (1){
@@ -170,15 +146,18 @@ int main(void) {
           if (user_input == required_spell){
             // take next spell
             required_spell = nextSpellGenerator(); // generating next move 1 to 4
-            if (required_spell == 1){
-              printf("target spell: right \n");
-            }else if (required_spell == 2){
-              printf("target spell: left \n");
-            }else if (required_spell == 3){
-              printf("target spell: up \n");
-            }else{
-              printf("target spell: down \n");
-            }
+            
+            // for DEBUGGING
+            
+            // if (required_spell == 1){
+            //   printf("target spell: right \n");
+            // }else if (required_spell == 2){
+            //   printf("target spell: left \n");
+            // }else if (required_spell == 3){
+            //   printf("target spell: up \n");
+            // }else{
+            //   printf("target spell: down \n");
+            // }
             
             fpgaSendRound(required_spell, FPGA_FLAG_RIGHT);
             TIM2->CNT = 0; // restart timer
@@ -205,15 +184,18 @@ int main(void) {
         if (time_up){
             time_up = 0;
             required_spell = nextSpellGenerator(); // generating next move
-            if (required_spell == 1){
-              printf("target spell: right \n");
-            }else if (required_spell == 2){
-              printf("target spell: left \n");
-            }else if (required_spell == 3){
-              printf("target spell: up \n");
-            }else{
-              printf("target spell: down \n");
-            }
+            
+            // for DEBUGGING
+
+            // if (required_spell == 1){
+            //   printf("target spell: right \n");
+            // }else if (required_spell == 2){
+            //   printf("target spell: left \n");
+            // }else if (required_spell == 3){
+            //   printf("target spell: up \n");
+            // }else{
+            //   printf("target spell: down \n");
+            // }
             fpgaSendRound(required_spell, FPGA_FLAG_TIMEOUT);
             TIM2->CNT = 0; // restart timer
         }
