@@ -69,19 +69,22 @@ module display_top (
 	logic [3:0] score_ones;
     logic [3:0] life_count;
 	logic game_over_lose, game_over_win;
-	
+	logic new_game;   // button pressed after game over -> score/lives reset
+
 	game_logic u_game_logic(
-		.clk(int_osc), 
-		.nrst(nrst_int), 
-		.cs_rise, 
-		.time_out(packet[2]), 
-		.correct_spell(packet[0]), 
-		.score_tens, 
-		.score_ones, 
-		.life_count, 
-		.game_over_lose, 
-		.game_over_win
-); 	
+		.clk(int_osc),
+		.nrst(nrst_int),
+		.cs_rise,
+		.time_out(packet[2]),
+		.correct_spell(packet[0]),
+		.button(packet[5]),
+		.score_tens,
+		.score_ones,
+		.life_count,
+		.game_over_lose,
+		.game_over_win,
+		.new_game
+);
 
     // wrong spell -> arrow turns red for 0.1 s (pixel_assembler uses WRONG_COLOR while wrong_flash = 1)
     logic wrong_flash;
@@ -112,6 +115,7 @@ module display_top (
     // Ghost walks 1/3 of the screen left in 5 s, swapping frames each step.
     // Restarts with each new round, same as the MCU's 5 s round timer (TIMEOUT_MS):
     // the first packet, a "right" or a "timeout" starts a new round; "wrong" does not.
+    // A new game (button after game over) also sends the ghost back to the start.
     ghost_animator #(
         .CLK_HZ  (24_000_000),
         .MOVE_MS (5000),
@@ -119,7 +123,7 @@ module display_top (
     ) u_ghost_anim (
         .clk         (int_osc),
         .nrst        (nrst_int),
-        .restart     (cs_rise && !packet[1] && !packet[5]),
+        .restart     ((cs_rise && !packet[1] && !packet[5]) | new_game),
         .ghost_x     (ghost_x),
         .ghost_frame (ghost_frame)
     );
