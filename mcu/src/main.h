@@ -20,6 +20,11 @@
 #define THRESH_Z_UP 0x500
 #define THRESH_Z_DOWN 0x0
 
+#define THRESH_X_Y_OPP 0x600
+#define THRESH_Z_UP_OPP 0x200
+#define THRESH_Z_DOWN_OPP 0x700
+
+
 // Input debounce: a direction only counts once it is seen on MORE than this many
 // consecutive fresh accelerometer samples (100 Hz -> 6 samples = 60 ms).
 #define ACCEL_DEBOUNCE_READS 3

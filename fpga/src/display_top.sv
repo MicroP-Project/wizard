@@ -111,7 +111,7 @@ module display_top (
     // game over lost: lives hit 0 -> show the face sprite until the FPGA is reset
     logic game_over_lose, game_over_win;
     assign game_over_lose = (life_count == 4'd0);
-    assign game_over_win  = ((score_count_ones == 4'd1) & (score_count_tens == 4'd1));
+    assign game_over_win  = ((score_count_ones == 4'd2) & (score_count_tens == 4'd4));
     
 
     logic        init_we, fully_loaded_en, init_done;
