@@ -17,7 +17,6 @@ module display_top (
 
 	//**************** internal connections declarations ***********************
     logic        int_osc;
-    logic        nrst_sync;
     logic        nrst_int;
  
     logic [4:0]  row_addr;
@@ -26,66 +25,63 @@ module display_top (
     logic [2:0]  bot_rgb;
 
     logic [7:0]  packet;
-    logic [2:0]  cs_sync;
     logic        cs_rise;
 
 	// **************** SUBMODULE INSTANTIATIONS *******************************
-    // 1. 48 MHz internal high-speed oscillator
+    // 24 MHz internal high-speed oscillator
     HSOSC #(
-        .CLKHF_DIV("0b01") // 0b01 0b00
+        .CLKHF_DIV("0b01") // 0b01 for 24 Mhz, 0b00 for 48 Mhz
     ) u_hfosc (
         .CLKHFPU(1'b1),
         .CLKHFEN(1'b1),
         .CLKHF(int_osc)
     );
 
-    // 2. 2-FF synchronizer on Pin 34 external reset button
-    sync #(.WIDTH(1)) u_sync (
-        .clk(int_osc),
-        .d(nrst_in),
-        .q(nrst_sync)
-    );
-
-    // 3. Power-On Reset + Button Reset (~1.36 ms hold @ 48 MHz)
+    // Power-On Reset + Button Reset (~2.72 ms hold @ 24 MHz)
     pwr_rst #(
 		.WIDTH(26), 
 		.MAX_COUNT(65536)
 	) u__pwr_rst (
 		.clk(int_osc), 
-		.nrst_in(nrst_sync),
+		.nrst_in(nrst_in),
 		.nrst_out(nrst_int)
 	);
 	
-
     // SPI receiver: packet updates on the rising edge of cs
     // packet = {2'b00, next_spell[1:0], timeout, wrong, right}
-    fpga_spi #(.N(8)) spi(.sck, .sdi, .sdo, .cs, .packet);
-
-    // bring cs into the clk domain (2 flops for metastability + 1 for edge detect)
-    always_ff @(posedge int_osc)
-        cs_sync <= {cs_sync[1:0], cs};
-
-    // end of a packet; packet was latched on the real cs edge a few clks ago, so it is stable now
-    assign cs_rise = cs_sync[1] & ~cs_sync[2];
-
-    logic [7:0] score_count_ones;
-	logic [7:0] score_count_tens;
+    fpga_spi #(.N(8)) spi (
+		.sck, 
+		.sdi, 
+		.sdo, 
+		.cs, 
+		.packet
+	);
+	
+	// synchronizes cs and detects rising edge of cs (used in score keeper, wrong flash, ghost animator)
+	rise_edge_sync u_cs_sync (
+		.clk      (int_osc),
+		.d        (cs),
+		.sync_out (),        // leave unconnected since it is unused
+		.rise     (cs_rise)
+	);
+	
+	logic [3:0] score_tens;
+	logic [3:0] score_ones;
     logic [3:0] life_count;
-
-    // correct
-    always_ff @(posedge int_osc)
-        if (~nrst_int) begin
-			score_count_ones <= 8'b0;
-			score_count_tens <= 8'b0;
-			end
-        else if (cs_rise && packet[0]) begin
-			if (score_count_ones == 8'd9) begin
-				score_count_ones <= 8'd0;
-				score_count_tens <= score_count_tens + 8'd1;
-			end else begin
-				score_count_ones <= score_count_ones + 8'd1;
-			end
-		end
+	logic game_over_lose, game_over_win;
+	
+	game_logic u_game_logic(
+		.clk(int_osc), 
+		.nrst(nrst_int), 
+		.cs_rise, 
+		.time_out(packet[2]), 
+		.correct_spell(packet[0]), 
+		.score_tens, 
+		.score_ones, 
+		.life_count, 
+		.game_over_lose, 
+		.game_over_win
+); 	
 
     // wrong spell -> arrow turns red for 0.1 s (pixel_assembler uses WRONG_COLOR while wrong_flash = 1)
     logic wrong_flash;
@@ -98,21 +94,6 @@ module display_top (
         .trigger (cs_rise && packet[1]),
         .flash   (wrong_flash)
     );
-
-    // always_ff @(posedge int_osc)
-    //     if (nrst_int)                  life_count <= 8'b0;
-    //     else if (cs_rise && packet[1]) life_count <= life_count - 8'b1;
-    
-    // timeout (stops at 0 so it can't wrap around to 15 after game over)
-    always_ff @(posedge int_osc)
-        if (~nrst_int)                  life_count <= 4'd3;
-        else if (cs_rise && packet[2] && life_count != 4'd0) life_count <= life_count - 4'b1;
-
-    // game over lost: lives hit 0 -> show the face sprite until the FPGA is reset
-    logic game_over_lose, game_over_win;
-    assign game_over_lose = (life_count == 4'd0);
-    assign game_over_win  = ((score_count_ones == 4'd1) & (score_count_tens == 4'd1));
-    
 
     logic        init_we, fully_loaded_en, init_done;
     logic [6:0]  pixel_ff_en;
@@ -159,13 +140,9 @@ module display_top (
 
 
     // Temporary test values until game logic module is connected
-    logic [3:0] score_tens;
-	logic [3:0] score_ones;
-
-	assign score_tens = score_count_tens[3:0];
-	assign score_ones = score_count_ones[3:0];
-    // logic [3:0] life_ones  = ;
-    // logic [1:0] arrow_dir  = ; // Up arrow
+  
+	//assign score_tens = score_count_tens[3:0];  // lwk redundant, just for readability for now, plugged into controller
+	//assign score_ones = score_count_ones[3:0];
 
     spram_controller u_spram_ctrl (
         .clk             (int_osc),
