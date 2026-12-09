@@ -1,7 +1,8 @@
 // Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  12/09/2026
 // Testbench for the display_top module (whole FPGA design)
 // Acts as the MCU: loads the sprite table over SPI, then sends game packets and checks
-// the score / lives / win / game-over logic and that the matrix turns on after the load.
+// the score / lives / win / game-over logic, the button restart after game over, and
+// that the matrix turns on after the load.
 // NOTE: uses HSOSC and SP256K, so compile with the Radiant iCE40UP simulation library.
 // Runs about 10 ms of sim time (2.7 ms power-on hold + ~6.6 ms sprite load).
 
@@ -101,16 +102,31 @@ module display_top_tb();
 		assert (dut.score_tens == 4'd4 && dut.score_ones == 4'd2 && dut.game_over_win == 1'b1) $display("PASSED! score 42 -> game_over_win at time %0t", $time);
 			else $error("FAILED! score = %0d%0d win = %b at time %0t", dut.score_tens, dut.score_ones, dut.game_over_win, $time);
 
-		// ---------------- 2 more timeouts: 0 lives -> lose ----------------
+		// ---------------- win screen is frozen: right / timeout packets ignored ----------------
+		send_packet(8'h01);
 		send_packet(8'h04);
-		send_packet(8'h04);
+		assert (dut.score_ones == 4'd2 && dut.life_count == 4'd2 && dut.game_over_win == 1'b1) $display("PASSED! score/lives frozen on the win screen at time %0t", $time);
+			else $error("FAILED! win screen not frozen: score %0d%0d lives %0d at time %0t", dut.score_tens, dut.score_ones, dut.life_count, $time);
+
+		// ---------------- button after the win: new game ----------------
+		send_packet(8'h20);
+		assert (dut.score_tens == 4'd0 && dut.score_ones == 4'd0 && dut.life_count == 4'd3 && dut.game_over_win == 1'b0) $display("PASSED! button after win: new game, score 00, 3 lives at time %0t", $time);
+			else $error("FAILED! after button score %0d%0d lives %0d win %b at time %0t", dut.score_tens, dut.score_ones, dut.life_count, dut.game_over_win, $time);
+
+		// ---------------- 3 timeouts: 0 lives -> lose ----------------
+		repeat (3) send_packet(8'h04);
 		assert (dut.life_count == 4'd0 && dut.game_over_lose == 1'b1) $display("PASSED! 0 lives -> game_over_lose at time %0t", $time);
 			else $error("FAILED! life_count = %0d game_over_lose = %b at time %0t", dut.life_count, dut.game_over_lose, $time);
 
-		// life count saturates at 0
+		// life count stays at 0 while the face is shown
 		send_packet(8'h04);
 		assert (dut.life_count == 4'd0) $display("PASSED! life_count stays at 0 at time %0t", $time);
 			else $error("FAILED! life_count wrapped to %0d at time %0t", dut.life_count, $time);
+
+		// ---------------- button after losing: new game ----------------
+		send_packet(8'h20);
+		assert (dut.life_count == 4'd3 && dut.game_over_lose == 1'b0) $display("PASSED! button after losing: new game, 3 lives at time %0t", $time);
+			else $error("FAILED! after button life_count = %0d game_over_lose = %b at time %0t", dut.life_count, dut.game_over_lose, $time);
 
 		#1000 $stop;
 	end
