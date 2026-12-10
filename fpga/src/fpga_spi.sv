@@ -42,7 +42,6 @@ module fpga_spi #(parameter N = 8)        // packet width in bits (1 byte)
                output logic [N-1:0] packet);
 
     logic [N-1:0] shiftreg;
-    logic         sdodelayed;
 
     // shift in one bit on every rising edge of sck while cs is low, MSB first
     always_ff @(posedge sck)
@@ -52,9 +51,5 @@ module fpga_spi #(parameter N = 8)        // packet width in bits (1 byte)
     always_ff @(posedge cs)
         packet <= shiftreg;
 
-    // sdo should change on the negative edge of sck
-    always_ff @(negedge sck)
-        sdodelayed <= shiftreg[N-1];
-
-    assign sdo = sdodelayed;
+    assign sdo = 1'b1;
 endmodule
