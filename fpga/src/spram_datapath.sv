@@ -1,7 +1,9 @@
 // Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  11/28/2026
+// Datapath for the SPRAM memory controller. Handles writes from sprite_spi_loader and reads for pixel_assembler.
+// Made up of a few stages of registers to collect the sprite slices for a row-pair, and then commit them all together once the full row-pair is loaded.
 
 module spram_datapath (
-    input  logic        clk,             // 48 MHz system clock
+    input  logic        clk,             // 24 MHz system clock
     input  logic        nrst,            // Active-low reset
     // Input signals from controller
     input  logic        init_we,

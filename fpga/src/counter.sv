@@ -1,4 +1,5 @@
 // Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |
+// Counter module for the FPGA project. Counts up to MAX_COUNT and resets to 0 when it reaches that value.
 
 module counter
 	#(parameter WIDTH = 25,

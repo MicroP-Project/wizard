@@ -23,7 +23,7 @@
 //   next spell: the direction the player must cast next (shown by the FPGA),
 //               2 bits using the display's arrow_dir encoding (see FPGA_DIR_*)
 //   right:      1 = the player cast the correct spell in time  (FPGA: score + 1)
-//   wrong:      1 = the player cast the wrong spell            (FPGA: lives stays the same)
+//   wrong:      1 = the player cast the wrong spell            (FPGA: lives stays the same, flash red arrow for 0.1 s)
 //   time out:   1 = the player ran out of time                 (FPGA: lives - 1)
 //
 // The MCU sends one packet per round: the result of the round that just ended

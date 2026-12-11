@@ -1,5 +1,6 @@
-// Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  11/28/2026
-// Top-level wrapper for Target 1 continuous 64x64 right-arrow display
+// Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  12/8/2026
+// Top-level module for FPGA project. Instantiates submodules for SPI, game logic, 
+//sprite RAM controller, pixel assembler, and matrix driver.
 
 module display_top (
     input  logic nrst_in,
@@ -142,12 +143,7 @@ module display_top (
         .load_done (load_done)
     );
 
-
-    // Temporary test values until game logic module is connected
-  
-	//assign score_tens = score_count_tens[3:0];  // lwk redundant, just for readability for now, plugged into controller
-	//assign score_ones = score_count_ones[3:0];
-
+    // Memory controller for sprite RAM. Handles writes from sprite_spi_loader and reads for pixel_assembler.
     spram_controller u_spram_ctrl (
         .clk             (int_osc),
         .nrst            (nrst_int),
@@ -157,7 +153,7 @@ module display_top (
         .life_ones       (life_count), // originally life_ones, should change when clean up code and stuff
         .arrow_dir       (packet[4:3]), // originally arrow_dir
         .ghost_frame     (ghost_frame),
-		.cat_frame       (packet[5]),  // FROM MCU SPI PACKET 
+		.cat_frame       (packet[5]),  // FROM MCU SPI PACKET (see MCU code or comment in fpga_spi for packet format)
         .game_over_lose  (game_over_lose),
         .game_over_win   (game_over_win),
         .load_we         (load_we),
@@ -171,6 +167,7 @@ module display_top (
         .init_done       (init_done)
     );
 
+    // Memory datapath for sprite RAM. Handles writes from sprite_spi_loader and reads for pixel_assembler.
     spram_datapath u_spram_dp (
         .clk             (int_osc),
         .nrst            (nrst_int),
@@ -190,6 +187,7 @@ module display_top (
         .face_bot_bits   (face_bot_bits)
     );
 
+    // Pixel assembler: takes in row/col addresses, sprite RAM data, and game state to output RGB values for the matrix driver.
     pixel_assembler #(
         .LABEL_COLOR (3'b111),
         .ARROW_COLOR (3'b010),
@@ -214,7 +212,8 @@ module display_top (
         .bot_rgb        (bot_rgb)
     );
 
-    // 6. 64x64 HUB75 LED matrix driver (3 MHz panel CLK made with enables, 24 MHz / 8)
+    // 64x64 HUB75 LED matrix driver (3 MHz panel CLK made with enables, 24 MHz / 8)
+    // The matrix driver takes in the top and bottom RGB values from pixel_assembler, along with row and column addresses, and outputs the appropriate signals to drive the LED matrix.
     matrix_driver #(
         .SHIFT_DIV(8)
     ) u_matrix_driver (

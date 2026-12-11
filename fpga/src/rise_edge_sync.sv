@@ -1,6 +1,7 @@
 // Jessica Li & Ellen Yu  |  jesli@g.hmc.edu & ellyu@g.hmc.edu  |  12/8/2026
 
-// Submodule to bring cs into the clock domain
+// Submodule to bring cs into the clock domain, output a 1-cycle pulse on the rising edge of cs 
+// for use in other modules.
 
 module rise_edge_sync (
 		input logic clk,
@@ -25,12 +26,3 @@ module rise_edge_sync (
 	
 endmodule
           
-// This module wraps what used to be in top:
-/*
-    // bring cs into the clk domain (2 flops for metastability + 1 for edge detect)
-    always_ff @(posedge int_osc)
-        cs_sync <= {cs_sync[1:0], cs};
-
-    // end of a packet; packet was latched on the real cs edge a few clks ago, so it is stable now
-    assign cs_rise = cs_sync[1] & ~cs_sync[2];
-	*/
